@@ -14,7 +14,7 @@ left-to-right, power top-to-bottom, faults red dashed, calibration blue dashed.
 
 | Board | Function | Size | Power |
 |---|---|---|---|
-| **BRD-01** | **single electronics board** — power entry + DC-DC/LDO; FPGA + clock (§6.0); DAC80508 + 8× LTC1563-2 + 8 current loops + current sense; receiver (INA163 + ADA4940-2 + AD7768-4 + ADR434); FG and pen connectors; arm STOP latch (no panel E-stop) | ~250 × 200 mm, 4-layer | +15 V in |
+| **BRD-01** | **single electronics board** — power entry + DC-DC/LDO; FPGA + clock (§6.0); DAC80508 + 8× LTC1563-2 + 8 current loops + current sense; receiver (INA163 + ADA4940-2 + AD7768-4 + ADR434); FG and pen connectors; arm STOP latch (no panel E-stop) | ~250 × 200 mm, 6-layer | +15 V in |
 | FG-01 | 8 vendor emitter coils on machined plates (passive; mechanically separate) | 8 × ~91 mm PCB + 2 plates | passive |
 | PEN-01 | Coil B + cable + mini-XLR | pen | passive |
 | PMS-01 | Pico 2 + XYZ stage + camera | bench | 5 V |
@@ -34,7 +34,7 @@ integration is **option D: PS-less FPGA on BRD-01** (decision #26, 2026-10-28) �
  120 V ──► ME60A1503F01 ──► +15 V_RAW         (external medical 15 V / 60 W)
                               │
  ┌────────────────────────────▼──────────────────────────────────────────┐
- │ BRD-01 — one 4-layer board, ~250 × 200 mm                             │
+ │ BRD-01 — one 6-layer board, ~250 × 200 mm                             │
  │                                                                       │
  │  power entry F1/TVS/L1 ──► +15V_FUSED ──► 8× LMH6321 (unswitched)     │
  │        ├─► U147 TPSM63604 +6V ─► U144/U145/U7 ─► FPGA rails +3.3V     │
@@ -445,7 +445,7 @@ may swap coil→tone assignment; the tone set and 2 kHz spacing are fixed.
 
 ## 10. EDA capture checklist (next step)
 
-- [ ] KiCad project per board, IEEE 315 symbols, 4-layer stackup.
+- [ ] KiCad project per board, IEEE 315 symbols, 6-layer stackup (`SIG / GND / SIG / PWR / GND / SIG`, #36).
 - [ ] AD7768-4 64-LQFP symbol from the datasheet, not generic.
 - [ ] DAC80508 WQFN-16, LTC1563-2 SSOP-16, LMH6321 SO PowerPAD, INA163 SOIC-14, ADA4940-2 LFCSP.
 - [ ] Thermal relief/copper pour on the LMH6321 exposed pad and the 180 cm²

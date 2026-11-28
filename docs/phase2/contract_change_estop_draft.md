@@ -8,6 +8,7 @@
 > the arm-repo release sync remain open. §3's latch row used the earlier `~Q` wording;
 > the executed netlist uses `U753.5 (Q)` via `/power/ARM_Q`, with `U753.3 (~Q)` NC
 > (`docs/phase2/brd01_wiring_manifest.md` §5 item 1; `system_schematic.md` §4.5).
+> Layer count amended 2026-11-28 (decisions_log #36): the "4-layer" quote in §2 is historical.
 
 **Title:** `contract-change`: delete the physical E-stop from BRD-01; arm STOP is host request
 plus hardware latch (AND gate); tracker keeps field and pose

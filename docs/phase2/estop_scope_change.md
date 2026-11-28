@@ -203,6 +203,8 @@ Key for class: **M** = directly states old "E-stop cuts the field/DDS" policy an
 rewritten; **C** = wording/checklist only, needs clarification that E-stop is arm-only; **N** =
 net name / pin label, no policy text (left alone in stage 1).
 
+Layer count amended 2026-11-28 (decisions_log #36): the "4-layer" quote in the #25 row below is historical.
+
 | File | Line / section | Current statement | Required under new policy | Class |
 |---|---|---|---|---|
 | `contract/decisions_log.md` | #10, line 23 | "hardware NC mushroom E-stop in driver enable chain, independent of FPGA; opto status; software watchdog; follower stop ≤100 ms" | supersede: E-stop is manipulator-only; ≤100 ms applies to arm motion; tracker keeps field and pose | M |

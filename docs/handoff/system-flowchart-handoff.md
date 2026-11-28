@@ -8,6 +8,7 @@ kept as written for the Phase 2 record; do not build from its TCXO→PLL clock,
 TBD FPGA, CONVST/2×6 Pmod or board-partitioning statements. Current facts:
 `contract/system_contract.md` SC-07, `docs/phase2/power_tree_v2.md` and the
 committed netlist in `docs/phase2/brd01_wiring_manifest.md`.
+Layer count amended 2026-11-28 to 6 (decisions_log #36); the four-layer mentions above are historical.
 
 **STANDALONE NOTICE:** This document is self-contained. The flowchart author has NO access to the project folder, repo, PDFs, or spreadsheets. Everything needed to draw the charts is embedded below. Original file paths are noted in parentheses for traceability only — do not require them to complete the work.
 

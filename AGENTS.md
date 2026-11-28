@@ -107,8 +107,8 @@ in its README).
 - **Electronics = one board (BRD-01, 2026-10-28):** power entry/DC-DC/arm-only
   STOP (no panel E-stop; #30), FPGA + clock, DAC80508 + 8× LTC1563-2 + 8 current loops + current sense,
   receiver (INA163 + ADA4940-2 + AD7768-4), and the FG/pen connectors are zones
-  of one 4-layer board. FG-01 stays a separate passive coil PCB; the pen stays
-  passive.
+  of one 6-layer board (layer count amended 2026-11-28, decisions_log #36).
+  FG-01 stays a separate passive coil PCB; the pen stays passive.
 - **FPGA = PS-less Artix-7 on BRD-01 (option D, 2026-10-28):**
   XC7A35T-1FTG256C baseline, XC7A50T-1FTG256C same-footprint upgrade; QSPI
   config, USB-UART host link, no DDR3/Linux. Part checks before layout: HR

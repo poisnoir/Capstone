@@ -1,7 +1,7 @@
 # BRD-01 — one-board electronics
 
 The 2026-10-28 decision (`contract/decisions_log.md` #25) puts the whole
-electronics chain on one 4-layer board. Zones:
+electronics chain on one 6-layer board (layer count amended 2026-11-28, #36). Zones:
 
 | Zone | Contents | Contract |
 |---|---|---|

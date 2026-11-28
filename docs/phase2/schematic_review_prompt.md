@@ -9,7 +9,7 @@ Do not tell the reviewer what you expect, and do not include your own findings o
 ## G. Sheet context (dispatcher fills; reviewer reads this first)
 
 ```
-Board:          EM AccuBot BRD-01, 4-layer, PS-less Artix-7 XC7A35T-1FTG256C
+Board:          EM AccuBot BRD-01, 6-layer, PS-less Artix-7 XC7A35T-1FTG256C
 Sheet:          <file, e.g. hardware/brd-01/kicad/connectors.kicad_sch>
 Page / paper:   <page N, size>
 What this sheet carries:

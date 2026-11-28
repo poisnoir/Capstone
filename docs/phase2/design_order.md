@@ -171,7 +171,7 @@ after FG-1. First-pass requirements: `docs/phase2/driver_power_requirements.md`.
 | DRV-09 | Test: constant-current step/load, THD/IMD, thermal, fault/disable | Phase 1 test plan | PROPOSED | Test report |
 
 **Electronics LOCKED as one board (BRD-01, 2026-10-28):** the old PWR-DRV-01 / FE-ADC-01 /
-FPGA-IF-01 split is three zones of one 4-layer board; FG-01 stays a separate passive coil PCB.
+FPGA-IF-01 split is three zones of one 6-layer board (#36, 2026-11-28); FG-01 stays a separate passive coil PCB.
 FPGA integration is **D (PS-less Artix-7 on BRD-01)**, 2026-10-28 — `system_schematic.md` §6.0.
 
 **Driver topology LOCKED (2026-10-27): A — LMH6321-class, new board based on thesis

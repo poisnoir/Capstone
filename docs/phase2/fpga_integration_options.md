@@ -41,7 +41,7 @@ logging, calibration, viz). The camera/magnified view belongs to the follower/de
 |---|---|---|---|---|
 | Part | XC7Z020 CLG400 + DDR3L + PMIC | Trenz/MYIR-class SoM | existing board | XC7A50T / XC7S50 CSG324 (or 35T) |
 | DDR3 | yes, 2 × 16-bit, length-matched | on the module | on the dev board | **none** |
-| Layers | 6 | 4 (carrier) | n/a | **4** |
+| Layers | 6 (PS + DDR3) | 4 (carrier) | n/a | **6 (as built, #36; 4 in this trade study)** |
 | Assembly | 0.8 mm BGA + DDR3 | module connector + 0.8 mm BGA-free carrier | none | 0.8 mm BGA only |
 | Linux on board | yes | yes | yes | **no — host PC** |
 | True single PCB | yes | no (carrier + module) | no | **yes** |
@@ -51,7 +51,10 @@ logging, calibration, viz). The camera/magnified view belongs to the follower/de
 
 Cost figures are estimates, not quotes; the part prices move and the fab line is a placeholder.
 The part/package column is the pre-decision trade study; the locked D implementation is
-**XC7A35T-1FTG256C in FTG256** (XC7A50T-1FTG256C upgrade), not CSG324 (#26).
+**XC7A35T-1FTG256C in FTG256** (XC7A50T-1FTG256C upgrade), not CSG324 (#26), on
+**6 layers** (`SIG / GND / SIG / PWR / GND / SIG`, decision #36, 2026-11-28).
+Option A's 6 layers were for PS/DDR3 and went away with option D; D's 6 layers
+are a separate 2026-11-28 choice for FTG256 escape margin, not a return of DDR3.
 
 ## 4. Criteria
 
