@@ -4873,16 +4873,6 @@
 		)
 		(uuid "fb6fc355-83e5-4013-8a94-8524a727c7ea")
 	)
-	(wire
-		(pts
-			(xy 382.27 125.73) (xy 387.35 125.73)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fd23eda8-c640-467f-8443-3d807ca136bf")
-	)
 	(label "TRIP_REF"
 		(at 247.65 191.77 180)
 		(effects
@@ -5013,16 +5003,6 @@
 		)
 		(uuid "c071f3da-65fe-471c-9d4d-4e435fcc378f")
 	)
-	(label "BUF0"
-		(at 382.27 125.73 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "e223f115-e192-4292-84b8-e528db9bfc2c")
-	)
 	(hierarchical_label "I_SENSE_IN"
 		(shape passive)
 		(at 36.83 128.27 180)
@@ -5080,7 +5060,7 @@
 	)
 	(hierarchical_label "BUF_OUT"
 		(shape passive)
-		(at 387.35 125.73 0)
+		(at 350.52 77.47 0)
 		(effects
 			(font
 				(size 1 1)

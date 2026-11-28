@@ -8781,7 +8781,7 @@
 	)
 	(wire
 		(pts
-			(xy 207.01 30.48) (xy 207.01 38.1)
+			(xy 207.01 33.02) (xy 207.01 38.1)
 		)
 		(stroke
 			(width 0)
@@ -9131,7 +9131,7 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 31.75) (xy 209.55 38.1)
+			(xy 209.55 33.02) (xy 209.55 38.1)
 		)
 		(stroke
 			(width 0)
@@ -11554,6 +11554,16 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 15.24 59.69) (xy 27.94 59.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2f5a7331-6c9b-4f0e-9a94-2d1f0cecb601")
 	)
 	(global_label "DAC_CS"
 		(shape passive)

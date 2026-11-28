@@ -3606,16 +3606,6 @@
 	)
 	(wire
 		(pts
-			(xy 116.84 134.62) (xy 116.84 135.89)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "04da09d3-8d4a-416b-9ae0-9aa1be7020a8")
-	)
-	(wire
-		(pts
 			(xy 468.63 331.47) (xy 473.71 331.47)
 		)
 		(stroke
@@ -4483,16 +4473,6 @@
 			(type default)
 		)
 		(uuid "3d20d739-3b21-4b61-be1a-f291d69266e0")
-	)
-	(wire
-		(pts
-			(xy 184.15 58.42) (xy 184.15 59.69)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3d3f1527-24e5-4e22-b3a6-ede3c79b491b")
 	)
 	(wire
 		(pts
@@ -7236,16 +7216,6 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 54.61) (xy 184.15 58.42)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f7f0b6c6-24c6-4e64-b9f0-259eb5601feb")
-	)
-	(wire
-		(pts
 			(xy 269.24 154.94) (xy 259.08 154.94)
 		)
 		(stroke
@@ -8022,8 +7992,7 @@
 			)
 		)
 	)
-	(global_label "+5VA"
-		(shape passive)
+	(label "ADC_VCM"
 		(at 452.12 43.18 0)
 		(effects
 			(font
@@ -8032,17 +8001,6 @@
 			(justify left)
 		)
 		(uuid "24b4f894-a6df-4045-8a6d-b1d7f7fdbd17")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 452.12 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "GND"
 		(shape passive)
@@ -8506,8 +8464,7 @@
 			)
 		)
 	)
-	(global_label "+5VA"
-		(shape passive)
+	(label "REGCAPB"
 		(at 427.99 50.8 0)
 		(effects
 			(font
@@ -8516,17 +8473,6 @@
 			(justify left)
 		)
 		(uuid "44f25c15-ec24-4562-b7be-46268ac6227b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 427.99 50.8 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "-12VA"
 		(shape passive)
@@ -8550,8 +8496,7 @@
 			)
 		)
 	)
-	(global_label "+5VA"
-		(shape passive)
+	(label "DREGCAP"
 		(at 444.5 45.72 0)
 		(effects
 			(font
@@ -8560,17 +8505,6 @@
 			(justify left)
 		)
 		(uuid "49fe3080-a649-414c-922b-b744af9cc6db")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 444.5 45.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "GND"
 		(shape passive)
@@ -9386,8 +9320,7 @@
 			)
 		)
 	)
-	(global_label "+5VA"
-		(shape passive)
+	(label "REGCAPA"
 		(at 435.61 48.26 0)
 		(effects
 			(font
@@ -9396,17 +9329,6 @@
 			(justify left)
 		)
 		(uuid "afaab84c-da92-4789-9523-9c57948e0c0b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 435.61 48.26 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
 	)
 	(global_label "+5VA"
 		(shape passive)
