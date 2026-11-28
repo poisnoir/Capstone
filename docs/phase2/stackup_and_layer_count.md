@@ -1,12 +1,18 @@
 # BRD-01 — stackup and layer-count study (4 / 6 / 8 / 10)
 
+> # DECIDED 2026-11-28 — 6 layers.
+> The 4-layer tier was judged feasible, but its BGA escape had zero fabrication
+> margin (§2.2); the team bought that margin for a bare-board delta of about
+> $775 for six boards (§5). The study remains the 4/6/8/10 evidence trail;
+> **§3.2 is the adopted stack** and §10 is its layout specification.
+
 **Status:** design-record study, 2026-11-28. **Not a contract change.** It answers one
 question: how many copper layers does BRD-01 need, and what does each tier buy?
-**Verdict: 4 layers, `SIG / GND / PWR / SIG`.** The tier is set by the need for one
-unbroken return plane plus one plane for the ten non-ground rails. It does *not*
-depend on transmission-line length or on netlist density — both are shown below to
-be easier than they first looked. 6 buys optionality this board does not use;
-8 and 10 buy nothing that is on the schematic.
+The analysis below originally concluded **4 layers, `SIG / GND / PWR / SIG`**, on
+the grounds that one unbroken return plane plus one plane for the ten non-ground
+rails was sufficient and that transmission-line length and netlist density did not
+force a higher tier. That conclusion is **superseded by the decision above**; the
+numbers and argument are retained as evidence, not as a recommendation.
 
 Scope limits (fixed, not reopened here): BRD-01 is one ~250 × 200 mm × 1.6 mm board
 (`system_schematic.md:17`, `contract/decisions_log.md:41` row #25); the FPGA is locked
@@ -328,7 +334,7 @@ OSH Park, 0.30 mm drill if the board rule is not lowered); copper-to-edge ≥ 0.
 (`hardware/brd-01/kicad/brd-01.kicad_pro:145`). The 60 exit channels and 10–11 PWR
 islands are from §2.2 and §2.3.
 
-### 3.1 4 layers — `SIG / GND / PWR / SIG` **(recommended)**
+### 3.1 4 layers — `SIG / GND / PWR / SIG` **(original proposal; superseded)**
 
 | Layer | Assignment | Detail |
 |---|---|---|
@@ -346,7 +352,7 @@ for 10–11 rails (§2.3), two-layer BGA escape (§2.2), heat spreading (§2.7).
 **Residual:** the bottom-layer channel is an exact-fit 0.50 mm gap, and any fast
 net forced onto L4 loses its GND reference.
 
-### 3.2 6 layers — `SIG / GND / SIG / PWR / GND / SIG`
+### 3.2 6 layers — `SIG / GND / SIG / PWR / GND / SIG` **(ADOPTED)**
 
 | Layer | Assignment | Detail |
 |---|---|---|
@@ -469,9 +475,14 @@ constraints in §2–4.
 
 ---
 
-## 6. Recommendation
+## 6. Recommendation (SUPERSEDED — team decided 6 layers; see banner and §10)
 
-**Use 4 layers: `SIG / GND / PWR / SIG`.** Write the stackup before routing so L2
+**Original recommendation, retained as evidence: 4 layers, `SIG / GND / PWR / SIG`.**
+The team decided otherwise on 2026-11-28: the 4-layer tier was feasible on paper,
+but the 0.50 mm exact-fit BGA escape channel (§2.2) carried no fabrication margin
+and a respin would cost far more than the ~$775 six-board price delta (§5). The
+reasoning in this section is therefore a record of the analysis, not current
+guidance; §10 is the adopted specification. Write the stackup before routing so L2
 is genuinely solid under U4/U1, the §2.6 moats sit between zones, and a `BGA`
 netclass with 0.15 mm clearance exists before the first escape route is drawn.
 
@@ -502,21 +513,24 @@ retuning**, because the routes are lumped by the datasheet edge rate either way.
    `min_through_hole_diameter`; OSH Park also needs ≥0.254 mm and ≥4 mil annular.
    Mitigation: apply the netclass/rule edits in §8 before layout.
 
-**Escalation triggers (specific)**
+**Escalation triggers (specific, restated for the adopted 6-layer baseline)**
 
-- **4 → 6** only if post-placement DRC cannot route the 37 interior exits through
-  the 60 available gaps at 0.20/0.15 mm, or a fast net cannot stay on L1 over
-  unbroken L2. Add L3 signal + L5 GND as in §3.2.
-- **6 → 8** only if a second ADC or a genuinely separate analogue PWR plane is
-  added by contract change, or the FPGA ball count grows beyond this survey's
-  fixed 256-ball part. Neither is on the roadmap.
-- **8 → 10** only if embedded capacitance becomes a written requirement or an
-  interface above ~100 MHz is added. Both currently contradict decision #26.
+- **4 → 6 — historical; this is why 6 was chosen.** The 4-layer trigger was that
+  post-placement DRC might not route the 37 interior exits through the 60 gaps at
+  0.20/0.15 mm, or that a fast net could not stay on L1 over unbroken L2. The team
+  bought that margin up front rather than testing it, so this trigger is closed.
+- **6 → 8** only if the FPGA IO count grows beyond this survey's fixed 49 used
+  signal balls / 256-ball part, a second ADC is added, or an interface above
+  ~100 MHz appears. A genuinely separate analogue PWR plane by contract change
+  would also qualify. None is on the roadmap.
+- **8 → 10** only if embedded capacitance becomes a written requirement or a
+  further interface above ~100 MHz is added. Both currently contradict decision #26.
 
 **Open question with a layer-count consequence:** none. Ground split/unified is
 settled at `system_schematic.md:403-407` (split pours, one-point joins); bridge
 width is an implementation detail. If a future contract change replaces the star
-with an uninterrupted ground, L2 becomes a solid pour and 4 layers still works.
+with an uninterrupted ground, L2 becomes a solid pour; the adopted 6-layer stack
+is unaffected.
 
 ---
 
@@ -589,3 +603,167 @@ with an uninterrupted ground, L2 becomes a solid pour and 4 layers still works.
 **Web (read 2026-11-28):** URLs, datasheet page and fab pages are given in §2.4
 and §5. Derived numbers (area, dogbone clearances, 60 exit channels, 10–11 islands,
 delays, per-square-inch prices) are computed in §1–5 from those sources.
+
+---
+
+## 10. Adopted 6-layer layout specification
+
+This section is the build instruction for the **decided** `SIG / GND / SIG / PWR /
+GND / SIG` stack. It is self-contained: §1–§9 remain the evidence trail.
+
+### 10.1 Layer table
+
+| Layer | KiCad name | Function |
+|---|---|---|
+| L1 | F.Cu | Components, dogbone escape, 12 outer-ring signal fans, 13 interior exits (planning split), DAC CS/SCLK/SDI, MCLK. Over L2. |
+| L2 | In1.Cu | **GND, solid plane carrying the moats.** Driver-zone power ground and receiver-zone analogue ground are separate regions bridged once at the star under the power entry; within the receiver, analogue and ADC-digital regions join at the ADC AGND/DGND pins (`system_schematic.md:403-407`). **Moats and their location belong on L2 only.** Keep L2 unbroken beneath U4 and U1; no moat may cross under a fast trace. |
+| L3 | In2.Cu | Signal stripline between L2 GND and L4 PWR. Carries 12 interior exits (planning split) and the ADC DCLK/DOUT lanes that benefit from a stripline reference. **Reference is L2, not L4** — L4 is islanded PWR, so keep L2 solid under every L3 route. |
+| L4 | In3.Cu | **PWR islands**, 10–11 of them (§10.2). No high-speed route and no second GND star here. |
+| L5 | In4.Cu | **GND, solid, no moats.** Stays solid beneath U4 and U1. Stitch to L2 only inside the receiver/FPGA region; never across the L2 driver moat, which would bypass the single star. Gives L6 a continuous return. |
+| L6 | B.Cu | Signal: 12 interior exits (planning split), low-speed/host/FG/pen connector routes, thermal copper under the eight LMH6321. No fast nets. Reference is L5. |
+
+The analogue zone's ground region therefore lives on **L2** (receiver polygon,
+bridged at the power-entry star and at the ADC pins); **L5 stays solid** and is
+stitched to L2 only where it does not create a second return path.
+
+### 10.2 Rail-to-layer map (L4)
+
+| Group | Islands on L4 | Count |
+|---|---|---:|
+| FPGA core/aux | +1V0_FPGA, +1V8_FPGA | 2 |
+| FPGA IO / ADC IO / logic | +3.3V (one island, or two if split between receiver and driver ends) | 1–2 |
+| Analogue | +5VA, +12VA, −12VA | 3 |
+| Excitation | +5V_EXC, +6V | 2 |
+| Driver | +15V_FUSED, +15V | 2 |
+| **Total** | | **10–11** |
+
+Rail ownership: `power_tree_v2.md:473-480`, `contract/icd/power.md:15-27`;
+zone placement: `system_schematic.md:142-382,401-423`.
+
+**What must not be adjacent:**
+
+- No fast net on L3 or L6 may use L4 as its reference; L3 references L2, L6
+  references L5. PWR islands are polygons, not return planes.
+- Analogue islands (+5VA, +12VA, −12VA, +5V_EXC) must not abut the switching
+  islands (+6V, +15V_FUSED) without a moat/keep-out; switching returns must stay
+  out of the receiver ground (`power_tree_v2.md:386-389`).
+- L5 must not be stitched to L2 across the driver moat, and no second star bridge
+  may be placed under the ADC. The only joins are the two in §10.1.
+
+### 10.3 Recomputed FTG256 escape
+
+Unchanged physical facts (§1.3, §2.2): 49 signal nets on 49 balls, 12 on the outer
+ring, **37 interior exits**, and **60 perimeter channels** (15 inter-ball gaps ×
+4 edges). The 68 P/G balls reach the planes through their own vias and do not
+consume perimeter channels.
+
+With L3 available, exits may split between L1, L3 and L6. Planning split (to be
+confirmed by placement — layout has not started):
+
+| Layer | Exits | Per-layer occupancy |
+|---|---:|---:|
+| L1 F.Cu | 12 outer-ring fans + 13 interior = 25 | **25/60 = 42 %** |
+| L3 In2.Cu | 12 interior | **12/60 = 20 %** |
+| L6 B.Cu | 12 interior | **12/60 = 20 %** |
+| Aggregate | 49 | **49/180 = 27 %** of three signal layers × 60 gap-slots |
+
+In the adopted stack the third signal layer is **L6 (B.Cu)**, not L4 — L4 is the
+PWR island layer (§10.1). The split is a placement proposal, not a measured result.
+
+The 62 % single-layer occupancy of the 4-layer case is gone: no signal layer now
+carries more than 42 %, and total capacity is 180 gap-slots against 49 exits.
+
+**Exact-fit channels.** The exact-fit 0.50 mm passage is no longer a constraint on
+the tier or on escape capacity: it is no longer the sole path for 37 exits. Two
+geometrically exact-fit locations remain and are named for the layout engineer:
+
+- the **via-lattice gaps on L3 and L6**, where adjacent 0.50 mm via pads at
+  1.0 mm pitch leave 0.50 mm, equal to the 0.20 mm track plus 2 × 0.15 mm
+  clearance; these are now optional overflow, not mandatory;
+- the **L1 channel beside a diagonal dogbone**, where the via annulus reduces the
+  0.60 mm ball-pad gap to exactly 0.15 mm clearance on one side.
+
+If either proves unmanufacturable, the remedy to evaluate is a smaller via pad
+(requires lowering `min_via_diameter`, §10.4); any further stackup change goes back
+to the team, since the tier is already decided.
+
+### 10.4 Via and drill geometry
+
+| Item | Value | Aspect at 1.6 mm |
+|---|---|---|
+| Via, general | 0.25 mm drill / 0.50 mm pad (annular 0.125 mm) | **6.4:1** |
+| Via, OSH Park build | 0.26 mm drill / 0.50 mm pad (annular 0.12 mm; its minimum drill is 0.254 mm, minimum annular 4 mil = 0.1016 mm) | **6.15:1** |
+| Via, no board-rule edit | 0.30 mm drill / 0.50 mm pad (annular 0.10 mm exactly; 1.6 µm short of OSH Park's annular minimum) | **5.33:1** |
+| Track / clearance under the FPGA | 0.20 mm / 0.15 mm | — |
+| Copper-to-edge | 0.50 mm (unchanged) | — |
+
+**Project minimums that still block this** (`hardware/brd-01/kicad/brd-01.kicad_pro:143,145,155-158,504,511,515,517-518`):
+
+- `min_through_hole_diameter 0.30` (line 155) rejects 0.25 and 0.26 mm drills —
+  verified by throwaway-board DRC (`drill_out_of_range`). Lower it to 0.25
+  (0.26 for an OSH Park build).
+- `min_via_diameter 0.50` (line 158) is met **exactly** by the 0.50 mm pad and
+  blocks shrinking the pad to 0.45 mm to buy channel margin. Do not change it
+  without a fab conversation.
+- `min_via_annular_width 0.10` (line 157) is met by 0.125 / 0.12 mm; the
+  0.30 mm-drill fallback sits exactly on it.
+- `min_track_width 0.20` (line 156) forbids the 0.15 mm trace used in the original
+  4-layer arithmetic; 0.20 mm is the floor.
+- Board `min_clearance 0.00` (line 143) permits a netclass override; the `Default`
+  netclass clearance 0.20 (line 504) does **not** fit the 0.50 mm channel.
+- `Default` netclass via 0.60 / drill 0.30 (lines 517–518) leaves only a 0.40 mm
+  inter-via gap and must not be used under the FPGA.
+
+**Exact netclass to create and assign:** name **`BGA`**, `clearance = 0.15 mm`,
+`track_width = 0.20 mm`, `via_diameter = 0.50 mm`, `via_drill = 0.25 mm`
+(0.26 mm for OSH Park), assigned to all **117 assigned U4 balls** (49 signal +
+68 P/G). All other nets keep `Default`. Keep `min_copper_edge_clearance = 0.50`
+(line 145).
+
+### 10.5 Impedance position
+
+Carry over §2.4: the DAC80508 datasheet (SLASEL1D Rev. D, PDF p.28, Table 7
+footnote (1), `https://www.ti.com/lit/ds/symlink/dac80508.pdf`, read 2026-11-28)
+specifies `tR = tF = 1 ns/V`, i.e. **3.3 ns** at VIO 3.3 V. At 150 mm/ns the
+critical length `tR/6` is **82.5 mm**; the 30–50 mm DAC SPI routes and the ADC
+lanes are shorter than that. **There is no controlled-impedance requirement.**
+A requirement would appear with an interface above ~100 MHz or a route longer
+than ~82.5 mm at this edge rate (or a materially faster driver).
+
+For the 6-layer quote: request the fab's **standard 6-layer stackup** and ask them
+to quote **with and without impedance control as an option** — JLCPCB lists
+controlled impedance on even layers ≥4 at ±10 %, and OSH Park publishes an
+impedance table — but **do not put 50 Ω on any netclass or make it a purchase
+requirement**. Electrically it is optional; the return planes in §10.1 are what
+matter.
+
+### 10.6 What the extra two layers removed
+
+- **Exact-fit escape channel:** 37 exits were confined to one bottom layer at
+  62 % occupancy; they now split across three signal layers at ≤42 % each
+  (§10.3). Effect: the tier no longer depends on a zero-margin passage.
+- **L4-over-islanded-PWR reference:** fast nets no longer have to sit over the
+  islanded PWR layer; L3 stripline references solid L2 and L6 references solid L5.
+  Effect: no fast net loses its return path because of a plane split.
+- **ADC-lane reference question:** DCLK + DOUT×4 can be routed as matched
+  stripline on L3 over L2, instead of competing with escape on L1/L4. Effect:
+  length matching (§2.5) has a dedicated, well-referenced channel.
+
+### 10.7 Still open before routing
+
+1. **`Edge.Cuts` does not exist** — the 250 × 200 mm outline is documentation only
+   (`system_schematic.md:17`; board file lines 10–12 and 0 Edge.Cuts drawings).
+2. **The project is still set to 2 copper layers** — set 4 then 6 via Board Setup
+   → Layers and fill the Stackup Editor (`hardware/brd-01/kicad/brd-01.kicad_pcb:10-12`).
+3. **DAC CS/SCLK capture short** — `Net-(U4B-IO_L2N_T0_34)` ties U4.M1 + U4.M2,
+   feeding R145 → `DAC_CS` and R146 → `DAC_SCLK`; the PCB already has separate
+   `/fpga/DAC_SCLK_SRC` (lines 16210, 19237) and `/fpga/DAC_CS_SRC` (lines 19247,
+   130220). Fix in the schematic before routing (§1.3).
+4. **Thermal-via arrays** under the eight LMH6321 PowerPADs: count and geometry
+   **UNVERIFIED** (`system_schematic.md:450-452`,
+   `driver_power_requirements.md:246-247`).
+5. **Creepage/isolation figures** for U5 MGJ2D151515SC and the 15 V input:
+   IEC 60601-class distances **UNVERIFIED** pending pollution degree / OV category
+   (`driver_power_requirements.md:117,120-121,162`).
+6. **Netclass and board-rule edits** from §10.4: create `BGA`, lower
+   `min_through_hole_diameter`, and decide the 0.25 vs 0.26 drill with the fab.
