@@ -14,7 +14,6 @@ Sheet names below are KiCad sheet names: `power`, `driver`, `receiver`, `fpga`, 
 | Designator | Physical type (value in netlist) | Carries | Direction | Sheet |
 |---|---|---|---|---|
 | `J1` | DC barrel jack, PJ-079BH | 15 V DC from the external medical 60 W adapter; pins 1 (+), 2 (return); pin 3 and shield are **no-connect** | in | `power` |
-| `J750` | 2-pin terminal block, 1715721 | pin 1 on `+15V_FUSED`; **pin 2 is a no-connect** (no panel E-stop relay loop is wired) | in | `power` |
 | `SW750` | on-board rearm pushbutton, B3F-1002-G | arm latch clock through R752/C755 → U754 → U753.C | in (local) | `power` |
 | `J20`–`J27` | 2-pin keyed FG headers, Molex 39-30-1020 | one coil pair each: `FG0_OUT`…`FG7_OUT` (drive, pin 1) and `FG0_RETURN`…`FG7_RETURN` (sense return, pin 2) to/from FG-01 | out + in (bidirectional pair) | `connectors` |
 | `J120`, `J125` | panel mini-XLR, IO-TXLR3-M-PS-1 | pen 1 / pen 2 coil pair on pins 2/3; pin 1 and shell to `/connectors/CHASSIS` | in (analog), shield out | `connectors` |
@@ -42,7 +41,7 @@ PMOS → `L760` + `C770` filter → `+15V_FUSED`, with `D1` SMBJ18A TVS and `C30
 `+15V_FUSED` feeds the `+6V` pre-regulator `U147` TPSM63604, the isolated
 `U5` MGJ2D151515SC (±15 V) and the eight LMH6321 coil loops **directly** — the
 field rail is unswitched. The arm latch (U751–U755, rearm via `SW750`) gates only
-`PICO_STOP_N` to the follower; `J750.2` is a no-connect. There is no K1/K2 relay
+`PICO_STOP_N` to the follower. There is no K1/K2 relay
 and no panel E-stop on BRD-01.
 
 | Rail | Made by | Feeds (relevant to I/O) |

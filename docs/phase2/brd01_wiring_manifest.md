@@ -165,7 +165,6 @@ None.
 |---|---|
 | unconnected-(J1-Pad3) | J1.3 (—, passive+no_connect) |
 | unconnected-(J1-Shield-PadSH) | J1.SH (Shield_SH, passive+no_connect) |
-| unconnected-(J750-Pin_2-Pad2) | J750.2 (Pin_2_2, passive+no_connect) |
 | unconnected-(U146-0P1V-Pad12) | U146.12 (0P1V_12, input+no_connect) |
 | unconnected-(U146-0P2V-Pad11) | U146.11 (0P2V_11, input+no_connect) |
 | unconnected-(U146-0P8V-Pad9) | U146.9 (0P8V_9, input+no_connect) |
@@ -211,7 +210,6 @@ None.
 |---|---|---|---|
 | J1.3 |  | passive+no_connect | No reason stated in schematic |
 | J1.SH | Shield_SH | passive+no_connect | No reason stated in schematic |
-| J750.2 | Pin_2_2 | passive+no_connect | No reason stated in schematic |
 | U146.11 | 0P2V_11 | input+no_connect | Unused TPS7A4701 ANY-OUT / NC pins left open (power_tree_v2 §4) |
 | U146.12 | 0P1V_12 | input+no_connect | Unused TPS7A4701 ANY-OUT / NC pins left open (power_tree_v2 §4) |
 | U146.17 | NC_17 | passive+no_connect | Unused TPS7A4701 ANY-OUT / NC pins left open (power_tree_v2 §4) |

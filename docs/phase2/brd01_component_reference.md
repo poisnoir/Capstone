@@ -286,15 +286,6 @@ Sheet: power (2) · Footprint: Connector_BarrelJack:BarrelJack_CUI_PJ-079BH_Hori
 | 3 | — | passive+no_connect | `unconnected-(J1-Pad3)` | — (no other pins on this net) |
 | SH | Shield_SH | passive+no_connect | `unconnected-(J1-Shield-PadSH)` | — (no other pins on this net) |
 
-#### J750 — 1715721, Conn_01x02
-
-Sheet: power (2) · Footprint: TerminalBlock_Phoenix:TerminalBlock_Phoenix_MKDS-1,5-2-5.08_1x02_P5.08mm_Horizontal · 2 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | Pin_1_1 | passive | `+15V_FUSED` | D1.1, C30.1, L760.2, C803.1, R803.1, U147.1 — 40 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 2 | Pin_2_2 | passive+no_connect | `unconnected-(J750-Pin_2-Pad2)` | — (no other pins on this net) |
-
 #### SW750 — B3F-1002-G, SW_Push
 
 Sheet: power (2) · Footprint: Button_Switch_THT:SW_PUSH_6mm_H4.3mm · 2 pins
@@ -5082,7 +5073,6 @@ Component → the passives that exist to serve it. `—` means no R/C/L was foun
 |---|---|
 | F1 | input / output filter capacitor: L1 (7448225007) on Net-(F1-Pad2) |
 | J1 | — |
-| J750 | — |
 | SW750 | pull-up resistor: R751 (10k) on Net-(R751-Pad2); series / termination resistor: R752 (1k) on Net-(R751-Pad2) |
 | TP760 | — |
 | TP761 | — |
@@ -5285,7 +5275,7 @@ component (rail decoupling); it is then listed on each.
 - Passives whose host came from the secondary rule rather than a supply/set/
   feedback/bias/enable pin: 241 (mostly signal filters and series resistors).
 - Components with no supporting passive under the strict rule: **60**.
-- Components with none after the secondary rule: **44**: power D1, J1, J750,
+- Components with none after the secondary rule: **43**: power D1, J1,
   L1, TP760–TP763; driver TP200–TP203, TP210–TP217, TP820–TP822; receiver
   D521, D523, D531, D533, D534; fpga TP792; connectors D750, J20–J27, J121–J123,
   J126–J128. These are test points, panel headers, diodes and the 4-pin input
