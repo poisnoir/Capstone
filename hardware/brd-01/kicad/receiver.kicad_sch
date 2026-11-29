@@ -3164,7 +3164,7 @@
 	)
 	(text "Pen 1 | INA163 gain 35; 100 Ω input pairs and 10 µF coupling"
 		(exclude_from_sim no)
-		(at 20.32 97.79 0)
+		(at 27.432 78.232 0)
 		(effects
 			(font
 				(size 2.54 2.54)
@@ -3243,12 +3243,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "2e9e0295-10aa-4e9f-8a98-15e908d7ecd1")
-	)
-	(junction
-		(at 384.81 43.18)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3152ad4d-818f-4a75-ac4a-23c125c85dce")
 	)
 	(junction
 		(at 133.35 240.03)
@@ -3371,12 +3365,6 @@
 		(uuid "8de3171b-e918-4730-83b2-c93c7f63c099")
 	)
 	(junction
-		(at 116.84 135.89)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "8f4eb9b3-3098-467a-87fe-4dec28ddd14f")
-	)
-	(junction
 		(at 246.38 261.62)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3393,12 +3381,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9fc2eb39-5151-4ca0-bc95-f1b9e6751288")
-	)
-	(junction
-		(at 184.15 58.42)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "a2205b58-a030-4b9a-b941-ac34f92c5262")
 	)
 	(junction
 		(at 135.89 45.72)
@@ -3926,16 +3908,6 @@
 	)
 	(wire
 		(pts
-			(xy 386.08 31.75) (xy 384.81 31.75)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "196312bc-5f73-4200-b203-5837feeefb99")
-	)
-	(wire
-		(pts
 			(xy 406.4 58.42) (xy 359.41 58.42)
 		)
 		(stroke
@@ -4386,7 +4358,7 @@
 	)
 	(wire
 		(pts
-			(xy 384.81 43.18) (xy 359.41 43.18)
+			(xy 359.41 43.18) (xy 452.12 43.18)
 		)
 		(stroke
 			(width 0)
@@ -4656,6 +4628,16 @@
 	)
 	(wire
 		(pts
+			(xy 289.56 76.2) (xy 336.55 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "47d76dac-b45b-4581-b045-0cfe41056123")
+	)
+	(wire
+		(pts
 			(xy 430.53 317.5) (xy 425.45 317.5)
 		)
 		(stroke
@@ -4763,16 +4745,6 @@
 			(type default)
 		)
 		(uuid "5086eb4a-eae7-4884-b8cc-bfde1f9bf770")
-	)
-	(wire
-		(pts
-			(xy 280.67 76.2) (xy 336.55 76.2)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "50fd5507-f8be-4df6-ba08-8818fa0a651a")
 	)
 	(wire
 		(pts
@@ -5576,16 +5548,6 @@
 	)
 	(wire
 		(pts
-			(xy 384.81 43.18) (xy 452.12 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8a32d8a5-659a-4c24-9ee3-25c1d31f8a87")
-	)
-	(wire
-		(pts
 			(xy 256.54 57.15) (xy 256.54 62.23)
 		)
 		(stroke
@@ -5743,6 +5705,16 @@
 			(type default)
 		)
 		(uuid "937dbb67-f7b2-4807-a070-b6496df5a2d7")
+	)
+	(wire
+		(pts
+			(xy 289.56 39.37) (xy 289.56 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9388202f-3628-43ad-a2dd-5dfa46379c79")
 	)
 	(wire
 		(pts
@@ -6016,7 +5988,7 @@
 	)
 	(wire
 		(pts
-			(xy 280.67 66.04) (xy 280.67 68.58)
+			(xy 289.56 22.86) (xy 289.56 31.75)
 		)
 		(stroke
 			(width 0)
@@ -6816,7 +6788,7 @@
 	)
 	(wire
 		(pts
-			(xy 201.93 30.48) (xy 201.93 50.8)
+			(xy 201.93 22.86) (xy 201.93 50.8)
 		)
 		(stroke
 			(width 0)
@@ -6973,16 +6945,6 @@
 			(type default)
 		)
 		(uuid "df868d50-a8e9-4de6-b8cb-caafe0a1508b")
-	)
-	(wire
-		(pts
-			(xy 384.81 31.75) (xy 384.81 43.18)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e0156342-f09b-4b5f-bec3-3fff48a3c7c1")
 	)
 	(wire
 		(pts
@@ -7324,6 +7286,16 @@
 		)
 		(uuid "235670bb-cf43-4560-a4d6-e7b95f5b4e86")
 	)
+	(label "ADC_VCM"
+		(at 452.12 43.18 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "24b4f894-a6df-4045-8a6d-b1d7f7fdbd17")
+	)
 	(label "AIN3-"
 		(at 401.32 227.33 0)
 		(effects
@@ -7383,6 +7355,26 @@
 			(justify right)
 		)
 		(uuid "3f343544-654d-40bd-a10c-0ca0b8abf6cc")
+	)
+	(label "REGCAPB"
+		(at 427.99 50.8 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "44f25c15-ec24-4562-b7be-46268ac6227b")
+	)
+	(label "DREGCAP"
+		(at 444.5 45.72 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "49fe3080-a649-414c-922b-b744af9cc6db")
 	)
 	(label "AIN0+"
 		(at 530.86 331.47 0)
@@ -7464,6 +7456,16 @@
 		)
 		(uuid "a47ea592-0771-49dd-b30c-5c010ee664cd")
 	)
+	(label "REGCAPA"
+		(at 435.61 48.26 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "afaab84c-da92-4789-9523-9c57948e0c0b")
+	)
 	(label "AIN0-"
 		(at 382.27 118.11 180)
 		(effects
@@ -7483,16 +7485,6 @@
 			(justify right)
 		)
 		(uuid "b27aaf1c-5816-41ce-a0e0-1d7ab5336bb8")
-	)
-	(label "ADC_VCM"
-		(at 386.08 31.75 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "bc1d3406-1612-4b19-a578-b5cd152ec46f")
 	)
 	(label "AIN1-"
 		(at 344.17 157.48 0)
@@ -7992,16 +7984,6 @@
 			)
 		)
 	)
-	(label "ADC_VCM"
-		(at 452.12 43.18 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "24b4f894-a6df-4045-8a6d-b1d7f7fdbd17")
-	)
 	(global_label "GND"
 		(shape passive)
 		(at 383.54 245.11 270)
@@ -8464,16 +8446,6 @@
 			)
 		)
 	)
-	(label "REGCAPB"
-		(at 427.99 50.8 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "44f25c15-ec24-4562-b7be-46268ac6227b")
-	)
 	(global_label "-12VA"
 		(shape passive)
 		(at 48.26 326.39 270)
@@ -8495,16 +8467,6 @@
 				)
 			)
 		)
-	)
-	(label "DREGCAP"
-		(at 444.5 45.72 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "49fe3080-a649-414c-922b-b744af9cc6db")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -9102,7 +9064,7 @@
 	)
 	(global_label "+12VA"
 		(shape passive)
-		(at 201.93 30.48 180)
+		(at 201.93 22.86 180)
 		(effects
 			(font
 				(size 1 1)
@@ -9111,7 +9073,7 @@
 		)
 		(uuid "85690d8f-9b1b-43e8-92e2-49f73944c678")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 201.93 30.48 0)
+			(at 201.93 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9320,16 +9282,6 @@
 			)
 		)
 	)
-	(label "REGCAPA"
-		(at 435.61 48.26 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "afaab84c-da92-4789-9523-9c57948e0c0b")
-	)
 	(global_label "+5VA"
 		(shape passive)
 		(at 518.16 44.45 90)
@@ -9442,7 +9394,7 @@
 	)
 	(global_label "+3.3V"
 		(shape passive)
-		(at 280.67 66.04 90)
+		(at 289.56 22.86 0)
 		(effects
 			(font
 				(size 1 1)
@@ -9451,7 +9403,7 @@
 		)
 		(uuid "b98c4f2d-97d3-45f3-8e93-ca5cd961d19a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 280.67 66.04 90)
+			(at 289.56 22.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16058,7 +16010,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 280.67 72.39 0)
+		(at 289.56 35.56 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -16068,7 +16020,7 @@
 		(dnp no)
 		(uuid "8843611a-230c-43cf-8641-59b5b3602347")
 		(property "Reference" "R180"
-			(at 285.242 71.12 0)
+			(at 294.132 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16078,7 +16030,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 285.242 73.12 0)
+			(at 294.132 36.29 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16088,7 +16040,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 408.94 -204.47 90)
+			(at 417.83 -241.3 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16099,7 +16051,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 406.4 -204.47 0)
+			(at 415.29 -241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16109,7 +16061,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 406.4 -204.47 0)
+			(at 415.29 -241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
