@@ -14,7 +14,6 @@ Sheet names below are KiCad sheet names: `power`, `driver`, `receiver`, `fpga`, 
 | Designator | Physical type (value in netlist) | Carries | Direction | Sheet |
 |---|---|---|---|---|
 | `J1` | DC barrel jack, PJ-079BH | 15 V DC from the external medical 60 W adapter; pins 1 (+), 2 (return); pin 3 and shield are **no-connect** | in | `power` |
-| `J750` | 2-pin terminal block, 1715721 | pin 1 on `+15V_FUSED`; **pin 2 is a no-connect** (no panel E-stop relay loop is wired) | in | `power` |
 | `SW750` | on-board rearm pushbutton, B3F-1002-G | arm latch clock through R752/C755 → U754 → U753.C | in (local) | `power` |
 | `J20`–`J27` | 2-pin keyed FG headers, Molex 39-30-1020 | one coil pair each: `FG0_OUT`…`FG7_OUT` (drive, pin 1) and `FG0_RETURN`…`FG7_RETURN` (sense return, pin 2) to/from FG-01 | out + in (bidirectional pair) | `connectors` |
 | `J120`, `J125` | panel mini-XLR, IO-TXLR3-M-PS-1 | pen 1 / pen 2 coil pair on pins 2/3; pin 1 and shell to `/connectors/CHASSIS` | in (analog), shield out | `connectors` |
@@ -42,7 +41,7 @@ PMOS → `L760` + `C770` filter → `+15V_FUSED`, with `D1` SMBJ18A TVS and `C30
 `+15V_FUSED` feeds the `+6V` pre-regulator `U147` TPSM63604, the isolated
 `U5` MGJ2D151515SC (±15 V) and the eight LMH6321 coil loops **directly** — the
 field rail is unswitched. The arm latch (U751–U755, rearm via `SW750`) gates only
-`PICO_STOP_N` to the follower; `J750.2` is a no-connect. There is no K1/K2 relay
+`PICO_STOP_N` to the follower. There is no K1/K2 relay
 and no panel E-stop on BRD-01.
 
 | Rail | Made by | Feeds (relevant to I/O) |
@@ -349,9 +348,9 @@ unassigned, but the remaining bank 14/15/34 spares and the XADC pins have no doc
 - No power-good net reaches U4: `PG_6V`/`PG_1V0`/`PG_1V8` are local to the `power` sheet and
   only feed regulator enables. The "power-good/sync" row is the `BUCK_SYNC` clock only.
 - K1/K2 were removed from BRD-01: draft mushroom/relay symbols remain in the
-  shared library but no relay is instantiated; `SW750` is the on-board rearm
-  contact and `J750.2` is a no-connect. This is a closed scope change, not a
-  relay-selection decision.
+  shared library but no relay is instantiated, the `J750` panel-harness
+  terminal was deleted with it, and `SW750` is the on-board rearm contact.
+  This is a closed scope change, not a relay-selection decision.
 
 ---
 
