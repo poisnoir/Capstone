@@ -8327,16 +8327,6 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 274.32) (xy 238.76 274.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "557f9c47-c1e2-45bd-9d84-33ecfcb68bc3")
-	)
-	(wire
-		(pts
 			(xy 162.56 382.27) (xy 162.56 375.92)
 		)
 		(stroke
@@ -12803,28 +12793,6 @@
 		(uuid "b521bc4a-d667-4ebd-9666-84a4d652fdd6")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 495.3 106.68 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PICO_STOP_REQ_N"
-		(shape passive)
-		(at 238.76 274.32 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "b5e1d5c0-1387-4951-8572-985c45de079a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22422,5 +22390,21 @@
 			(type default)
 		)
 		(uuid "f596992f-5c58-4cf2-93e9-bd6ff014aa79")
+	)
+	(no_connect
+		(at 243.84 274.32)
+		(uuid "ea620b28-1efe-4eee-bb8e-e7c663896faf")
+	)
+	(no_connect
+		(at 243.84 266.7)
+		(uuid "ee6e3cde-c1ac-4783-9a86-39894d8b2b29")
+	)
+	(no_connect
+		(at 243.84 264.16)
+		(uuid "40792c59-5b92-4017-9850-265bf5bfa501")
+	)
+	(no_connect
+		(at 243.84 276.86)
+		(uuid "373c6115-d779-4aa0-9568-5ecc5f8faf56")
 	)
 )
