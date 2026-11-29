@@ -1,7 +1,8 @@
 # Phase 2 — System schematic (Rev A, board level)
 
-**Status:** Rev A draft, 2026-10-27; updated 2026-11-25 for arm-only STOP (#30),
-power tree v2 (#31) and option-D FPGA (#26). This is the
+**Status:** Rev A draft, 2026-10-27; updated 2026-11-29 for the independent
+manipulator (#37: no J123 / arm-stop latch on BRD-01); earlier updates for
+arm-only STOP (#30), power tree v2 (#31) and option-D FPGA (#26). This is the
 board-level schematic and interface document for the Phase 2 design review. It
 states the rails, connectors, channel map, and signal nets; the contract is the
 approval gate. The EDA capture (KiCad) adds symbols, footprints, and pin numbers;
@@ -14,7 +15,7 @@ left-to-right, power top-to-bottom, faults red dashed, calibration blue dashed.
 
 | Board | Function | Size | Power |
 |---|---|---|---|
-| **BRD-01** | **single electronics board** — power entry + DC-DC/LDO; FPGA + clock (§6.0); DAC80508 + 8× LTC1563-2 + 8 current loops + current sense; receiver (INA163 + ADA4940-2 + AD7768-4 + ADR434); FG and pen connectors; arm STOP latch (no panel E-stop) | ~250 × 200 mm, 6-layer | +15 V in |
+| **BRD-01** | **single electronics board** — power entry + DC-DC/LDO; FPGA + clock (§6.0); DAC80508 + 8× LTC1563-2 + 8 current loops + current sense; receiver (INA163 + ADA4940-2 + AD7768-4 + ADR434); FG and pen connectors; **no arm link / arm-stop latch / panel E-stop** (#37) | ~250 × 200 mm, 6-layer | +15 V in |
 | FG-01 | 8 vendor emitter coils on machined plates (passive; mechanically separate) | 8 × ~91 mm PCB + 2 plates | passive |
 | PEN-01 | Coil B + cable + mini-XLR | pen | passive |
 | PMS-01 | Pico 2 + XYZ stage + camera | bench | 5 V |
@@ -111,8 +112,9 @@ the field path (#30).
 **Protection at the adapter input:** F1 3 A slow-blow, D1 TVS (SMBJ18A),
 L1 common-mode choke, C1 1000 µF/25 V, reverse-polarity MOSFET or ideal diode.
 No E-stop contact remains in the power path: +15 V_FUSED feeds the driver
-continuously. An overcurrent trip still clears the hardware latch, which now
-asserts the arm STOP line instead of removing the field rail.
+continuously. An overcurrent trip is reported on `/DRIVER_FAULT_N` to the FPGA
+and the comparators; the arm latch and the arm STOP line left BRD-01 with the
+manipulator link (#37), so a fault no longer asserts an arm STOP from this board.
 
 **Power budget at 150 mA:** driver 8×0.15×15 ≈ 18 W; FPGA/ADC/analog ≈ 6 W;
 losses ≈ 3 W; total ≈ 27 W of the 60 W adapter. At 250 mA the driver is ≈ 30 W;
@@ -221,37 +223,34 @@ R_store7 ──► A17 buffer ──┘
   input comes from `R710` 52.3 kΩ 0.1 % between +3.3 V and the reference node
   and `R711` 10 kΩ 0.1 % from that node to GND, bypassed by `C710` 100 nF:
   \(V_{REF}\approx 3.3\times 10/(52.3+10)\approx 0.53\) V. There is no shunt
-  reference part. Open-drain fault bus to the FPGA and the hardware STOP latch.
+  reference part. Open-drain fault bus to the FPGA and the fault comparators
+  (no arm-stop latch remains on BRD-01, #37).
 - The summer is the \(Y_I\) phase reference; its group delay is fixed and
   absorbed by κ.
 
-### 4.5 Arm STOP / latch chain
+### 4.5 No arm link on BRD-01 (decision #37, 2026-11-29)
 
 ```text
-+15 V_RAW ──► F1 ──► +15 V_FUSED ──► 8× LMH6321      (no E-stop contact)
++15 V_RAW ──► F1 ──► +15 V_FUSED ──► 8× LMH6321      (unswitched; no E-stop contact)
 
-U4.P4 ──► PICO_STOP_REQ_N ──┐
-            R754 pull-down  ├──► U755 74LVC1G08 ──► PICO_STOP_N ──► J123.5
-U753.5 (Q) ─► /power/ARM_Q ─┘        (U753.3 ~Q = no-connect)
+/DRIVER_FAULT_N ──► U4.R1 + U600–U603 comparators   (board-local fault only)
+U4.P4 ──► no-connect                                (was PICO_STOP_REQ_N)
 ```
 
-- There is no panel mushroom or K2 relay on BRD-01. The field rail is never
-  interrupted by a stop.
-- `PICO_STOP_N` is active low. U755 (74LVC1G08) ANDs the FPGA request on
-  `U755.1` with the latch output `U753.5 (Q)` on `/power/ARM_Q` → `U755.2`;
-  either input low asserts STOP to the arm. `U753.3 (~Q)` is the **no-connect**,
-  not the arming signal — netlist evidence in
-  `docs/phase2/brd01_wiring_manifest.md` §5 item 1.
-- U753 is cleared at power-up/brownout by U751 and on overcurrent via
-  `/DRIVER_FAULT_N` → U752. With CLR asserted, `Q=0`, so STOP is asserted; the
-  latch is armed by SW750 (`Q=1`), which passes the FPGA request through.
-- R754 pulls the FPGA-side request low while the FPGA is unconfigured.
-- The watchdog is an **internal timer in the FPGA PL**. No TPS3823 or other
-  external supervisor part exists on BRD-01, and no watchdog part or net is
-  assigned in the schematic or BOM. Its only output is the FPGA request into
-  U755, so it can assert STOP solely through `PICO_STOP_N`. It therefore does
-  **not** restore a hardware-independent stop path: like a host request, it
-  depends on the configured FPGA fabric.
+- BRD-01 and the manipulator (Pico 2 / PMS-01) are **independent systems with
+  no electrical connection**. `J123`, `PICO_STOP_N`, `PICO_STOP_REQ_N`,
+  `/power/ARM_Q`, the U751–U755 / SW750 arm-stop latch and its R750–R754 /
+  C755 network were deleted from the schematic, netlist and PCB (owner decision
+  #37). Arm STOP is owned by the manipulator; BRD-01 neither requests nor
+  receives it.
+- There is no panel mushroom or K2 relay on BRD-01 and the field rail is never
+  interrupted by a stop. `/DRIVER_FAULT_N` is unchanged at `U4.R1` and the
+  U600–U603 comparators: a genuine FPGA/ADC/driver fault still stops the DDS
+  (zero scale + one TRIGGER) but does not drive any arm signal.
+- The FPGA watchdog remains an **internal timer in the FPGA PL** (no external
+  supervisor part). With the arm link gone its only effect is board-local: it
+  can gate the DDS, not command the manipulator. `U4.P4` is a no-connect; the
+  DDS/fault buses and all other FPGA pins are unchanged.
 
 ---
 
@@ -359,7 +358,7 @@ The pin list below is the on-board net assignment (no cable).
 | 23–35 | spare | — | **13** pins freed (no LDAC pin; 8-lane DAC removed) |
 | 36 | GND | power | — |
 | 37 | — | — | no-connect (was ESTOP_STATUS opto input; removed by #30) |
-| 38 | WATCHDOG_KICK | out | internal PL watchdog output; contributes to the FPGA `PICO_STOP_REQ_N` request into `U755` (netlist ball `U4.P4`), not a Pico/relay drive (#30) |
+| 38 | — | — | no-connect: was the FPGA `PICO_STOP_REQ_N` request into `U755` (netlist ball `U4.P4`); the arm link was removed by #37 |
 | 39 | FAULT_IRQ | in | wired-OR fault bus |
 | 40 | GND | power | — |
 
@@ -417,9 +416,11 @@ may swap coil→tone assignment; the tone set and 2 kHz spacing are fixed.
   on-board can, fan with
   filter; no metal within 150 mm of the tracking volume. The ICNIRP guard is
   non-metal and removable.
-- **Arm STOP (#30):** no panel E-stop on BRD-01; STOP is the AND of the host
-  request and the arm latch, and the field rail is unaffected. Tracker stays up
-  through a STOP; the last hardware-independent stop path is gone.
+- **Arm STOP (#30, superseded by #37):** no panel E-stop on BRD-01; the arm
+  latch and Pico link are gone, so STOP is owned entirely by the independent
+  manipulator. The field rail is unaffected by any stop and the tracker stays
+  up; BRD-01 has no hardware-independent arm stop path because it has no arm
+  connection at all.
 
 ---
 
@@ -438,8 +439,8 @@ may swap coil→tone assignment; the tone set and 2 kHz spacing are fixed.
 7. **DDS/DAC:** 8 tones, FTWs, amplitude/phase; DAC80508 216-bit frame (8 data +
    TRIGGER, `icd/dac_fpga.md`); LTC1563-2 filter; current-sense FFT.
 8. **Closed loop:** demod → solver → pose on the 7×7 grid; κ.
-9. **System:** arm STOP (field and pose continue), watchdog, thermal soak, EMI,
-   1-hour run.
+9. **System:** manipulator-owned arm STOP (separate system; field and pose on
+   BRD-01 continue), board-local watchdog, thermal soak, EMI, 1-hour run.
 
 ---
 

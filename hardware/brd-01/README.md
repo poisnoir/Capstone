@@ -9,7 +9,7 @@ electronics chain on one 6-layer board (layer count amended 2026-11-28, #36). Zo
 | FPGA + clock | XC7A35T-1FTG256C, QSPI, 32.768 MHz XO, USB-UART | #21, #26, SC-07 |
 | Excitation | DAC80508, 8× LTC1563-2, 8 current loops, current sense | #19, SC-03 |
 | Receiver | INA163 + ADA4940-2 + AD7768-4, reference, RC input network | #5, #17, SC-05 |
-| Connectors | FG-01, pen, Pico link (J123.1 no-connect), host | SC-05b, `contract/icd/pico_link.md` |
+| Connectors | FG-01, pen and host USB only; BRD-01 is independent of the manipulator (#37); `contract/icd/pico_link.md` now describes the PC↔Pico link (owned by the contract stream) | SC-05b, `contract/icd/pico_link.md` |
 
 Subfolders:
 
