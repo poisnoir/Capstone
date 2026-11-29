@@ -2,8 +2,9 @@
 
 **Project:** EM AccuBot, Team 25 (ELEC/COEN 490), Phase 2
 **Audience:** FPGA/numerics owner validating the pose-solver feasibility
-**Status:** Feasibility **proposal**, 2026-10-29. Does not reopen the full-FPGA-Pose
-architecture lock (`AGENTS.md`) or the M16 excitation. DIG-04 is the requirement this
+**Status:** Feasibility **proposal**, 2026-10-29. Does not reopen the pose-on-FPGA decision
+(`AGENTS.md`, amended by #37: motion processing, tremor filtering and logging are host-side,
+but the pose solve stays on the FPGA) or the M16 excitation. DIG-04 is the requirement this
 must close against; this file is the design being validated.
 **Scope:** the pose solve only. DDS, DAC/SPI, ADC capture and Goertzel are **out of
 scope** except where they define this block's inputs.
@@ -30,7 +31,8 @@ dataflow, the division strategy, and convergence on hard frames are.
 
 - Not a re-derivation of the physics. The model is a port of thesis Eq. (3.17)–(3.25).
 - Not an MCU-vs-FPGA argument. The solve is cheap; the FPGA is justified upstream
-  (integer-J DDS, 4-lane ADC deserialisation, gapless 49.152 MHz DAC SPI, stop path).
+  (integer-J DDS, 4-lane ADC deserialisation, gapless 49.152 MHz DAC SPI, deterministic
+  pose stream to the host). Under #37 the stop path is host→Pico, not an FPGA net.
   See §7 for the numbers behind this.
 - Not the M16 interface work — see `docs/handoff/m16-fpga-handoff.md`.
 

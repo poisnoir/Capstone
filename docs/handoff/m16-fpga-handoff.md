@@ -18,17 +18,19 @@ The excitation is now **one DAC80508** (16-bit, 8 channels, SPI, internal 2.5 V 
 ## 1.1 Role split — PL, host PC, Pico 2
 
 There is **no PS**. The FPGA is a PS-less Artix-7 on BRD-01; the Pico 2 is a separate MCU at the
-follower stage; the host PC is a laptop, not a board.
+follower stage; the host PC is a laptop, not a board. **Decision #37 (2026-11-29)** makes BRD-01
+and the manipulator electrically independent.
 
 | Block | Owns | Why |
 |---|---|---|
-| **PL** (Artix-7 XC7A35T) | DDS, SPI to DAC80508, ADC capture, Goertzel, LM/TRF solver, Kalman/scaling, host link, Pico link, status | Deterministic, parallel, common clock |
-| **Host PC** (USB-UART) | Pose log, calibration UI, camera/viz, offline κ fit, protocol config | Not hard real-time; already required for the magnified view |
-| **Pico 2** (follower MCU) | Step/dir, encoder loop, homing/limits, local stop/watchdog | Dedicated, deterministic, next to the motor drivers |
+| **PL** (Artix-7 XC7A35T) | DDS, SPI to DAC80508, ADC capture, Goertzel, LM/TRF solver, pose stream over `J124`, status | Deterministic, parallel, common clock |
+| **Host PC** (USB-C `J124` + Pico USB CDC) | Pose stream/log, motion processing (scaling, limits, coordinate mapping), tremor filter, setpoint stream, calibration UI, camera/viz, offline κ fit | Not hard real-time at the FPGA deadline; already required for the magnified view |
+| **Pico 2** (follower MCU) | Step/dir, encoder loop, homing/limits, local stop/watchdog on stale setpoint (>50 ms) / heartbeat (100 ms) | Dedicated, deterministic, next to the motor drivers |
 
-The host PC is **not** in the control loop: losing the link costs logging, not control. The Pico 2
-is not the pose solver, and the pose never goes through the PC. The PL→Pico link is a 1 m UART
-with a hardware STOP and a heartbeat.
+The FPGA streams pose to the PC and the PC streams the filtered setpoint to the Pico; **there is
+no FPGA↔Pico link, no `J123` and no hardware STOP level** (#37). There is no PC-side pose solver
+and the Pico is not the pose solver. Losing the host link now stops the arm locally; BRD-01's
+field, DDS/DAC and pose continue (#30/#37).
 
 ---
 
@@ -360,8 +362,9 @@ clock that supports 200 kSPS.
 abstract pins 1–40 below were the M16 proposal; BRD-01 uses real FTG256 balls and
 netlist names — use `docs/handoff/brd01_io_handoff.md` §3 for the authoritative
 map. Examples: `CLOCK_32M768` = ball D13 (not "pin 5 MCLK_ADC"), `ADC_DCLK` C11,
-`ADC_DOUT0…3` A8/A9/B9/A10, `DRIVER_FAULT_N` R1, `PICO_STOP_REQ_N` P4,
-`BUCK_SYNC` R3, host UART N1/P1, Pico TX/RX/HEARTBEAT N2/N3/P3. Rows 37–39 are
+`ADC_DOUT0…3` A8/A9/B9/A10, `DRIVER_FAULT_N` R1, `BUCK_SYNC` R3, host UART N1/P1. Under #37 the arm link is
+deleted: `PICO_STOP_REQ_N` (ball P4) and Pico TX/RX/HEARTBEAT (N2/N3/P3) are freed —
+the Pico connects to the PC over its own USB CDC, not to BRD-01. Rows 37–39 are
 obsolete as written; the captured equivalents are given in those rows and in §10.
 
 | Pin (historical) | Signal | Direction | Notes |
@@ -417,14 +420,17 @@ Calibration flow: Helmholtz \(A_{sens}(f)\) → 7×7 κ/zOffset → per-tone amp
 
 ## 10. Fault / stop
 
-- **Stop (BRD-01, netlist):** there is no relay E-stop and no `ESTOP_STATUS` net.
-  The hardware arm latch `U753.Q`/`U755` drives `PICO_STOP_N` to J123.5; the
-  FPGA drives only `PICO_STOP_REQ_N` (ball P4) into U755.1 and reads the shared
-  `DRIVER_FAULT_N` (ball R1). The `+15V_FUSED` field rail is unswitched.
-- **Watchdog:** the follower/Pico side stops locally on missing heartbeat or stale
-  pose (`contract/icd/pico_link.md`); no `WATCHDOG_KICK` pin exists at the FPGA.
+- **Stop (#37):** there is no relay E-stop, no `ESTOP_STATUS` net and **no arm link
+  at all** — `J123`, `PICO_STOP_N`, `PICO_STOP_REQ_N` (ball P4 is freed) and the
+  `U753.Q`/`U755` latch are deleted. The FPGA reads the shared `DRIVER_FAULT_N`
+  (ball R1) for the tracker-side safe state only. The `+15V_FUSED` field rail is
+  unswitched; field/pose continue through any arm stop (#30/#37).
+- **Watchdog:** the Pico stops locally on a missing heartbeat (100 ms) or a stale
+  setpoint (>50 ms) received over its own USB CDC from the host
+  (`contract/icd/pico_link.md` Rev C); no `WATCHDOG_KICK` pin exists at the FPGA.
 - **Overcurrent:** per-coil peak comparators wire-OR via U600–U603 open-drain
-  buffers to `DRIVER_FAULT_N`; the FPGA flags the fault and clears the latch.
+  buffers to `DRIVER_FAULT_N`; the FPGA flags the fault (tracker-side safe state;
+  no arm latch exists under #37).
 - **Status:** tracking / clamped / stopped / fault; the Pico stops ≤100 ms.
 
 ---

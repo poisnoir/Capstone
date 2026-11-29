@@ -9,11 +9,14 @@ development plan, verification, schedule/budget impact, risks, and open items. I
 
 **Scope.** The FPGA pose pipeline: DDS excitation, ADC sync/capture, Goertzel demodulation,
 filament field model, LM/TRF pose solver, calibration hooks, pose output, and safety
-status. The host does logging, calibration UI, and visualization only. Motor firmware on
-the Pico 2 boards is a separate subsystem.
+status. The FPGA streams pose to the PC; under **decision #37 (2026-11-29)** the host owns
+motion processing (scaling, limits, coordinate mapping), tremor filtering, logging,
+calibration UI and visualization, and streams the filtered setpoint to the Pico over the
+Pico's own USB CDC. BRD-01 has **no** arm connection; the Pico 2 follower firmware is a
+separate subsystem.
 
 **Sources.** Phase 1 report (specs #1–25); `Capstone_Manual_2026.pdf` pp.13–14;
-`AGENTS.md` (2026-10-12 full-FPGA decision); `docs/phase2/README.md`;
+`AGENTS.md` (2026-10-12 pose-on-FPGA decision, amended by #37); `docs/phase2/README.md`;
 `docs/phase2/design_order.md`; `docs/phase2/tone_plan.md`; `docs/phase2/adc_justification.md`;
 `docs/phase2/fpga_vs_mcu_compute_budget.md`; `docs/phase2/anser-baseline-findings.md`;
 `HAJ_Thesis_2018.pdf` §3–4; `AnserEMT-onlineversion.pdf`;
@@ -36,10 +39,15 @@ document supplies the FPGA-core part of those sections.
 
 ### 1.2 Phase 1 deviation
 
-Phase 1 §1 placed the pose solver on a PC. `AGENTS.md` (2026-10-12) overrides that:
+Phase 1 §1 placed the pose solver on a PC. `AGENTS.md` (2026-10-12) overrides that for the
+**pose solve**; decision #37 (2026-11-29) reassigns motion processing, filtering and logging
+to the PC:
 
-> **Full-FPGA pose:** DDS excitation + ADC sync + demodulation + LM/TRF pose solver all
-> in HDL/HLS on the FPGA. No PC-side pose solver; no MATLAB-in-loop.
+> **Pose on FPGA, motion on PC (#37):** DDS excitation + ADC sync + demodulation + LM/TRF
+> pose solver all in HDL/HLS on the FPGA; no PC-side pose solver, no MATLAB-in-loop. The
+> FPGA streams pose (x, y, z, θ, φ + validity + age) at ≥100 Hz to the PC over `J124`; the
+> PC performs scaling/limits/coordinate mapping, tremor filtering and logging, and streams
+> the filtered setpoint to the Pico over its own USB CDC. BRD-01 has no arm connection.
 
 The Phase 2 report must carry this as an explicit deviation with rationale. The reason is
 the pose-rate requirement: the ancestor paper reached 15 Hz, MATLAB reached 50–72 Hz, and
@@ -48,10 +56,11 @@ misses the 6–12 Hz tremor band; the ≥100 Hz requirement needs a different ar
 
 ### 1.3 Decision
 
-**Selected: full-FPGA programmable-logic pose pipeline.** The FPGA owns the common clock,
-DDS, ADC capture, demodulation, filament model, and LM/TRF solver. The host is limited to
-logging, calibration UI, and visualization. The motor/Pico firmware consumes the pose and
-status.
+**Selected: full-FPGA programmable-logic pose pipeline (pose only; host-side motion per #37).**
+The FPGA owns the common clock, DDS, ADC capture, demodulation, filament model, and LM/TRF
+solver, and streams the pose to the PC. The host owns motion processing, tremor filtering,
+logging, calibration UI and visualization, and streams the filtered setpoint to the Pico.
+The motor/Pico firmware consumes the setpoint and enforces the local stop.
 
 The FPGA board/part is **locked**: PS-less XC7A35T-1FTG256C on BRD-01
 (decision #26; XC7A50T-1FTG256C is the same-footprint upgrade). Excitation is locked to
@@ -276,7 +285,7 @@ raise throughput but cannot reduce latency.
                                                                   │
                                       ┌───────────────────────────┼───────────────┐
                                       ▼                           ▼               ▼
-                              motor/Pico link              host log/UI      safety/watchdog
+                              host pose link (J124)   PC motion/filter/log   Pico local stop
 ```
 
 ### 5.1 Modules
@@ -291,8 +300,8 @@ raise throughput but cannot reduce latency.
 | Filament model | 8 coils, 100 segments/coil, Eq.3.17–3.18; parallel/pipelined B and Jacobian |
 | Solver | LM/TRF, 5 DOF, bounds, warm start, retry, residual gate |
 | Calibration | κ per coil/tone, 7×7 grid, 98 points, per-sensor switch |
-| Output/status | 5-DOF pose + timestamp + tracking status; host and motor links |
-| Safety/watchdog | tracking-lost, out-of-volume, fault, comm-loss; arm-motion STOP ≤100 ms, field/DDS/DAC/pose continue (#30); genuine FPGA/ADC/driver fault → separate tracker-side safe state |
+| Output/status | 5-DOF pose + timestamp + validity + age; USB-C host link `J124`, ≥100 Hz; **no motor link** (#37) |
+| Safety/watchdog | tracking-lost, out-of-volume, fault, comm-loss; arm-motion STOP ≤100 ms enforced by the Pico, field/DDS/DAC/pose continue (#30/#37); genuine FPGA/ADC/driver fault → separate tracker-side safe state |
 
 ### 5.2 Data flow and timing
 
@@ -300,7 +309,8 @@ raise throughput but cannot reduce latency.
 2. The FPGA counts 512 `DRDY` pulses; the frame is 2 ms; the group delay is 133 µs.
 3. The Goertzel demod runs on the frame; the B vector is available at the frame boundary.
 4. The filament model and LM/TRF solve produce the pose; the result is timestamped and
-   sent to the motor/host.
+   streamed to the host over `J124` (#37); the PC turns it into a filtered setpoint for
+   the Pico.
 5. The next frame is acquired in ping-pong while the solver runs (pipelining) to preserve
    throughput.
 
@@ -321,14 +331,14 @@ Status tags: `LOCKED` (source-backed), `PROPOSED` (needs approval/test), `TBD`.
 | FPGA-F05 | Filament model | 8 coils × 100 segments; Eq.3.17–3.18; parallel; B and Jacobian | Thesis §3; `spiralCoilFieldCalcMatrix.m` | Golden comparison; field probe |
 | FPGA-F06 | Solver | LM/TRF; 5 DOF; bounds; warm start; retry; residual gate | Thesis Eq.3.26–3.27; `fSysDecodeField.m` | Golden; 98-point accuracy |
 | FPGA-F07 | Calibration | κ per coil/tone; 7×7 grid; 98 points; per-sensor switch | Jaeger §7.2.2 | Calibration run; residuals |
-| FPGA-F08 | Pose output | 5-DOF + timestamp + status; ≥100 Hz; host/motor links | Phase 1 #1–2, #16 | Timed run; log rate |
+| FPGA-F08 | Pose output | 5-DOF + timestamp + validity + age; ≥100 Hz to host over `J124`; no motor link (#37) | Phase 1 #1–2, #16; #37 | Timed run; log rate |
 
 ### 6.2 Performance
 
 | ID | Requirement | Threshold | Rationale | Verification |
 |---|---|---|---|---|
 | FPGA-P01 | Pose rate | **≥100 poses/s worst-case**, including `MaxFunEvals`/retry; 500 raw frames/s; 500 Hz pose stretch | Phase 1 #16 | Worst-case timed run; drop counter |
-| FPGA-P02 | Latency/stop | Filter-off ≤20 ms; filter-on ≤100 ms; arm-motion STOP ≤100 ms (field/DDS/DAC/pose continue, #30) | Phase 1 #14–15, #17; #30 | Onset/stop timing |
+| FPGA-P02 | Latency/stop | End-to-end PC→Pico: filter-off ≤20 ms; filter-on ≤100 ms; arm-motion STOP ≤100 ms (field/DDS/DAC/pose continue, #30/#37) | Phase 1 #14–15, #17; #30/#37 | End-to-end onset/stop timing |
 | FPGA-P03 | Timing budget | Acquisition 2.000 ms; group delay 0.133 ms; demod+solve <7.87 ms sequential | `docs/phase2/tone_plan.md`; 10 ms budget | Timed measurement |
 | FPGA-P04 | Solver throughput | 2.5–5.8 GFLOP/s worst-case at 100 Hz; FPGA margin | `fpga_vs_mcu_compute_budget.md` | HLS/benchmark |
 | FPGA-P05 | Tone accuracy/stability | XO ppm (CSX750FBC32.768M-UT); integer-J; phase noise within budget | Tone plan; SC-07 | Spectrum/phase test |
@@ -340,8 +350,8 @@ Status tags: `LOCKED` (source-backed), `PROPOSED` (needs approval/test), `TBD`.
 |---|---|---|---|---|
 | FPGA-I01 | ADC interface | 4 active channels; 4/2 DOUT lanes; DCLK 8.192/16.384 MHz; **board nets on BRD-01, no external 2×8/custom header** | SC-05b/`icd/adc_fpga.md`; a 2×6 Pmod is insufficient — rationale for on-board nets | FPGA pin/bank assignment review; capture |
 | FPGA-I02 | DAC/excitation | 8 tones; M16 DAC80508 (16-bit, 8 ch, 200 kSPS) + 8× LTC1563-2 (4th-order, 60 kHz); SPI 49.152 MHz; DAC update 199.805 kSPS | Driver interface | Two-tone/8-tone FFT; filter/image/EVM |
-| FPGA-I03 | Host link | ≥100 Hz pose log; calibration UI; no pose solve on host | Full-FPGA decision | Log rate; host review |
-| FPGA-I04 | Motor/Pico link | Pose/status; engage/arm-motion STOP; ≤100 ms; no field or rail switching (#30) | Phase 1 #17; #30 | Integration test |
+| FPGA-I03 | Host link | ≥100 Hz pose stream + log over `J124`; calibration UI; host owns filter/scaling/logging; no pose solve on host (#37) | Full-FPGA pose decision; #37 | Log rate; host review |
+| FPGA-I04 | PC→Pico setpoint link | Setpoint (x,y,z,θ,φ + validity + age) at ≥100 Hz over the Pico's own USB CDC; Pico returns state/limits/fault/encoder; local stop ≤100 ms; **no BRD-01 arm link** (#37) | Phase 1 #17; #30/#37; `icd/pico_link.md` Rev C | Integration test |
 | FPGA-I05 | Clock/jitter | MCLK 32.768 MHz; jitter ≤30 ps for 104 dB (or system target) | RQ-A4 correction | Jitter measurement |
 
 ### 6.4 Resource and implementation
@@ -357,7 +367,7 @@ Status tags: `LOCKED` (source-backed), `PROPOSED` (needs approval/test), `TBD`.
 
 | ID | Requirement | Threshold | Rationale | Verification |
 |---|---|---|---|---|
-| FPGA-S01 | Fault/tracking loss | Status + arm-motion STOP ≤100 ms (#30); genuine FPGA/ADC/driver fault → separate tracker-side safe state | Phase 1 #17; #30 | Fault injection |
+| FPGA-S01 | Fault/tracking loss | Status + arm-motion STOP ≤100 ms enforced by the Pico (#30/#37); genuine FPGA/ADC/driver fault → separate tracker-side safe state | Phase 1 #17; #30/#37 | Fault injection |
 | FPGA-S02 | Watchdog/comm loss | Safe state; no motion on loss | Phase 1 non-functional | Fault injection |
 | FPGA-S03 | Pose-path integrity | No single point of failure; self-test/CRC | Safety review | Review/test |
 
@@ -365,7 +375,7 @@ Status tags: `LOCKED` (source-backed), `PROPOSED` (needs approval/test), `TBD`.
 
 - ≥100 poses/s **worst-case**, including `MaxFunEvals` and retry.
 - 2.000 ms frame; 500 raw frames/s; zero dropped frames over 1 hour.
-- Filter-off latency ≤20 ms; filter-on ≤100 ms; arm-motion STOP ≤100 ms (#30; field/DDS/DAC/pose continue).
+- Filter-off latency ≤20 ms; filter-on ≤100 ms; arm-motion STOP ≤100 ms, end-to-end PC→Pico (#30/#37; field/DDS/DAC/pose continue on BRD-01).
 - 5-DOF accuracy/repeatability per Phase 1 #5–6, #11; 98-point RMS Eq.7.10.
 - ICNIRP ≤27 µT at accessible points; thermal/EMC per Phase 1 #20–25.
 - 500 Hz pose is a stretch goal, not the baseline.
@@ -415,7 +425,7 @@ Status tags: `LOCKED` (source-backed), `PROPOSED` (needs approval/test), `TBD`.
 | Filament B/J | Model correctness | ≤20% vs field probe / golden |
 | Worst-case solver | 100 Hz guarantee | ≥100 poses/s with retry |
 | 1-hour moving run | Determinism | Zero dropped frames |
-| Latency/stop | Real-time safety | ≤20/100 ms; arm-motion STOP ≤100 ms (#30) |
+| Latency/stop | Real-time safety | ≤20/100 ms end-to-end; arm-motion STOP ≤100 ms (#30/#37) |
 | 98-point RMS | Accuracy | Eq.7.10 target |
 | ICNIRP/thermal/EMC | Safety/environment | Phase 1 #20–25 |
 
@@ -457,9 +467,12 @@ The Phase 2 report must show the revised Gantt and any slippage with corrective 
 
 ### 9.3 Deviation to report
 
-The Phase 1 “pose on PC” statement is replaced by the full-FPGA architecture. The report
-must state the ancestor rates (15/72/138 static), the 100 Hz target, and the common-clock/
-parallel-kernel rationale.
+The Phase 1 “pose on PC” statement is replaced by the full-FPGA **pose** architecture; the
+report must state the ancestor rates (15/72/138 static), the 100 Hz target, and the
+common-clock/parallel-kernel rationale. **Decision #37 (2026-11-29)** additionally moves
+motion processing, tremor filtering and logging to the PC, with the pose streamed from the
+FPGA over `J124` and the setpoint sent to the Pico over its own USB CDC — report this as a
+second, explicit deviation from Phase 1's task allocation.
 
 ---
 
@@ -552,6 +565,6 @@ Detailed derivation: `docs/phase2/fpga_vs_mcu_compute_budget.md`.
 | #9–10 tool accuracy | FPGA-P01/P03; solver |
 | #12–13 tremor | FPGA-P01; 100 Hz pose |
 | #14–16 latency/rate | FPGA-P01/P02/P03 |
-| #17 arm-motion stop | FPGA-S01/S02 (#30) |
+| #17 arm-motion stop | FPGA-S01/S02 (#30/#37; stop enforced by Pico) |
 | #20 ICNIRP | FG-1; INT-7 |
 | #24 cost | §9.2 |

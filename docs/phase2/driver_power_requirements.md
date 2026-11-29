@@ -7,10 +7,13 @@ on-board tree is the v2 tree locked by decision #31 (2026-11-25).
 Current-sense A+ (summed Ch0 + individual peak/fault taps) is LOCKED.
 DAC/filter is LOCKED: **M16 — 1× DAC80508 (16-bit, 8 ch, 200 kSPS) + 8×
 LTC1563-2 (4th-order, 60 kHz)**; DAC update 199.805 kSPS, SPI 49.152 MHz. Enclosure is LOCKED:
-one box with an internal shield partition. STOP is **arm-motion only** (#30):
-`PICO_STOP_N` = FPGA request AND `U753.5 (Q)` latch; no panel mushroom, no K1/K2,
-no opto STOP status, field rail `+15V_FUSED` unswitched; field, DDS/DAC and pose
-continue. A genuine FPGA/ADC/driver fault is the separate tracker-side safe state.
+one box with an internal shield partition. STOP is **arm-motion only** (#30) and,
+under **#37 (2026-11-29)**, is enforced by the Pico on a stale setpoint (>50 ms) or
+missing heartbeat (100 ms) over its own USB CDC. **BRD-01 has no arm link**: `J123`,
+`PICO_STOP_N`, `PICO_STOP_REQ_N`, `/power/ARM_Q` and the `U751`–`U755` latch are
+deleted and `U4.P4` is freed. No panel mushroom, no K1/K2, no opto STOP status;
+field rail `+15V_FUSED` unswitched; field, DDS/DAC and pose continue. A genuine
+FPGA/ADC/driver fault is the separate tracker-side safe state.
 **Current: 150 mA prototype first; 250 mA fallback; 500 mA max; programmable
 150–500 mA.** BOM/schematic/test details remain open at the BOM pass.
 
@@ -46,12 +49,13 @@ continue. A genuine FPGA/ADC/driver fault is the separate tracker-side safe stat
   driver/DC-DC section and the FE/ADC. Star ground, LDO analog rails, 15 V input
   CMC/CLC; thermal/EMI test. Two-box split is a fallback only if the EMI test
   fails and a deviation is approved.
-- **LOCKED: STOP is arm-motion only (decision #30)** — `PICO_STOP_N` is the AND
-  of the FPGA STOP request and the `U753.5 (Q)` latch; **no panel mushroom, no
-  K1/K2, no opto-isolated STOP status** and the `+15V_FUSED` field rail is
+- **LOCKED: STOP is arm-motion only (decision #30), path PC→Pico (#37)** — the Pico
+  stops locally on a stale setpoint (>50 ms) or a missing heartbeat (100 ms);
+  **no BRD-01 arm link, `J123`, `PICO_STOP_N`/`PICO_STOP_REQ_N` latch, panel
+  mushroom, K1/K2 or opto-isolated STOP status**; the `+15V_FUSED` field rail is
   **unswitched**. Field, DDS/DAC and pose continue; only arm motion stops
-  (≤100 ms). A genuine FPGA/ADC/driver fault triggers the separate tracker-side
-  safe state, not the arm STOP.
+  (≤100 ms, end-to-end PC→Pico). A genuine FPGA/ADC/driver fault triggers the
+  separate tracker-side safe state, not the arm STOP.
 
 ---
 
@@ -65,7 +69,7 @@ continue. A genuine FPGA/ADC/driver fault is the separate tracker-side safe stat
 | DRV-04 | Distortion: THD ≤−60 dBc at 250 mA; all-tone IMD below the spur budget; channel crosstalk ≤−60 dB; noise | Docs spur budget; `tone_plan.md` IMD note | PROPOSED | Sense-resistor FFT + 8-tone IMD |
 | DRV-05 | Power: **C1 + medical-grade locked; on-board tree v2 locked (#31)** — one external 15 V/60 W-class medical-grade adapter; +15 V driver rail, +6 V, +5V_EXC, +5VA, +3.3 V/+1V0_FPGA/+1V8_FPGA, ±12VA; no on-board mains stage | §3; #31 | LOCKED | Rail noise/load test |
 | DRV-06 | Thermal: 8 channels at 250 mA; coil \(I^2R\) ≈0.125 W/coil, sense ≈0.06 W each, LMH6321 dissipation; no 3 kg heatsink; ~180 cm² board | Thesis §4.3; measured R/L | PROPOSED | Thermal soak |
-| DRV-07 | Protection: overcurrent, overtemp; **arm-motion STOP ≤100 ms** (field/DDS/DAC/pose continue, #30); AC coupling prevents DC coil current; genuine FPGA/ADC/driver fault → separate tracker-side safe state | Phase 1 #17; thesis §4.3.1; #30 | PROPOSED | Fault injection |
+| DRV-07 | Protection: overcurrent, overtemp; **arm-motion STOP ≤100 ms** (field/DDS/DAC/pose continue, #30/#37), enforced by the Pico over USB CDC — no BRD-01 arm link/latch; AC coupling prevents DC coil current; genuine FPGA/ADC/driver fault → separate tracker-side safe state | Phase 1 #17; thesis §4.3.1; #30/#37 | PROPOSED | Fault injection |
 | DRV-08 | Current-sense: \(R_{store}\) per coil, summer scale 2.0103, V/I transfer, bandwidth ≥34 kHz, phase, common-mode, ADC Ch0 | `fSysSetup.m` | PROPOSED | Known-current injection |
 | DRV-09 | Test: constant-current step/load, THD/IMD, thermal, fault/disable | Phase 1 test plan | PROPOSED | Test report |
 
@@ -164,8 +168,9 @@ change from C1; trade size/cost/availability.
   +1V8_FPGA from +6 V; no added rail is needed.
 - Add input common-mode choke, CLC filtering, fusing, reverse-polarity
   protection, and a hardware disable reserved for genuine driver faults; STOP
-  is arm-motion only (#30) — it must not remove coil current or interrupt
-  `+15V_FUSED`; the arm halt is ≤100 ms.
+  is arm-motion only (#30/#37) — it must not remove coil current or interrupt
+  `+15V_FUSED`; the arm halt is ≤100 ms and is enforced by the Pico, not by a
+  BRD-01 net.
 - The 60 W adapter covers eight channels at 250 mA plus analog/digital
   housekeeping; verify inrush and thermal.
 
@@ -274,11 +279,13 @@ EVM ≤−60 dBc; part span 0–5 V, firmware tone band 0.3–4.6 V (centre 2.45
   the INA163 inputs, and check its switching spur on the bench; place the +6 V
   module and FPGA bucks at the power/driver end of the board. The digital clocks
   are the other inside source. See `docs/phase2/power_tree_v2.md` §6.
-- **STOP is arm-motion only (decision #30):** `PICO_STOP_N` = FPGA request AND
-  `U753.5 (Q)` latch; no panel mushroom, no K1/K2, no opto STOP status,
-  `+15V_FUSED` unswitched; field, DDS/DAC and pose continue, only the arm halts
-  (≤100 ms). A genuine FPGA/ADC/driver fault is the separate tracker-side safe
-  state.
+- **STOP is arm-motion only (decision #30), path PC→Pico (#37):** the Pico stops
+  locally on a stale setpoint (>50 ms) or missing heartbeat (100 ms) over its own
+  USB CDC; **no BRD-01 arm connector/latch** (`J123`, `PICO_STOP_N`,
+  `PICO_STOP_REQ_N`, `U751`–`U755`, `SW750`, `R750`–`R754`, `C755` are deleted;
+  `U4.P4` freed), no panel mushroom/K1/K2/opto status, `+15V_FUSED` unswitched;
+  field, DDS/DAC and pose continue, only the arm halts (≤100 ms, end-to-end).
+  A genuine FPGA/ADC/driver fault is the separate tracker-side safe state.
 - **LMH6321 availability**: if the part is obsolete/unavailable, use the
   vendor Rev A discrete stage as a fallback, or a comparable high-current
   buffer; re-check the thermal/loop.
