@@ -7607,16 +7607,6 @@
 	)
 	(wire
 		(pts
-			(xy 243.84 266.7) (xy 238.76 266.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "11506d2b-ac73-4ed3-9a88-50b9b8a1335c")
-	)
-	(wire
-		(pts
 			(xy 121.92 349.25) (xy 121.92 342.9)
 		)
 		(stroke
@@ -8084,16 +8074,6 @@
 			(type default)
 		)
 		(uuid "3adc401b-6f33-59e2-8669-f9df65548cde")
-	)
-	(wire
-		(pts
-			(xy 243.84 276.86) (xy 238.76 276.86)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3aeec2cb-0109-4ef1-b774-fddd0dec564f")
 	)
 	(wire
 		(pts
@@ -8644,16 +8624,6 @@
 			(type default)
 		)
 		(uuid "7221c4eb-672f-4657-accd-e8176f4d1205")
-	)
-	(wire
-		(pts
-			(xy 243.84 264.16) (xy 238.76 264.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "732ba632-efc0-48f1-a917-d319113b57f1")
 	)
 	(wire
 		(pts
@@ -10911,28 +10881,6 @@
 			)
 		)
 	)
-	(global_label "PICO_HEARTBEAT"
-		(shape passive)
-		(at 238.76 276.86 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "2b6e75bb-c942-4740-85a7-eed330e07593")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 276.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
 	(global_label "+3.3V"
 		(shape passive)
 		(at 256.54 226.06 90)
@@ -11715,28 +11663,6 @@
 		(uuid "565a80f4-6487-4b01-af43-d4ec5edc5f7a")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 44.45 349.25 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PICO_TX"
-		(shape passive)
-		(at 238.76 266.7 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "598543e0-966b-47f4-89b9-cc527421a9c1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 266.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13343,28 +13269,6 @@
 		(uuid "e37d3637-f5f0-4e61-9a11-a854bc687435")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 26.67 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-	)
-	(global_label "PICO_RX"
-		(shape passive)
-		(at 238.76 264.16 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "e3b248a6-5237-41e3-a5eb-114291d5a4c0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 238.76 264.16 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
