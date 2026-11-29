@@ -3,6 +3,11 @@
 All notable contract changes. Versioning: MAJOR = breaking interface change,
 MINOR = additive, PATCH = clarification.
 
+**Historical entries:** all entries below 1.2.0 are point-in-time records. The 1.2.0
+entry (#37) supersedes the `J123` / `PICO_STOP_N` / `PICO_STOP_REQ_N` / arm-latch
+wording in the 1.1.x entries and the "Full-FPGA pose / no PC-side solver"
+motion-ownership lock recorded there; those older rows are not current.
+
 ## 1.2.0 — 2026-11-29 — tag `contract-v1.2.0` NOT created; pending two-approval review
 
 MAJOR: breaking interface change. BRD-01 (tracker) and the manipulator are now
