@@ -39,7 +39,7 @@ So the ADC carries **phase**, not just magnitude. Any inter-channel skew, drift,
 
 ## 2. Why XC7Z010 XADC fails the signal path
 
-XADC facts (DS190/UG480 class): dual 12-bit SAR, **1 MSPS aggregate shared** across a muxed sequencer (VP/VN + up to 16 aux), 0–1 V unipolar inputs, DRP/AXI readout from PS, no external CONVST edge, sampling-cap kickback into the source.
+XADC facts (DS190/UG480 class): dual 12-bit SAR, **1 MSPS aggregate shared** across a muxed sequencer (VP/VN + up to 16 aux), 0–1 V unipolar inputs, DRP readout, no external CONVST edge, sampling-cap kickback into the source.
 
 ### 2a. Resolution — kills spur budget, orientation at nulls and edges
 
@@ -87,7 +87,7 @@ $$
 \Delta\phi(20\ \mathrm{kHz}) \approx 0.126\ \mathrm{rad} \approx 7.2^\circ,\quad \Delta\phi(34\ \mathrm{kHz}) \approx 0.214\ \mathrm{rad} \approx 12.2^\circ
 $$
 
-Anser's NI-6216 (also muxed, 400 kS/s) survived only via the per-tone `DAQ_phase_offset = 2πF/400000` calibration (`fSysSetup.m:174`). That correction is valid while \(\Delta t\) is constant. XADC \(\Delta t\) moves with sequencer programming, AXI arbitration, temperature, and supply — drift of just 100 ns is:
+Anser's NI-6216 (also muxed, 400 kS/s) survived only via the per-tone `DAQ_phase_offset = 2πF/400000` calibration (`fSysSetup.m:174`). That correction is valid while \(\Delta t\) is constant. XADC \(\Delta t\) moves with sequencer programming, readout arbitration, temperature, and supply — drift of just 100 ns is:
 
 $$
 2\pi\cdot 34\ \mathrm{kHz}\cdot 100\ \mathrm{ns} \approx 0.0214\ \mathrm{rad} \approx 1.22^\circ
@@ -107,7 +107,7 @@ $$
 
 signal-sized on the sensor channel, at the **same** 8 tone frequencies (it is the same waveform, delayed) — indistinguishable from field, unfilterable, and it corrupts \(\kappa\) (which assumes \(V_d\) and current reference are independent measurements of one linear system, Eq.3.26).
 
-Readout path compounds it: XADC data exits via DRP/AXI under PS arbitration. Frame boundaries jitter by microseconds — breaking the integer-J lock between DDS tones and the demod window (frame = J DDS cycles). Non-integer truncation spreads each tone (Dirichlet leakage) into neighbors spaced 2 kHz apart, raising the spur floor 10–20 dB in the worst case and burying the 6–12 Hz tremor sidebands (#12–13). PL-generated START/SYNC with DRDY interrupt and ping-pong BRAM/DMA (see §4) holds determinism; PS-polled XADC cannot.
+Readout path compounds it: XADC data exits via DRP under readout arbitration. Frame boundaries jitter by microseconds — breaking the integer-J lock between DDS tones and the demod window (frame = J DDS cycles). Non-integer truncation spreads each tone (Dirichlet leakage) into neighbors spaced 2 kHz apart, raising the spur floor 10–20 dB in the worst case and burying the 6–12 Hz tremor sidebands (#12–13). PL-generated START/SYNC with DRDY interrupt and ping-pong BRAM/DMA (see §4) holds determinism; a polled XADC cannot.
 
 Throughput is not the blocker (256 kS/s/ch × 512-sample frame = 2 ms acq — fast enough); **determinism** is.
 
@@ -278,7 +278,7 @@ Use 4 DOUT lanes at 8.192 MHz where possible; 2 lanes at 16.384 MHz is still wit
 
 ### 9d. What happens if XADC (recap — not an option)
 
-§2a–2d stand: ~65 dB real SINAD against a 60–70 dB spur budget (kills #5–6/#11/#12–13), 7–10° mux skew with 100 ns = 1° drift (kills ≤1°), −60 dB shared-cap crosstalk injecting 1 mV of driver waveform into the sensor channel (kills #5–6), AXI-jittered frames breaking integer-J lock (kills #14–16). XADC: rails/temp/static-probe DC only (§7).
+§2a–2d stand: ~65 dB real SINAD against a 60–70 dB spur budget (kills #5–6/#11/#12–13), 7–10° mux skew with 100 ns = 1° drift (kills ≤1°), −60 dB shared-cap crosstalk injecting 1 mV of driver waveform into the sensor channel (kills #5–6), readout-jittered frames breaking integer-J lock (kills #14–16). XADC: rails/temp/static-probe DC only (§7).
 
 ### 9e. Vetting gate before any sigma-delta BOM row
 
