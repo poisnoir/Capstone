@@ -19406,7 +19406,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "PICO_TX")
 			(pinfunction "IO_L3N_T0_DQS_34_N2")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "212cb75d-76c2-4076-a8ec-c9711d84d2a2")
 		)
 		(pad "N3" smd circle
@@ -19416,7 +19416,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "PICO_RX")
 			(pinfunction "IO_L3P_T0_DQS_34_N3")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "d3e086fe-9e69-414e-8f61-db192224a077")
 		)
 		(pad "N4" smd circle
@@ -19576,7 +19576,7 @@
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(net "PICO_HEARTBEAT")
 			(pinfunction "IO_L5N_T0_34_P3")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "b74abc04-7c6b-4ede-a158-cb5cfe5ea2ac")
 		)
 		(pad "P4" smd circle
@@ -19584,9 +19584,9 @@
 			(size 0.4 0.4)
 			(property pad_prop_bga)
 			(layers "F.Cu" "F.Mask" "F.Paste")
-			(net "PICO_STOP_REQ_N")
+			(net "unconnected-(U4B-IO_L5P_T0_34-PadP4)")
 			(pinfunction "IO_L5P_T0_34_P4")
-			(pintype "bidirectional")
+			(pintype "bidirectional+no_connect")
 			(uuid "5e58d795-57ce-41c4-aa50-5112aae556a3")
 		)
 		(pad "P5" smd circle

@@ -15,6 +15,14 @@
 > `kicad-cli sch export netlist --format kicadxml -o net.xml hardware/brd-01/kicad/brd-01.kicad_sch`.
 
 **Provenance (2026-11-26; tables generated 2026-11-25 from base commit `ef04f63`):** generated with `kicad-cli sch export netlist --format kicadxml -o net.xml hardware/brd-01/kicad/brd-01.kicad_sch` (KiCad 10.0.8); the committed netlist changed at `8d39a99` (see banner), so these tables describe `ef04f63` only — regenerate before using them as wiring truth.
+
+> **#37 pass (2026-11-29):** the 13 removed arm-link/latch parts, their one-pin
+> no-connect nets and the `U4.P4` rows were deleted from the tables below.
+> Counts and net codes are **not** recomputed (this is a stale snapshot);
+> any surviving mention of those refs in the historical git notes or
+> generated passive-description lists is stale snapshot history, not a
+> live wiring claim.
+
 This is the **component-centric** reference for BRD-01. Its companion,
 `brd01_wiring_manifest.md` (and `brd01_wiring_manifest.csv`), is **net-centric**:
 net → pins. This document starts at a component and follows each pin to the other
@@ -285,20 +293,6 @@ Sheet: power (2) · Footprint: Connector_BarrelJack:BarrelJack_CUI_PJ-079BH_Hori
 | 2 | — | passive | `Net-(J1-Pad2)` | L1.2 |
 | 3 | — | passive+no_connect | `unconnected-(J1-Pad3)` | — (no other pins on this net) |
 | SH | Shield_SH | passive+no_connect | `unconnected-(J1-Shield-PadSH)` | — (no other pins on this net) |
-
-#### SW750 — B3F-1002-G, SW_Push
-
-Sheet: power (2) · Footprint: Button_Switch_THT:SW_PUSH_6mm_H4.3mm · 2 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | 1_1 | passive | `Net-(R751-Pad2)` | R751.2, R752.1 |
-| 2 | 2_2 | passive | `GND` | C755.2, U754.3, U753.4, R754.2, U752.3, U755.3 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-
-Supporting passives:
-
-- pull-up resistor: R751 (10k) on `Net-(R751-Pad2)`
-- series / termination resistor: R752 (1k) on `Net-(R751-Pad2)`
 
 #### TP760 — TestPoint
 
@@ -620,96 +614,6 @@ Supporting passives:
 - supply decoupling: C817 (2.2u / 16V X7R) on `Net-(U149-EN)`
 - supply feed / filter: R808 (0.68) on `Net-(U149-EN)`
 
-#### U751 — TPS3808G33DBVR, TPS3808DBV
-
-Sheet: power (2) · Footprint: Package_TO_SOT_SMD:SOT-23-6 · 6 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | ~{RESET}_1 | output | `Net-(U751-~{RESET})` | R750.2, U752.1 |
-| 2 | GND_2 | power_in | `GND` | U752.3, U755.3, R753.2, R754.2, U753.4, U754.3 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 3 | ~{MR}_3 | input | `+3.3V` | U751.5, U751.6, R750.1, U752.5, U755.5, U753.8 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 4 | CT_4 | input+no_connect | `unconnected-(U751-CT-Pad4)` | — (no other pins on this net) |
-| 5 | SENSE_5 | input | `+3.3V` | U751.3, U751.6, R750.1, U752.5, U755.5, U753.8 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 6 | VDD_6 | power_in | `+3.3V` | U751.5, U751.3, R750.1, U752.5, U755.5, U753.8 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-
-Supporting passives:
-
-- enable pull-up: R750 (10k) on `Net-(U751-~{RESET})`
-- feedback filter: C111 (100n), C140 (100n), C141 (100n), C142 (100n), C143 (100n), C144 (100n), C145 (4.7u), C162 (100n) (+21 more; see manifest §3.2) on `+3.3V`
-- supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on `+3.3V`
-
-#### U752 — SN74LVC1G08DBVR, 74LVC1G08
-
-Sheet: power (2) · Footprint: Package_TO_SOT_SMD:SOT-23-5 · 5 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | — | input | `Net-(U751-~{RESET})` | R750.2, U751.1 |
-| 2 | — | input | `/DRIVER_FAULT_N` | R712.2, U4.R1, U600.4, U600.6, U601.4, U601.6 — 10 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 3 | GND_3 | power_in | `GND` | U755.3, U753.4, R754.2, U751.2, R753.2, U754.3 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 4 | — | output | `Net-(U753-~{CLR})` | U753.6 |
-| 5 | VCC_5 | power_in | `+3.3V` | R750.1, U751.6, U751.3, U751.5, U755.5, U753.2 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-
-Supporting passives:
-
-- supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on `+3.3V`
-
-#### U753 — SN74LVC2G74DCUT, 74LVC2G74
-
-Sheet: power (2) · Footprint: Package_SO:VSSOP-8_2.3x2mm_P0.5mm · 8 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | C_1 | input | `Net-(U753-C)` | U754.4 |
-| 2 | D_2 | input | `+3.3V` | U753.7, U753.8, U754.5, R751.1, U755.5, U752.5 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 3 | ~{Q}_3 | output+no_connect | `unconnected-(U753-~{Q}-Pad3)` | — (no other pins on this net) |
-| 4 | GND_4 | power_in | `GND` | U754.3, R754.2, U752.3, C755.2, U755.3, SW750.2 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 5 | Q_5 | output | `/power/ARM_Q` | U755.2 |
-| 6 | ~{CLR}_6 | input | `Net-(U753-~{CLR})` | U752.4 |
-| 7 | ~{PRE}_7 | input | `+3.3V` | U753.2, U753.8, U754.5, R751.1, U755.5, U752.5 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 8 | VCC_8 | power_in | `+3.3V` | U753.7, U753.2, U754.5, U755.5, R751.1, U752.5 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-
-Supporting passives:
-
-- enable / sequencing network: C111 (100n), C140 (100n), C141 (100n), C142 (100n), C143 (100n), C144 (100n), C145 (4.7u), C162 (100n) (+21 more; see manifest §3.2) on `+3.3V`
-- supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on `+3.3V`
-
-#### U754 — SN74LVC1G14DBVR, 74LVC1G14
-
-Sheet: power (2) · Footprint: Package_TO_SOT_SMD:SOT-23-5 · 5 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | NC_1 | no_connect | `unconnected-(U754-NC-Pad1)` | — (no other pins on this net) |
-| 2 | — | input | `Net-(C755-Pad1)` | C755.1, R752.2 |
-| 3 | GND_3 | power_in | `GND` | C755.2, U753.4, SW750.2, R754.2, U752.3, U755.3 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 4 | — | output | `Net-(U753-C)` | U753.1 |
-| 5 | VCC_5 | power_in | `+3.3V` | U753.7, U753.2, U753.8, R751.1, U755.5, U752.5 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-
-Supporting passives:
-
-- filter capacitor to ground: C755 (100n) on `Net-(C755-Pad1)`
-- supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on `+3.3V`
-
-#### U755 — SN74LVC1G08DBVR, 74LVC1G08
-
-Sheet: power (2) · Footprint: Package_TO_SOT_SMD:SOT-23-5 · 5 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | — | input | `PICO_STOP_REQ_N` | R754.1, U4.P4 |
-| 2 | — | input | `/power/ARM_Q` | U753.5 |
-| 3 | GND_3 | power_in | `GND` | R754.2, U752.3, R753.2, U753.4, U751.2, U754.3 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-| 4 | — | output | `PICO_STOP_N` | R753.1, J123.5 |
-| 5 | VCC_5 | power_in | `+3.3V` | U753.8, U753.7, U753.2, R750.1, U752.5, U754.5 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
-
-Supporting passives:
-
-- pull-down resistor: R753 (100k) on `PICO_STOP_N`
-- pull-down resistor: R754 (100k) on `PICO_STOP_REQ_N`
-- supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on `+3.3V`
-
 #### Q760 — DMP6023LE-13, Q_PMOS_GDS
 
 Sheet: power (2) · Footprint: Package_TO_SOT_SMD:SOT-223-3_TabPin2 · 3 pins
@@ -824,27 +728,23 @@ C190 — 47u / 16V X7R, C_1210_3225Metric — `+5VA` ↔ `GND` — enable / sequ
 
 #### C750 — 100n, C
 
-C750 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, U751, U752, U753, U754, U755, Y1 (pin 1 → 2).
+C750 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, Y1 (pin 1 → 2).
 
 #### C751 — 100n, C
 
-C751 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, U751, U752, U753, U754, U755, Y1 (pin 1 → 2).
+C751 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, Y1 (pin 1 → 2).
 
 #### C752 — 100n, C
 
-C752 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, U751, U752, U753, U754, U755, Y1 (pin 1 → 2).
+C752 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, Y1 (pin 1 → 2).
 
 #### C753 — 100n, C
 
-C753 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, U751, U752, U753, U754, U755, Y1 (pin 1 → 2).
+C753 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, Y1 (pin 1 → 2).
 
 #### C754 — 100n, C
 
-C754 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, U751, U752, U753, U754, U755, Y1 (pin 1 → 2).
-
-#### C755 — 100n, C
-
-C755 — 100n, C_0603_1608Metric — `Net-(C755-Pad1)` ↔ `GND` — filter capacitor to ground for U754 (pin 1 → 2).
+C754 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, Y1 (pin 1 → 2).
 
 #### C770 — 1u / 50V, C
 
@@ -920,7 +820,7 @@ C812 — 100n / 25V X7R, C_0603_1608Metric — `+6V` ↔ `GND` — supply decoup
 
 #### C813 — 22u / 25V X7R, C
 
-C813 — 22u / 25V X7R, C_1210_3225Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, U751, U752, U753, U754, U755, Y1 (pin 1 → 2).
+C813 — 22u / 25V X7R, C_1210_3225Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U142, Y1 (pin 1 → 2).
 
 #### C814 — 3.3n, C
 
@@ -1009,26 +909,6 @@ R194 — 200k, R_0603_1608Metric — `Net-(U145-FB)` ↔ `GND` — feedback divi
 #### R195 — 100k, R
 
 R195 — 100k, R_0603_1608Metric — `+6V` ↔ `/power/PG_1V8` — enable pull-up for U7 (pin 1 → 2).
-
-#### R750 — 10k, R
-
-R750 — 10k, R_0603_1608Metric — `+3.3V` ↔ `Net-(U751-~{RESET})` — enable pull-up for U751 (pin 1 → 2).
-
-#### R751 — 10k, R
-
-R751 — 10k, R_0603_1608Metric — `+3.3V` ↔ `Net-(R751-Pad2)` — pull-up resistor for SW750 (pin 1 → 2).
-
-#### R752 — 1k, R
-
-R752 — 1k, R_0603_1608Metric — `Net-(R751-Pad2)` ↔ `Net-(C755-Pad1)` — series / termination resistor for SW750 (pin 1 → 2).
-
-#### R753 — 100k, R
-
-R753 — 100k, R_0603_1608Metric — `PICO_STOP_N` ↔ `GND` — pull-down resistor for U755 (pin 1 → 2).
-
-#### R754 — 100k, R
-
-R754 — 100k, R_0603_1608Metric — `PICO_STOP_REQ_N` ↔ `GND` — pull-down resistor for U755 (pin 1 → 2).
 
 #### R770 — 10k, R
 
@@ -2250,7 +2130,7 @@ C201 — 1u, C_0805_2012Metric — `+5V_EXC` ↔ `GND` — feedback filter, supp
 
 #### C202 — 100n, C
 
-C202 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C202 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C203 — 150n, C
 
@@ -2474,35 +2354,35 @@ C283 — 100n, C_0603_1608Metric — `/driver/VMID_7V5` ↔ `GND` — filter cap
 
 #### C290 — 100n, C
 
-C290 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C290 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C291 — 100n, C
 
-C291 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C291 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C292 — 100n, C
 
-C292 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C292 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C293 — 100n, C
 
-C293 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C293 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C294 — 100n, C
 
-C294 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C294 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C295 — 100n, C
 
-C295 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C295 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C296 — 100n, C
 
-C296 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C296 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C297 — 100n, C
 
-C297 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C297 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C300 — 100n, C
 
@@ -2638,19 +2518,19 @@ C710 — 100n, C_0603_1608Metric — `/driver/TRIP_REF` ↔ `GND` — filter cap
 
 #### C711 — 100n, C
 
-C711 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C711 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C712 — 100n, C
 
-C712 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C712 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C713 — 100n, C
 
-C713 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C713 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### C714 — 100n, C
 
-C714 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, U751, U753, Y1 (pin 1 → 2).
+C714 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U60, U61, U62, U63, U64, U65, U66, U67, U142, U600, U601, U602, U603, Y1 (pin 1 → 2).
 
 #### R20 — 1.00 0.1% 0.5W, R
 
@@ -3866,7 +3746,7 @@ C110 — 100n, C_0603_1608Metric — `+5VA` ↔ `GND` — feedback filter, suppl
 
 #### C111 — 100n, C
 
-C111 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U101, U142, U751, U753, Y1 (pin 1 → 2).
+C111 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U7, U101, U142, Y1 (pin 1 → 2).
 
 #### C112 — 10u, C
 
@@ -4426,8 +4306,8 @@ Sheet: fpga (5) · Footprint: Package_BGA:Xilinx_FTG256 · 256 pins
 | M15 | IO_L3N_T0_DQS_EMCCLK_14_M15 | bidirectional+no_connect | `unconnected-(U4A-IO_L3N_T0_DQS_EMCCLK_14-PadM15)` | — (no other pins on this net) |
 | M16 | IO_L7P_T1_D09_14_M16 | bidirectional+no_connect | `unconnected-(U4A-IO_L7P_T1_D09_14-PadM16)` | — (no other pins on this net) |
 | N1 | IO_L4P_T0_34_N1 | bidirectional | `HOST_TX` | U142.1 |
-| N2 | IO_L3N_T0_DQS_34_N2 | bidirectional | `PICO_TX` | J123.3 |
-| N3 | IO_L3P_T0_DQS_34_N3 | bidirectional | `PICO_RX` | J123.4 |
+| N2 | IO_L3N_T0_DQS_34_N2 | bidirectional | `PICO_TX` | — (was J123.3; removed #37) |
+| N3 | IO_L3P_T0_DQS_34_N3 | bidirectional | `PICO_RX` | — (was J123.4; removed #37) |
 | N4 | IO_L6N_T0_VREF_34_N4 | bidirectional+no_connect | `unconnected-(U4B-IO_L6N_T0_VREF_34-PadN4)` | — (no other pins on this net) |
 | N5 | GND_N5 | power_in | `GND` | U4.N15, U4.M8, U4.P2, U4.L11, U4.P12, U4.L1 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.5 |
 | N6 | IO_L19N_T3_A09_D25_VREF_14_N6 | bidirectional+no_connect | `unconnected-(U4A-IO_L19N_T3_A09_D25_VREF_14-PadN6)` | — (no other pins on this net) |
@@ -4443,8 +4323,7 @@ Sheet: fpga (5) · Footprint: Package_BGA:Xilinx_FTG256 · 256 pins
 | N16 | IO_L7N_T1_D10_14_N16 | bidirectional+no_connect | `unconnected-(U4A-IO_L7N_T1_D10_14-PadN16)` | — (no other pins on this net) |
 | P1 | IO_L4N_T0_34_P1 | bidirectional | `HOST_RX` | U142.17 |
 | P2 | GND_P2 | power_in | `GND` | U4.N15, U4.P12, U4.N5, U4.R9, U4.M8, U4.T6 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.5 |
-| P3 | IO_L5N_T0_34_P3 | bidirectional | `PICO_HEARTBEAT` | J123.6 |
-| P4 | IO_L5P_T0_34_P4 | bidirectional | `PICO_STOP_REQ_N` | R754.1, U755.1 |
+| P3 | IO_L5N_T0_34_P3 | bidirectional | `PICO_HEARTBEAT` | — (was J123.6; removed #37) |
 | P5 | IO_L10P_T1_34_P5 | bidirectional+no_connect | `unconnected-(U4B-IO_L10P_T1_34-PadP5)` | — (no other pins on this net) |
 | P6 | IO_25_14_P6 | bidirectional+no_connect | `unconnected-(U4A-IO_25_14-PadP6)` | — (no other pins on this net) |
 | P7 | VCCO_14_P7 | power_in | `+3.3V` | U4.R14, U4.N10, U4.T11, U4.M13, U4.L16, R140.1 — 122 ends total; full list in `brd01_wiring_manifest.md` §3.5 |
@@ -4588,27 +4467,27 @@ Supporting passives:
 
 #### C140 — 100n, C
 
-C140 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C140 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C141 — 100n, C
 
-C141 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C141 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C142 — 100n, C
 
-C142 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C142 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C143 — 100n, C
 
-C143 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C143 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C144 — 100n, C
 
-C144 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C144 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C145 — 4.7u, C
 
-C145 — 4.7u, C_0805_2012Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C145 — 4.7u, C_0805_2012Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C150 — 100n, C
 
@@ -4660,35 +4539,35 @@ C161 — 100n, C_0603_1608Metric — `+1V8_FPGA` ↔ `GND` — feedback filter, 
 
 #### C162 — 100n, C
 
-C162 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C162 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C163 — 100n, C
 
-C163 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C163 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C164 — 100n, C
 
-C164 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C164 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C165 — 100n, C
 
-C165 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C165 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C166 — 100n, C
 
-C166 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C166 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C167 — 100n, C
 
-C167 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C167 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C168 — 100n, C
 
-C168 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C168 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C169 — 100n, C
 
-C169 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C169 — 100n, C_0603_1608Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C170 — 10u, C
 
@@ -4700,7 +4579,7 @@ C171 — 10u, C_0805_2012Metric — `+1V8_FPGA` ↔ `GND` — feedback filter, s
 
 #### C172 — 10u, C
 
-C172 — 10u, C_0805_2012Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, U751, U753, Y1 (pin 1 → 2).
+C172 — 10u, C_0805_2012Metric — `+3.3V` ↔ `GND` — enable / sequencing network, feedback filter, soft-start / bias capacitor, supply decoupling for J140, U4, U7, U141, U142, Y1 (pin 1 → 2).
 
 #### C173 — 47p, C
 
@@ -4934,19 +4813,6 @@ Sheet: connectors (6) · Footprint: Connector_JST:JST_PH_B2B-PH-K_1x02_P2.00mm_V
 | 1 | Pin_1_1 | passive | `PEN1_P` | R101.1 |
 | 2 | Pin_2_2 | passive | `PEN1_N` | R102.1 |
 
-#### J123 — BM06B-GHS-TBT, Conn_01x06
-
-Sheet: connectors (6) · Footprint: Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical · 6 pins
-
-| Pin | Name | Type | Net | Connects to |
-|---|---|---|---|---|
-| 1 | Pin_1_1 | passive+no_connect | `unconnected-(J123-Pin_1-Pad1)` | — (no other pins on this net) |
-| 2 | Pin_2_2 | passive | `GND` | R185.2, C191.2, J124.A1, J124.A12, J124.B1, J124.B12 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.6 |
-| 3 | Pin_3_3 | passive | `PICO_TX` | U4.N2 |
-| 4 | Pin_4_4 | passive | `PICO_RX` | U4.N3 |
-| 5 | Pin_5_5 | passive | `PICO_STOP_N` | R753.1, U755.4 |
-| 6 | Pin_6_6 | passive | `PICO_HEARTBEAT` | U4.P3 |
-
 #### J124 — USB4110-GF-A, USB_C_Receptacle_USB2.0_16P
 
 Sheet: connectors (6) · Footprint: Connector_USB:USB_C_Receptacle_GCT_USB4110 · 17 pins
@@ -5073,7 +4939,6 @@ Component → the passives that exist to serve it. `—` means no R/C/L was foun
 |---|---|
 | F1 | input / output filter capacitor: L1 (7448225007) on Net-(F1-Pad2) |
 | J1 | — |
-| SW750 | pull-up resistor: R751 (10k) on Net-(R751-Pad2); series / termination resistor: R752 (1k) on Net-(R751-Pad2) |
 | TP760 | — |
 | TP761 | — |
 | TP762 | — |
@@ -5087,11 +4952,6 @@ Component → the passives that exist to serve it. `—` means no R/C/L was foun
 | U146 | feedback filter: C107 (100n), C108 (100n), C109 (100n), C110 (100n), C112 (10u), C123 (100n), C128 (100n), C547 (100n) (+1 more; see manifest §3.2) on +5VA; filter capacitor to ground: C820 (10u / 16V X7R) on GND; soft-start / bias capacitor: C189 (1u / 16V X7R) on Net-(U146-NR); supply bulk / feed: L802 (XFL4020-102MEC 1u) on Net-(U146-EN); supply decoupling: C190 (47u / 16V X7R) on +5VA; supply decoupling: C188 (2.2u / 16V X7R) on Net-(U146-EN); supply feed / filter: R809 (0.68) on Net-(U146-EN) |
 | U147 | enable / sequencing network: C809 (1n) on Net-(U147-EN/SYNC); enable pull-down: R804 (118k) on Net-(U147-EN/SYNC); enable pull-up: R803 (1.00M) on Net-(U147-EN/SYNC); feedback divider: R800 (49.9k 0.1%), R801 (10.0k 0.1%) on Net-(U147-FB); feedback filter: C805 (18p C0G) on Net-(U147-FB); gain / feedback-set resistor: R802 (13.0k 1%) on Net-(U147-RT); supply decoupling: C180 (10u / 25V), C183 (100n), C184 (10u / 25V), C187 (100n), C806 (22u / 25V X7R), C807 (22u / 25V X7R), C808 (22u / 25V X7R), C810 (1u / 16V) (+2 more; see manifest §3.2) on +6V; supply decoupling: C30 (EEUFR1V102), C800 (10u / 50V X7R), C801 (10u / 50V X7R), C802 (100n / 50V), C803 (100n / 50V), C804 (EEU-FR1V680 68u / 35V) on +15V_FUSED |
 | U149 | feedback filter: C200 (100n), C201 (1u), C210 (100n), C218 (100n), C226 (100n), C234 (100n), C242 (100n), C250 (100n) (+2 more; see manifest §3.2) on +5V_EXC; filter capacitor to ground: C818 (10u / 16V X7R) on GND; soft-start / bias capacitor: C815 (1u / 16V X7R) on Net-(U149-NR); supply bulk / feed: L801 (XFL4020-102MEC 1u) on Net-(U149-EN); supply decoupling: C816 (47u / 16V X7R) on +5V_EXC; supply decoupling: C817 (2.2u / 16V X7R) on Net-(U149-EN); supply feed / filter: R808 (0.68) on Net-(U149-EN) |
-| U751 | enable pull-up: R750 (10k) on Net-(U751-~{RESET}); feedback filter: C111 (100n), C140 (100n), C141 (100n), C142 (100n), C143 (100n), C144 (100n), C145 (4.7u), C162 (100n) (+21 more; see manifest §3.2) on +3.3V; supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on +3.3V |
-| U752 | supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on +3.3V |
-| U753 | enable / sequencing network: C111 (100n), C140 (100n), C141 (100n), C142 (100n), C143 (100n), C144 (100n), C145 (4.7u), C162 (100n) (+21 more; see manifest §3.2) on +3.3V; supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on +3.3V |
-| U754 | filter capacitor to ground: C755 (100n) on Net-(C755-Pad1); supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on +3.3V |
-| U755 | pull-down resistor: R753 (100k) on PICO_STOP_N; pull-down resistor: R754 (100k) on PICO_STOP_REQ_N; supply decoupling: C750 (100n), C751 (100n), C752 (100n), C753 (100n), C754 (100n), C813 (22u / 25V X7R) on +3.3V |
 | Q760 | filter capacitor to ground: C770 (1u / 50V) on Net-(D760-K); pull-down resistor: R770 (10k) on Net-(D760-A) |
 | D1 | — |
 | D760 | input / output filter capacitor: L760 (7447714047) on Net-(D760-K) |
@@ -5215,7 +5075,6 @@ Component → the passives that exist to serve it. `—` means no R/C/L was foun
 | J120 | supply decoupling: C191 (1n / 50V X7R) on /connectors/CHASSIS; supply return: R185 (1M) on /connectors/CHASSIS |
 | J121 | — |
 | J122 | — |
-| J123 | — |
 | J124 | supply decoupling: C191 (1n / 50V X7R) on /connectors/CHASSIS; supply feed / filter: R158 (4.7k) on USB_VBUS; supply return: R185 (1M) on /connectors/CHASSIS |
 | J125 | supply decoupling: C191 (1n / 50V X7R) on /connectors/CHASSIS; supply return: R185 (1M) on /connectors/CHASSIS |
 | J126 | — |
@@ -5277,7 +5136,7 @@ component (rail decoupling); it is then listed on each.
 - Components with no supporting passive under the strict rule: **60**.
 - Components with none after the secondary rule: **43**: power D1, J1,
   L1, TP760–TP763; driver TP200–TP203, TP210–TP217, TP820–TP822; receiver
-  D521, D523, D531, D533, D534; fpga TP792; connectors D750, J20–J27, J121–J123,
+  D521, D523, D531, D533, D534; fpga TP792; connectors D750, J20–J27, J121–J122,
   J126–J128. These are test points, panel headers, diodes and the 4-pin input
   choke — parts that have no setting/decoupling network to attribute.
 

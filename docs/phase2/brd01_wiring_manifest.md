@@ -15,6 +15,13 @@
 > `kicad-cli sch export netlist --format kicadxml -o net.xml hardware/brd-01/kicad/brd-01.kicad_sch`.
 
 **Provenance (2026-11-26; tables generated 2026-11-25 from base commit `ef04f63`):** generated with `kicad-cli sch export netlist --format kicadxml -o net.xml hardware/brd-01/kicad/brd-01.kicad_sch` (KiCad 10.0.8); the committed netlist changed at `8d39a99` (see banner), so these tables describe `ef04f63` only — regenerate before using them as wiring truth.
+
+> **#37 pass (2026-11-29):** the 13 removed arm-link/latch parts, their one-pin
+> no-connect nets and the `U4.P4` rows were deleted from the tables below.
+> Counts and net codes are **not** recomputed (this is a stale snapshot);
+> any surviving mention of those refs in the historical notes is history,
+> not a live wiring claim.
+
 Generated from the KiCad netlist of `hardware/brd-01/kicad/brd-01.kicad_sch` (KiCad 10.0.8) by `kicad-cli sch export netlist --format kicadxml`. Companion machine-readable file: `brd01_wiring_manifest.csv` (one row per sheet, net, ref and pin).
 
 ## 1. How to read it
@@ -89,14 +96,11 @@ None.
 | Net | Pins on this sheet | From sheet | Signal |
 |---|---|---|---|
 | /BUCK_SYNC | C809.1 | fpga | 1.024 MHz buck sync: FPGA U4.R3 through C809 into U147 EN/SYNC. |
-| /DRIVER_FAULT_N | U752.2 | driver | Active-low coil overcurrent bus: U600–U603 open-drain + R712 pull-up; clears U752 latch and is read by U4.R1. |
-| PICO_STOP_REQ_N | R754.1, U755.1 | fpga | Active-low STOP request from FPGA U4.P4 (R754 pull-down) into U755.1. |
 
 **Outputs** (crossing nets leaving this sheet)
 
-| Net | Pins on this sheet | To sheet(s) | Signal |
-|---|---|---|---|
-| PICO_STOP_N | R753.1, U755.4 | connectors | Active-low STOP level: latch AND gate U755.4 → J123.5 (Pico pulls down). |
+None after the arm link was removed (#37); the former `PICO_STOP_N` output row
+was deleted from this stale snapshot.
 
 **Internal connections** (nets whose pins are all on this sheet)
 
@@ -104,7 +108,6 @@ None.
 
 | Net | Ends (ref.pin (pin name, pin type)) |
 |---|---|
-| /power/ARM_Q | U753.5 (Q_5, output) ↔ U755.2 (—, input) |
 | /power/BUCK1_FB | R190.2 (—, passive), R191.1 (—, passive), U144.5 (FB_5, input) |
 | /power/CMC_POS | L1.4 (4_4, passive) ↔ Q760.2 (D_2, passive) |
 
@@ -127,7 +130,6 @@ None.
 
 | Net | Ends (ref.pin (pin name, pin type)) |
 |---|---|
-| Net-(C755-Pad1) | C755.1 (—, passive), R752.2 (—, passive), U754.2 (—, input) |
 | Net-(C818-Pad1) | C818.1 (—, passive) ↔ R808.2 (—, passive) |
 | Net-(C820-Pad1) | C820.1 (—, passive) ↔ R809.2 (—, passive) |
 | Net-(D760-A) | D760.2 (A_2, passive), Q760.1 (G_1, input), R770.1 (—, passive) |
@@ -138,7 +140,6 @@ None.
 | Net-(L140-Pad1) | L140.1 (1_1, passive), U144.1 (SW_1, output), U144.2 (SW_2, passive), U144.3 (SW_3, passive) |
 | Net-(L141-Pad1) | L141.1 (1_1, passive), U145.1 (SW_1, output), U145.2 (SW_2, passive), U145.3 (SW_3, passive) |
 | Net-(L800-Pad1) | L800.1 (1_1, passive), U7.1 (SW_1, output), U7.2 (SW_2, passive), U7.3 (SW_3, passive) |
-| Net-(R751-Pad2) | R751.2 (—, passive), R752.1 (—, passive), SW750.1 (1_1, passive) |
 | Net-(U144-SS/TR) | C181.1 (—, passive) ↔ U144.9 (SS/TR_9, input) |
 | Net-(U145-FB) | R193.2 (—, passive), R194.1 (—, passive), U145.5 (FB_5, input) |
 | Net-(U145-SS/TR) | C185.1 (—, passive) ↔ U145.9 (SS/TR_9, input) |
@@ -155,9 +156,6 @@ None.
 | Net-(U6-SET) | C6.1 (—, passive), R3.1 (—, passive), U6.8 (SET_8, passive) |
 | Net-(U7-FB) | R806.2 (—, passive), R807.1 (—, passive), U7.5 (FB_5, input) |
 | Net-(U7-SS/TR) | C814.1 (—, passive) ↔ U7.9 (SS/TR_9, input) |
-| Net-(U751-~{RESET}) | R750.2 (—, passive), U751.1 (~{RESET}_1, output), U752.1 (—, input) |
-| Net-(U753-C) | U753.1 (C_1, input) ↔ U754.4 (—, output) |
-| Net-(U753-~{CLR}) | U752.4 (—, output) ↔ U753.6 (~{CLR}_6, input) |
 
 *No-connect stubs*
 
@@ -194,9 +192,6 @@ None.
 | unconnected-(U6-PG-Pad5) | U6.5 (PG_5, open_collector+no_connect) |
 | unconnected-(U6-VIOC-Pad3) | U6.3 (VIOC_3, output+no_connect) |
 | unconnected-(U7-PG-Pad4) | U7.4 (PG_4, open_collector+no_connect) |
-| unconnected-(U751-CT-Pad4) | U751.4 (CT_4, input+no_connect) |
-| unconnected-(U753-~{Q}-Pad3) | U753.3 (~{Q}_3, output+no_connect) |
-| unconnected-(U754-NC-Pad1) | U754.1 (NC_1, no_connect) |
 
 *Regulator passives and feeders*
 
@@ -239,9 +234,6 @@ None.
 | U6.3 | VIOC_3 | output+no_connect | Analog rails are not sequenced or PG-monitored (power-tree.md §2) |
 | U6.5 | PG_5 | open_collector+no_connect | Analog rails are not sequenced or PG-monitored (power-tree.md §2) |
 | U7.4 | PG_4 | open_collector+no_connect | No reason stated in schematic |
-| U751.4 | CT_4 | input+no_connect | No reason stated in schematic |
-| U753.3 | ~{Q}_3 | output+no_connect | Latch retargeted to Q; ~Q unused (system_schematic.md §4.5) |
-| U754.1 | NC_1 | no_connect | No reason stated in schematic |
 
 ## 3.3 Page 3 — driver
 
@@ -282,7 +274,7 @@ None.
 
 | Net | Pins on this sheet | To sheet(s) | Signal |
 |---|---|---|---|
-| /DRIVER_FAULT_N | R712.2, U600.4, U600.6, U601.4, U601.6, U602.4, U602.6, U603.4, U603.6 | fpga, power | Active-low coil overcurrent bus: U600–U603 open-drain + R712 pull-up; clears U752 latch and is read by U4.R1. |
+| /DRIVER_FAULT_N | R712.2, U600.4, U600.6, U601.4, U601.6, U602.4, U602.6, U603.4, U603.6 | fpga, power | Active-low coil overcurrent bus: U600–U603 open-drain + R712 pull-up; former U752 latch consumer deleted with the arm link (#37); read by U4.R1. |
 | CURRENT_SUM | R200.1, U38.1 | receiver | Eight-tone current-sum monitor: U38 OPA192 output via R200/R110 into ADC Ch0. |
 | DAC_SDO | TP203.1, U10.15 | fpga | DAC80508 SDO/~ALARM status return: U10.15 → FPGA U4.M4. |
 | FG0_OUT | C212.2, TP821.1 | connectors | Field-generator channel 0 drive: coupling capacitor/TP on driver → J20.1. |
@@ -790,7 +782,7 @@ None.
 
 | Net | Pins on this sheet | From sheet | Signal |
 |---|---|---|---|
-| /DRIVER_FAULT_N | U4.R1 | driver | Active-low coil overcurrent bus: U600–U603 open-drain + R712 pull-up; clears U752 latch and is read by U4.R1. |
+| /DRIVER_FAULT_N | U4.R1 | driver | Active-low coil overcurrent bus: U600–U603 open-drain + R712 pull-up; former U752 latch consumer deleted with the arm link (#37); read by U4.R1. |
 | ADC_DCLK | U4.C11 | receiver | AD7768-4 capture output (ADC_DCLK): U101 → FPGA U4. |
 | ADC_DOUT0 | U4.A8 | receiver | AD7768-4 capture output (ADC_DOUT0): U101 → FPGA U4. |
 | ADC_DOUT1 | U4.A9 | receiver | AD7768-4 capture output (ADC_DOUT1): U101 → FPGA U4. |
@@ -800,7 +792,7 @@ None.
 | ADC_SDO | U4.B11 | receiver | AD7768-4 capture output (ADC_SDO): U101 → FPGA U4. |
 | ADC_SYNC_OUT | U4.A15 | receiver | AD7768-4 capture output (ADC_SYNC_OUT): U101 → FPGA U4. |
 | DAC_SDO | U4.M4 | driver | DAC80508 SDO/~ALARM status return: U10.15 → FPGA U4.M4. |
-| PICO_RX | U4.N3 | connectors | UART Pico → FPGA, J123.4 (schematic text). |
+| PICO_RX | U4.N3 | connectors | UART Pico → FPGA, former J123.4, removed #37 (schematic text).  Net now ends at the FPGA pin; no follower connector (#37). |
 | USB_DM | R161.1 | connectors | Bidirectional USB 2.0 data: J124 USB-C → ESD → 27 Ω R160/R161 → FT231X; netlist pins are passive/bidirectional. |
 | USB_DP | R160.1 | connectors | Bidirectional USB 2.0 data: J124 USB-C → ESD → 27 Ω R160/R161 → FT231X; netlist pins are passive/bidirectional. |
 | USB_VBUS | R158.1 | connectors | USB-C VBUS sense: J124 A4/A9/B4/B9 → R158 → FT231X CBUS2. |
@@ -820,9 +812,8 @@ None.
 | DAC_CS | R145.2, R162.2 | driver | DAC80508 control input (DAC_CS): FPGA U4 → 33 Ω series resistor → U10. |
 | DAC_SCLK | R146.2 | driver | DAC80508 control input (DAC_SCLK): FPGA U4 → 33 Ω series resistor → U10. |
 | DAC_SDI | R147.2 | driver | DAC80508 control input (DAC_SDI): FPGA U4 → 33 Ω series resistor → U10. |
-| PICO_HEARTBEAT | U4.P3 | connectors | 100 Hz heartbeat level from FPGA U4.P3 → J123.6. |
-| PICO_STOP_REQ_N | U4.P4 | power | Active-low STOP request from FPGA U4.P4 (R754 pull-down) into U755.1. |
-| PICO_TX | U4.N2 | connectors | UART FPGA → Pico (schematic text: FPGA transmits, Pico receives), J123.3. |
+| PICO_HEARTBEAT | U4.P3 | connectors | 100 Hz heartbeat level from FPGA U4.P3 → former J123.6, removed #37.  Net now ends at the FPGA pin; no follower connector (#37). |
+| PICO_TX | U4.N2 | connectors | UART FPGA → Pico (schematic text: FPGA transmits, Pico receives), former J123.3, removed #37.  Net now ends at the FPGA pin; no follower connector (#37). |
 
 **Internal connections** (nets whose pins are all on this sheet)
 
@@ -1219,9 +1210,6 @@ None.
 | FG5_OUT | J25.1 | driver | Field-generator channel 5 drive: coupling capacitor/TP on driver → J25.1. |
 | FG6_OUT | J26.1 | driver | Field-generator channel 6 drive: coupling capacitor/TP on driver → J26.1. |
 | FG7_OUT | J27.1 | driver | Field-generator channel 7 drive: coupling capacitor/TP on driver → J27.1. |
-| PICO_HEARTBEAT | J123.6 | fpga | 100 Hz heartbeat level from FPGA U4.P3 → J123.6. |
-| PICO_STOP_N | J123.5 | power | Active-low STOP level: latch AND gate U755.4 → J123.5 (Pico pulls down). |
-| PICO_TX | J123.3 | fpga | UART FPGA → Pico (schematic text: FPGA transmits, Pico receives), J123.3. |
 
 **Outputs** (crossing nets leaving this sheet)
 
@@ -1239,7 +1227,6 @@ None.
 | PEN1_P | J122.1 | receiver | Sensor differential pair at J122 → 100 Ω input resistor → receiver front end. |
 | PEN2_N | J127.2 | receiver | Sensor differential pair at J127 → 100 Ω input resistor → receiver front end. |
 | PEN2_P | J127.1 | receiver | Sensor differential pair at J127 → 100 Ω input resistor → receiver front end. |
-| PICO_RX | J123.4 | fpga | UART Pico → FPGA, J123.4 (schematic text). |
 | REF_COIL_N | J128.2 | receiver | Sensor differential pair at J128 → 100 Ω input resistor → receiver front end. |
 | REF_COIL_P | J128.1 | receiver | Sensor differential pair at J128 → 100 Ω input resistor → receiver front end. |
 | USB_DM | D750.2, J124.A7, J124.B7 | fpga | Bidirectional USB 2.0 data: J124 USB-C → ESD → 27 Ω R160/R161 → FT231X; netlist pins are passive/bidirectional. |
@@ -1258,7 +1245,6 @@ None.
 
 | Net | Ends (ref.pin (pin name, pin type)) |
 |---|---|
-| unconnected-(J123-Pin_1-Pad1) | J123.1 (Pin_1_1, passive+no_connect) |
 | unconnected-(J124-SBU1-PadA8) | J124.A8 (SBU1_A8, bidirectional+no_connect) |
 | unconnected-(J124-SBU2-PadB8) | J124.B8 (SBU2_B8, bidirectional+no_connect) |
 
@@ -1282,7 +1268,6 @@ None.
 
 | Pin (no-connect) | Pin name | Pin type | Reason |
 |---|---|---|---|
-| J123.1 | Pin_1_1 | passive+no_connect | BRD-01 does not supply 3V3 to the Pico (connectors sheet text; power_tree_v2 §7 D4) |
 | J124.A8 | SBU1_A8 | bidirectional+no_connect | USB-C SBU pins unused; no reason stated in schematic |
 | J124.B8 | SBU2_B8 | bidirectional+no_connect | USB-C SBU pins unused; no reason stated in schematic |
 
@@ -1345,8 +1330,6 @@ Every net whose pins land on more than one sheet. Pin counts are the `<node>` co
 | PEN2_P | receiver (1), connectors (1) | 2 |
 | PICO_HEARTBEAT | fpga (1), connectors (1) | 2 |
 | PICO_RX | fpga (1), connectors (1) | 2 |
-| PICO_STOP_N | power (2), connectors (1) | 3 |
-| PICO_STOP_REQ_N | power (2), fpga (1) | 3 |
 | PICO_TX | fpga (1), connectors (1) | 2 |
 | REF_COIL_N | receiver (1), connectors (1) | 2 |
 | REF_COIL_P | receiver (1), connectors (1) | 2 |
@@ -1355,6 +1338,12 @@ Every net whose pins land on more than one sheet. Pin counts are the `<node>` co
 | USB_VBUS | fpga (1), connectors (4) | 5 |
 
 ## 5. Consistency notes
+
+> **#37 pass (2026-11-29):** the 13 removed arm-link/latch parts, their one-pin
+> no-connect nets and the `U4.P4` rows were deleted from the tables below.
+> Counts and net codes are **not** recomputed (this is a stale snapshot);
+> any surviving mention of those refs in the historical notes is history,
+> not a live wiring claim.
 
 1. **Latch polarity — CLOSED (2026-11-25).** This note recorded that `docs/phase2/system_schematic.md` §4.5 lines 214, 219–223 and `hardware/brd-01/kicad/README.md` lines 107–108 said `U755` ANDs the FPGA request with `U753.~Q` (pin 3) and that `U753.Q` is an unused/no-connect. The netlist has `<net code="227" name="/power/ARM_Q">` at net.xml line 19303; `<net code="369" name="PICO_STOP_N">` at net.xml line 20440; `<net code="370" name="PICO_STOP_REQ_N">` at net.xml line 20445; `<net code="604" name="unconnected-(U753-~{Q}-Pad3)">` at net.xml line 21162: `U753.5 (Q, output)` drives U755.2 through `/power/ARM_Q`, `U755.4 (output)` drives `PICO_STOP_N`, and `U753.3 (~Q)` is the no-connect. The Pico split in `docs/handoff/brd01_io_handoff.md` §3/§5 matches the netlist. **Closed in this pass:** the KiCad README and I/O handoff now state the netlist truth — `U753.5 (Q)` drives `/power/ARM_Q` → `U755.2`, `U755.4` drives `PICO_STOP_N`, and `U753.3 (~Q)` is the no-connect. `system_schematic.md` §4.5 now also states the netlist truth (Q on ARM_Q, ~Q no-connect); this note is closed.
 

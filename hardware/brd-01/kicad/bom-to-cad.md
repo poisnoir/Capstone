@@ -199,6 +199,7 @@ existing library part before layout.
 | 28 / C20–C27 | Prototype C212, C220, C228, C236, C244, C252, C260 and C268 use TDK CAA572X7R1E107M670LJ with `accubot:TDK_CAA572`. Electrical qualification remains open. |
 | 29 / C30–C31 | The schematic follows §2 and §4.2 with two provisional 1000 µF reservoirs. C30 on +15V_FUSED uses Panasonic EEUFR1V102 (35 V, Ø12.5 mm) and C282 on VMID_7V5 uses EEUFR1E102 (25 V, Ø10 mm). Both have 5 mm lead pitch and pin 1 positive. Confirm enclosure clearance, C30 inrush/filter damping and C282 ripple and polarity during shutdown. Reconcile C282 with the workbook’s C31 reference. [Panasonic FR series](https://industrial.panasonic.com/cdbs/www-data/pdf/RDF0000/ABA0000C1259.pdf) |
 | 32 / K2 | **HISTORICAL / SUPERSEDED by decision #30 — no relay to select, order or wire.** The row once kept `accubot:Draft_EStop_Relay_NO` for the coil and NO power contact intended to switch +15 V_DRV; the user confirmed that draft capture as the rev 0.1 state. #30 deleted K1/K2 from BRD-01 (no panel E-stop); they stay excluded from the BOM and PCB. See [K1/K2 roles](#k1k2-intended-roles-and-capture-hold) for the retained history. |
+| — / `J123`, `U751`–`U755`, `SW750`, `R750`–`R754`, `C755` | **HISTORICAL / SUPERSEDED by decision #37 (2026-11-29) — removed with the arm link; no part to select, order, place or wire.** The 13 refs below were deleted from the schematic, netlist and PCB; BRD-01 and the manipulator are independent. See [Arm link and stop latch — removed](#arm-link-and-stop-latch--removed-decision-37) for the retained history. |
 | 33 / PROT | [Protection inventory](#prot--input-protection): holder, cover, TVS, input filtering and reverse protection captured; Schurter `0001.2509` cartridge recorded with the 3.15 A deviation. |
 | 34 / PASS-A | [Driver inventory](#pass-a--driver-and-excitation): loop, filter, mid-rail, current-sense, fault and access parts captured; values are prototype and need bench verification. |
 | 45 / PASS-C | [Digital inventory](#pass-c--fpga-and-host): digital passives, JTAG, host USB support and test access captured; watchdog is an FPGA PL timer, no external part. |
@@ -245,7 +246,7 @@ clamp against a K2 coil, no longer apply — no panel stop or K2 is fitted. Kept
 as history only.
 [Nexperia datasheet](https://assets.nexperia.com/documents/data-sheet/PMEG4010CEH.pdf)
 
-SW750 is the prototype on-board rearm control. The Omron
+**Historical (#30, superseded by #37 — `SW750` deleted):** SW750 was the prototype on-board rearm control. The Omron
 `B3F-1002-G` is a gold-contact, normally open tactile switch
 that fits the 6.5 × 4.5 mm hole pattern. The 10 kΩ pull-up
 provides approximately 330 µA when pressed. Keep the rearm control
@@ -278,6 +279,31 @@ and DigiKey lists it as nonstock. **Work order removed by #30:** no K2 is
 assigned, so there is no prototype sourcing or DC contact limit to obtain.
 [TE part data](https://www.te.com/en/product-2-1415538-8.html) ·
 [DigiKey listing](https://www.digikey.com/en/products/detail/te-connectivity-potter-brumfield-relays/2-1415538-8/22850162)
+
+### Arm link and stop latch — removed (decision #37)
+
+> **HISTORICAL / SUPERSEDED by decision #37 (2026-11-29).** BRD-01 and the
+> manipulator are independent systems with no electrical connection. The 13
+> parts below were deleted from the schematic, netlist and PCB. No CAD mapping,
+> BOM row, work order or layout hold survives for them; the notes are kept only
+> as history, in the same manner as the K1/K2 entry above.
+
+| Former ref | Former value / role (as captured) | CAD state after #37 |
+|---|---|---|
+| `J123` | BM06B-GHS-TBT 6-pin Pico header; pin 1 NC (#32), pins 2–6 GND / `PICO_TX` / `PICO_RX` / `PICO_STOP_N` / `PICO_HEARTBEAT` | deleted (no footprint on PCB) |
+| `U751` | TPS3808G33DBVR power supervisor; power-up/brownout clear | deleted |
+| `U752` | SN74LVC1G08DBVR AND; `/DRIVER_FAULT_N` clears the latch | deleted; `/DRIVER_FAULT_N` stays at `U4.R1` and the comparators |
+| `U753` | SN74LVC2G74DCUT latch; `Q` → `/power/ARM_Q`, `~Q` no-connect | deleted with `/power/ARM_Q` |
+| `U754` | SN74LVC1G14DBVR Schmitt trigger; SW750 debounce | deleted; its pin-1 no-connect net went with it |
+| `U755` | SN74LVC1G08DBVR AND; `U755.4` → `PICO_STOP_N` | deleted with `PICO_STOP_N` |
+| `SW750` | B3F-1002-G rearm pushbutton | deleted |
+| `R750`, `R751` | 10 kΩ; supervisor pull-up and switch pull-up | deleted |
+| `R752` | 1 kΩ; switch series / debounce | deleted |
+| `R753`, `R754` | 100 kΩ; `PICO_STOP_N` / `PICO_STOP_REQ_N` pull-downs | deleted |
+| `C755` | 100 nF; debounce filter | deleted |
+
+`U4.P4` (`PICO_STOP_REQ_N`) is a no-connect after #37; no Pico link remains on
+BRD-01. Arm STOP is owned by the separate manipulator system.
 
 ### PASS-C host USB: provisional CAD mapping only
 
@@ -469,7 +495,7 @@ before any extra capacitor is assigned.
 | Item / source | CAD state | Verification before release |
 |---|---|---|
 | 2×7 JTAG header (BOM 45; [programmer and footprint hold](#jtag-programmer-and-footprint-hold)) | **Prototype** J140, `accubot:Molex_87831-1420` | Confirm cable fit, finished hole tolerance and +3.3 V rail headroom. |
-| Supervisor/watchdog (BOM 45; Schematic §4.5; M16 handoff §10) | **Captured** internal FPGA PL timer, no part or net | The watchdog asserts STOP only through the FPGA request into U755 and `PICO_STOP_N`. There is no hardware-independent watchdog path; verify timing and heartbeat responsibility in the FPGA build. |
+| Supervisor/watchdog (BOM 45; Schematic §4.5; M16 handoff §10) | **Captured** internal FPGA PL timer, no part or net | After #37 the watchdog is board-local: it can gate the DDS but asserts no arm STOP (`U4.P4` no-connect). Verify timing and heartbeat responsibility in the FPGA build. |
 | Host USB receptacle ([provisional GCT mapping](#pass-c-host-usb-provisional-cad-mapping-only)) | **Provisional** | FPGA/host and mechanical owners: close the interface and footprint-variant holds listed in the mapping. |
 | Host USB support: CC, VBUS sense/backfeed, ESD and shield termination ([USB mapping hold](#pass-c-host-usb-provisional-cad-mapping-only); Schematic §6.0) | **Captured** 5.1 kΩ CC, 2 × TPD2EUSB30, VBUS-sense divider, 27 Ω/47 pF | Shield bonding and power-off backfeed behavior remain layout and test checks.
 | FPGA-side DAC SPI series termination, 33 Ω at the FPGA pin (DAC ICD §1; Schematic §6; M16 handoff §4.5) | **Prototype** R145–R147 with 0603 footprints | 33 Ω on CS, SCLK and SDI at the FPGA end. Verify layout and SPI edge integrity. DAC-side probe pads are tracked in PASS-A. |
@@ -477,8 +503,9 @@ before any extra capacitor is assigned.
 | Other FPGA/configuration passives (BOM 45; Schematic §6.0 QSPI configuration) | **Captured** QSPI pulls, mode straps, 33 Ω and 0 Ω links | PUDC_B, INIT_B, DONE and PROGRAM_B pull-ups plus the 0 Ω QSPI clock link are captured. Tune the source termination after routing.
 | Digital test points (BOM 45) | **Captured** TP790–TP792 | FPGA owner: name the bring-up nets and specify access and count; exclude DAC probe pads. |
 
-J123 carries the six signals in the [Pico ICD](../../../contract/icd/pico_link.md)
-§2 on a JST GH `BM06B-GHS-TBT`, pins 1–6 in ICD order. The provisional
+**Historical (#37):** `J123` (deleted) once carried the six signals in the
+[Pico ICD](../../../contract/icd/pico_link.md) §2 on a JST GH `BM06B-GHS-TBT`,
+pins 1–6 in ICD order. The provisional
 `accubot:Draft_Pico_Link` symbol is no longer used. TX and RX are named from
 BRD-01's perspective.
 The workbook does not allocate the connector to PASS-C. Pico ICD §6
@@ -580,18 +607,20 @@ settling and channel phase matching remain open.
 - **Fault and stop:** §4.4/§6 calls for a wired-OR/open-drain fault bus; the
   selected TLV3201 is push-pull. Approve the combining circuit or a reviewed
   part change. The [K1/K2 intended roles](#k1k2-intended-roles-and-capture-hold)
-  are history, not a hardwired stop design. **Superseded by #30:** no K1/K2
-  selection, capture hold or hardwired stop role remains — arm STOP is the
-  FPGA/Pico `PICO_STOP_N` path.
+  are history, not a hardwired stop design. **Superseded by #30, then #37:** no
+  K1/K2 selection remains, and the former FPGA/Pico `PICO_STOP_N` path was
+  deleted with the arm link — BRD-01 has no arm STOP output. `DRIVER_FAULT_N`
+  stays board-local at `U4.R1` and the comparators.
 - **Reference designators and quantity:** allocate two unlisted OPA192 refs
   (row 22); confirm which of the U40–U45 and U80–U88 labels are spares; U3/U4
   receiver refs collide with the optos. §5.1 says repeat the pen front end for
   the reference channel, while row 52 budgets one installed INA163. **Closed by
   #35:** Ch3 stays wired but DNP on the first build; firmware enables it when
   populated.
-- **Interface and layout:** select the Pico connector against the
-  [Pico ICD](../../../contract/icd/pico_link.md); pin-to-pad verification does not
-  assign FPGA nets, validate HR-bank use, or certify 35T→50T interchange.
+- **Interface and layout:** the former Pico connector selection is closed by
+  #37 (`J123` removed; the [Pico ICD](../../../contract/icd/pico_link.md) is
+  historical for BRD-01); pin-to-pad verification does not assign FPGA nets,
+  validate HR-bank use, or certify 35T→50T interchange.
   The selected Mini-Fit header is not a selected mating cable housing or
   contact. Confirm mating hardware and keep metal outside the locked volume.
 - **Not PCB parts:** SYSTEM rows 17–18 (PCB/shipping), 35 (heatsink/fan), 37

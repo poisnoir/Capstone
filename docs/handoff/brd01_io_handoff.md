@@ -6,6 +6,7 @@
 the netlist, the netlist is described here and the disagreement is listed in §7.
 **Companion file:** `docs/handoff/brd01_io_handoff_signals.csv` has one row per FPGA node.
 Sheet names below are KiCad sheet names: `power`, `driver`, `receiver`, `fpga`, `connectors`.
+**Updated 2026-11-29 (decision #37):** BRD-01 and the manipulator are independent; `J123`, the Pico link and the arm-stop latch are gone. Historical rows are kept below only where they explain a removed/historical net.
 
 ---
 
@@ -14,19 +15,17 @@ Sheet names below are KiCad sheet names: `power`, `driver`, `receiver`, `fpga`, 
 | Designator | Physical type (value in netlist) | Carries | Direction | Sheet |
 |---|---|---|---|---|
 | `J1` | DC barrel jack, PJ-079BH | 15 V DC from the external medical 60 W adapter; pins 1 (+), 2 (return); pin 3 and shield are **no-connect** | in | `power` |
-| `SW750` | on-board rearm pushbutton, B3F-1002-G | arm latch clock through R752/C755 → U754 → U753.C | in (local) | `power` |
 | `J20`–`J27` | 2-pin keyed FG headers, Molex 39-30-1020 | one coil pair each: `FG0_OUT`…`FG7_OUT` (drive, pin 1) and `FG0_RETURN`…`FG7_RETURN` (sense return, pin 2) to/from FG-01 | out + in (bidirectional pair) | `connectors` |
 | `J120`, `J125` | panel mini-XLR, IO-TXLR3-M-PS-1 | pen 1 / pen 2 coil pair on pins 2/3; pin 1 and shell to `/connectors/CHASSIS` | in (analog), shield out | `connectors` |
 | `J121`, `J126` | JST PHR-2 harness plugs | internal harness from the panel XLRs; `PEN1_PANEL_P/N`, `PEN2_PANEL_P/N` | in (harness) | `connectors` |
 | `J122`, `J127` | on-board JST B2B-PH-K-S headers | pen 1 / pen 2 to receiver: `PEN1_P/N`, `PEN2_P/N` (Ch1/Ch2) | in | `connectors` |
 | `J128` | 2-pin JST BM02B-GHS-TBT | fixed reference coil: `REF_COIL_P/N` (Ch3) | in | `connectors` |
-| `J123` | 6-pin JST BM06B-GHS-TBT | Pico 2 follower link: pin 1 **NC** (contract #32, ICD Rev B), pin 2 GND, pin 3 `PICO_TX`, pin 4 `PICO_RX`, pin 5 `PICO_STOP_N`, pin 6 `PICO_HEARTBEAT`; BRD-01 supplies no 3V3, the Pico runs from its own USB | bidirectional | `connectors` |
 | `J124` | USB-C receptacle, USB4110-GF-A | USB 2.0 `USB_DP`/`USB_DM`, `USB_VBUS`, CC1/CC2, shield; SBU1/SBU2 no-connect | bidirectional (host PC) | `connectors` |
 | `J140` | 14-pin JTAG header, 87831-1420 | `JTAG_TCK/TMS/TDI/TDO`, VREF on pin 2, GND on 3/5/7/9/11; pins 1/12/13/14 no-connect | bidirectional (program/debug) | `fpga` |
 | `U141` | W25Q64JVSSIQ QSPI flash — **on board, not a chassis connector** | configuration image; `QSPI_CS`, `QSPI_D0`…`D3`, `CCLK_SRC` | internal (listed because it is the config boundary) | `fpga` |
 | `TP200`–`TP203`, `TP790`–`TP792`, `TP821`/`TP822` | on-board test points | DAC SPI, FPGA config status, FG ch0 drive/return | internal only, no off-board cable | `driver`, `fpga` |
 
-Nothing else in the netlist leaves the board: there is no separate earth stud, no fan/power
+No Pico/follower connector and no arm-stop rearm switch remain on BRD-01 (#37): arm STOP belongs to the separate manipulator system. Nothing else in the netlist leaves the board: there is no separate earth stud, no fan/power
 connector beyond `J1`, and no ADC/DAC ribbon (all four ADC lanes and the DAC SPI are on-board
 traces). The only chassis/shield net is `/connectors/CHASSIS`, tied to `J120`, `J125` and `J124`
 shells/pin 1; **it has no connection to `GND` on any sheet** — see §7.
@@ -40,16 +39,14 @@ recorded 5 % deviation from the 3.00 A spec) → `L1` common-mode choke → `Q76
 PMOS → `L760` + `C770` filter → `+15V_FUSED`, with `D1` SMBJ18A TVS and `C30` reservoir to GND.
 `+15V_FUSED` feeds the `+6V` pre-regulator `U147` TPSM63604, the isolated
 `U5` MGJ2D151515SC (±15 V) and the eight LMH6321 coil loops **directly** — the
-field rail is unswitched. The arm latch (U751–U755, rearm via `SW750`) gates only
-`PICO_STOP_N` to the follower. There is no K1/K2 relay
-and no panel E-stop on BRD-01.
+field rail is unswitched. The arm latch, `PICO_STOP_N` and the Pico connector were deleted with the arm link (#37). There is no K1/K2 relay, no `SW750` and no panel E-stop on BRD-01.
 
 | Rail | Made by | Feeds (relevant to I/O) |
 |---|---|---|
 | `+6V` | `U147` from `+15V_FUSED` | `U144`/`U145`/`U7` buck inputs, `U146`/`U149` LDO inputs, `U147` VLDOIN |
 | `+1V0_FPGA` | `U144` TPS62130 from `+6V`, EN = `PG_6V` | U4 VCCINT/VCCBRAM |
 | `+1V8_FPGA` | `U145` from `+6V`, EN = `PG_1V0` | U4 VCCAUX/VCCADC |
-| `+3.3V` | `U7` TPS62130 from `+6V`, EN = `PG_1V8` | U4 VCCO (banks 14/15/34/35), `U141`, `U142`, `Y1`, `J140` VREF, DAC VIO, ADC IOVDD, ESD/latch logic |
+| `+3.3V` | `U7` TPS62130 from `+6V`, EN = `PG_1V8` | U4 VCCO (banks 14/15/34/35), `U141`, `U142`, `Y1`, `J140` VREF, DAC VIO, ADC IOVDD (ESD/latch logic removed with the arm link, #37) |
 | `+5V_EXC` | `U149` TPS7A4701 from `+6V` | DAC80508 VDD, 8× LTC1563-2 |
 | `+5VA` | `U146` TPS7A4701 from `+6V` via FL2 | AD7768-4 AVDD, ADA4940-2, analog front ends |
 | `+15V`/`−15V` | `U5` MGJ2 from `+15V_FUSED` | `U6` LT3045-1 → `+12VA`, `U2` LT3093 → `−12VA` (op-amps, INA163, ADR434) |
@@ -146,11 +143,11 @@ constraint file in this repo.
 | `H8` | `/fpga/XADC_VP` | analog in | analog XADC | R151.1 (fpga) | XADC analog positive input via R151 0 ohm; no source/sensor stated in the repo |
 | `J7` | `/fpga/XADC_VN` | analog in | analog XADC | R152.1 (fpga) | XADC analog negative input via R152 0 ohm; no source/sensor stated in the repo |
 | `J8` | `/fpga/XADC_VPREF` | analog in | analog XADC | R153.1 (fpga) | XADC positive reference via R153 0 ohm; no source stated in the repo |
-| `R1` | `/DRIVER_FAULT_N` | in | 3.3 V LVCMOS (HR) | R712.2 (driver); U600.4 (driver); U600.6 (driver); U601.4 (driver); U601.6 (driver); U602.4 (driver); U602.6 (driver); U603.4 (driver); U603.6 (driver); U752.2 (power) | active-low wired-OR coil overcurrent bus from open-drain U600-U603, also clears the arm latch at U752.2 |
+| `R1` | `/DRIVER_FAULT_N` | in | 3.3 V LVCMOS (HR) | R712.2 (driver); U600.4 (driver); U600.6 (driver); U601.4 (driver); U601.6 (driver); U602.4 (driver); U602.6 (driver); U603.4 (driver); U603.6 (driver) | active-low wired-OR coil overcurrent bus from open-drain U600-U603; board-local: a genuine fault gates the DDS. The former power-sheet consumer `U752.2` was deleted with the arm latch (#37) |
 
 No E-stop status signal reaches U4: `U4.R2` is the no-connect
-`unconnected-(U4B-IO_L7P_T1_34-PadR2)`. The hardware arm latch gates the STOP
-level to the Pico through `U755`; see §7.B.
+`unconnected-(U4B-IO_L7P_T1_34-PadR2)`. BRD-01 has no arm STOP path at all after #37;
+see §7.B.
 
 #### power-good/sync
 
@@ -158,14 +155,14 @@ level to the Pico through `U755`; see §7.B.
 |---|---|---|---|---|---|
 | `R3` | `/BUCK_SYNC` | out | 3.3 V LVCMOS (HR) | C809.1 (power) | 1.024 MHz sync (32.768/32) via C809 1 nF to U147 TPSM63604 EN/SYNC; no power-good net reaches U4 |
 
-#### Pico link
+#### Pico link — removed by #37 (historical rows)
 
 | FPGA ball | Net | Direction | I/O standard | Other end (part.pin, sheet) | Meaning |
 |---|---|---|---|---|---|
-| `N2` | `PICO_TX` | out | 3.3 V LVCMOS (HR) | J123.3 (connectors) | UART TX to Pico follower header J123.3 |
-| `N3` | `PICO_RX` | in | 3.3 V LVCMOS (HR) | J123.4 (connectors) | UART RX from Pico follower header J123.4 |
-| `P3` | `PICO_HEARTBEAT` | out | 3.3 V LVCMOS (HR) | J123.6 (connectors) | 100 Hz heartbeat toggle to Pico header J123.6 |
-| `P4` | `PICO_STOP_REQ_N` | out | 3.3 V LVCMOS (HR) | U755.1 (power); R754.1 (power) | active-low STOP request to U755.1 (74LVC1G08); R754 100 kohm pull-down holds it low while the FPGA is unconfigured; U755.4 drives `PICO_STOP_N` to J123.5 |
+| `N2` | `PICO_TX` | (was out) | 3.3 V LVCMOS (HR) | — (was J123.3) | net now ends at this pin only; no follower connector (#37) |
+| `N3` | `PICO_RX` | (was in) | 3.3 V LVCMOS (HR) | — (was J123.4) | net now ends at this pin only; no follower connector (#37) |
+| `P3` | `PICO_HEARTBEAT` | (was out) | 3.3 V LVCMOS (HR) | — (was J123.6) | net now ends at this pin only; no follower connector (#37) |
+| `P4` | — no-connect — | — | — | — (was U755.1 / R754.1) | was `PICO_STOP_REQ_N`; deleted with the arm link (#37) |
 
 ---
 
@@ -213,14 +210,13 @@ root sheet wires the two sheet pins between `power`, `fpga` and `driver`.
 
 | Net | Driver end | Receiver end(s) | Root-sheet wiring |
 |---|---|---|---|
-| `DRIVER_FAULT_N` | `driver`: open-drain `U600`–`U603`, `R712` pull-up | `power`: `U752.2` (clears arm latch); `fpga`: `U4.R1` | driver out ↔ power in ↔ fpga in |
+| `DRIVER_FAULT_N` | `driver`: open-drain `U600`–`U603`, `R712` pull-up | `fpga`: `U4.R1` | driver out ↔ fpga in; the `power` sheet pin remains only as a no-connect stub (former `U752.2` consumer deleted, #37) |
 | `BUCK_SYNC` | `fpga`: `U4.R3` | `power`: `C809` 1 nF into `U147.14` EN/SYNC | fpga out ↔ power in |
 
 `ESTOP_ASSERTED` is gone from the netlist and `U4.R2` is a no-connect; the arm
-STOP latch gates `PICO_STOP_N` through `U755` (see §7.B).
+STOP latch and `PICO_STOP_N` were deleted with the arm link (#37; see §7.B).
 
-**Global labels that land on more than one sheet (59 global nets plus the two
-hierarchical signals = 61 crossing nets, grouped by boundary; see §7.B.9).**
+**Global labels that land on more than one sheet, grouped by surviving boundary (the Pico boundaries were removed by #37; see §7.B.9).**
 
 | Sheets | Nets | Owner / direction |
 |---|---|---|
@@ -229,11 +225,10 @@ hierarchical signals = 61 crossing nets, grouped by boundary; see §7.B.9).**
 | `driver` ↔ `receiver` | `CURRENT_SUM` | `U38` summer output → `U101` Ch0 |
 | `driver` ↔ `connectors` | `FG0_OUT`, `FG0_RETURN`, `FG1_OUT`, `FG1_RETURN`, `FG2_OUT`, `FG2_RETURN`, `FG3_OUT`, `FG3_RETURN`, `FG4_OUT`, `FG4_RETURN`, `FG5_OUT`, `FG5_RETURN`, `FG6_OUT`, `FG6_RETURN`, `FG7_OUT`, `FG7_RETURN` | driver outputs/returns → `J20`–`J27` |
 | `receiver` ↔ `connectors` | `PEN1_P`, `PEN1_N`, `PEN2_P`, `PEN2_N`, `REF_COIL_P`, `REF_COIL_N` | `J122`/`J127`/`J128` into the INA163 front ends |
-| `fpga` ↔ `connectors` | `PICO_TX`, `PICO_RX`, `PICO_HEARTBEAT`, `USB_DP`, `USB_DM`, `USB_VBUS` | `U4` ↔ `J123`; USB between `J124` and `U142` |
-| `power` ↔ `connectors` | `PICO_STOP_N` | `U755.4` → `J123.5`; gated STOP level to the follower |
+| `fpga` ↔ `connectors` | `USB_DP`, `USB_DM`, `USB_VBUS` | USB between `J124` and `U142`; the former Pico nets now end at their FPGA pins (#37) |
 | `power` ↔ `driver` | `+15V_FUSED`, `+5V_EXC` | unswitched field rail → eight coil drivers; `U149` → DAC80508 + 8× LTC1563-2 |
 | `power` ↔ `receiver` | `+5VA` | `U146` → ADC/analog |
-| `power` ↔ `fpga` | `+1V0_FPGA`, `+1V8_FPGA`, `PICO_STOP_REQ_N` | `U144`/`U145` → `U4` core rails; `U4.P4` request → `U755.1` |
+| `power` ↔ `fpga` | `+1V0_FPGA`, `+1V8_FPGA` | `U144`/`U145` → `U4` core rails; `U4.P4` is now a no-connect (#37) |
 | `power`, `driver`, `receiver` | `+12VA`, `−12VA` | `U6`/`U2` → op-amps on both sheets |
 | `power`, `driver`, `fpga`, `receiver` | `+3.3V` | `U7` → all digital |
 | all sheets | `GND` | common return |
@@ -267,19 +262,19 @@ flowchart LR
   DRV -->|CURRENT_SUM| RX
   RX -->|AIN0-AIN3| ADC["U101 AD7768-4"]
   ADC -->|DCLK, DOUT0-3, DRDY_N| FPGA
-  FPGA -->|PICO_TX/RX, HEARTBEAT, STOP_REQ_N via U755 -> STOP_N| PICO["J123 Pico 2 follower"]
 ```
-(16 nodes; simple quoted labels and `-->` / `<-->` edges only.)
+(15 nodes; simple quoted labels and `-->` / `<-->` edges only. The former
+FPGA→Pico edge was deleted with #37: the manipulator is independent.)
 
 ---
 
 ## 7. Open items and schematic/doc disagreements
 
-**A. Every `no_connect` on U4 (139 pins).** Each is a netlist `unconnected-(U4…)` node with a
+**A. Every `no_connect` on U4 (143 pins after #37; was 139).** Each is a netlist `unconnected-(U4…)` node or an intentionally flagged pin with a
 deliberate no-connect marker on the `fpga` sheet; none is an omitted connection.
 **Bank 35 pins (project README: user signals and QSPI use HR banks 14, 15, 34)** (50): A2, A3, A4, A5, A7, B1, B2, B4, B5, B6, B7, C1, C2, C3, C4, C6, C7, D1, D3, D4, D5, D6, E1, E2, E3, E5, E6, F2, F3, F4, F5, G1, G2, G4, G5, H1, H2, H3, H4, H5, J1, J3, J4, J5, K1, K2, K3, K5, L2, L3
 
-**other bank 14/15/34 spares, unassigned** (82): B15, B16, C12, C13, C16, C8, C9, D10, D11, D14, D15, D16, D8, E11, E12, E13, E15, E16, F12, F13, F14, F15, G11, G14, G15, G16, H11, H12, H13, H14, H16, J15, J16, K12, K13, L13, L14, L5, M14, M15, M16, M5, M6, N11, N12, N13, N14, N16, N9, P10, P11, P13, P14, P15, P16, P5, P6, P8, P9, R10, R11, R12, R13, R15, R16, R2, R5, R6, R7, R8, T10, T12, T13, T14, T15, T2, T3, T4, T5, T7, T8, T9
+**other bank 14/15/34 spares, unassigned** (86): B15, B16, C12, C13, C16, C8, C9, D10, D11, D14, D15, D16, D8, E11, E12, E13, E15, E16, F12, F13, F14, F15, G11, G14, G15, G16, H11, H12, H13, H14, H16, J15, J16, K12, K13, L13, L14, L5, M14, M15, M16, M5, M6, N11, N12, N13, N14, N16, N2, N3, N9, P10, P11, P13, P14, P15, P16, P3, P4, P5, P6, P8, P9, R10, R11, R12, R13, R15, R16, R2, R5, R6, R7, R8, T10, T12, T13, T14, T15, T2, T3, T4, T5, T7, T8, T9 (N2/N3/P3/P4 flagged no-connect after the arm link was removed, #37)
 
 **XADC VREF pins** (5): D9, G12, M12, N4, N6
 
@@ -294,20 +289,19 @@ unassigned, but the remaining bank 14/15/34 spares and the XADC pins have no doc
 1. **FPGA pin numbering.** `docs/phase2/system_schematic.md` §6 and `docs/handoff/m16-fpga-handoff.md`
    §8 use abstract sequential pins 1–40 (e.g. "pin 5 MCLK_ADC", "pin 37 ESTOP_STATUS"). The
    schematic uses real FTG256 balls: `D13` for `CLOCK_32M768`, `R1` for `DRIVER_FAULT_N`,
-   `R3` for `BUCK_SYNC`, `P4` for `PICO_STOP_REQ_N`. Use the ball names in this document.
-2. **E-stop/status naming.** Older M16 handoff text called them `ESTOP_STATUS`,
+   `R3` for `BUCK_SYNC`; `P4` is a no-connect (was `PICO_STOP_REQ_N`, removed by #37). Use the ball names in this document.
+2. **E-stop/status naming (historical; superseded by #37).** Older M16 handoff text called them `ESTOP_STATUS`,
    `WATCHDOG_KICK` and `FAULT_IRQ`. The netlist has no `ESTOP_ASSERTED` net at all: `U4.R2` is now the no-connect
    `unconnected-(U4B-IO_L7P_T1_34-PadR2)`. `DRIVER_FAULT_N` (`R1`) remains and there is no
-   `WATCHDOG_KICK` at U4. The Pico stop is split: `U4.P4` drives `PICO_STOP_REQ_N` into
-   `U755.1` (with `R754` 100 kΩ pull-down to GND), and `PICO_STOP_N` is only `U755.4` →
-   `J123.5`.
-3. **Pico 3V3 — CLOSED by #32 (2026-11-26).** ICD and schematic once disagreed; the
+   `WATCHDOG_KICK` at U4. The former split Pico stop (`U4.P4` → `PICO_STOP_REQ_N` → `U755`, and
+   `PICO_STOP_N` → `J123.5`) was deleted with the arm link: `U4.P4` is now a no-connect.
+3. **Pico 3V3 — CLOSED by #32 (2026-11-26), now moot (#37 removed `J123`).** ICD and schematic once disagreed; the
    netlist was authoritative and pin 1 is no-connect. `contract/icd/pico_link.md`
    Rev B §2 now lists pin 1 as NC (was 3V3 in Rev A), and
    `hardware/brd-01/kicad/power-tree.md` §4's `+3.3V` on `J123` pin 1 is a
    historical as-captured table under a SUPERSEDED banner. The netlist has
-   `unconnected-(J123-Pin_1-Pad1)`; BRD-01 does **not** power the Pico, which uses
-   its own USB. `docs/phase2/power_tree_v2.md` §7 D4 records the no-connect.
+   historical `unconnected-(J123-Pin_1-Pad1)`; BRD-01 never powered the Pico. `J123` and its
+   pin-1 no-connect were deleted by #37. `docs/phase2/power_tree_v2.md` §7 D4 records the old no-connect.
 4. **Power rails.** `hardware/brd-01/kicad/power-tree.md` (banner: as-captured at `4da4e95`) shows
    `U3` OKI-78SR → `+5V`, `U1` TPS7A2033 → `+3.3V`, `U146` fed from `+15V_FUSED`, and RV-1515D
    ±15 V. The present netlist has `U147` TPSM63604 → `+6V`, `U7` TPS62130 → `+3.3V`, `U149`
@@ -321,9 +315,9 @@ unassigned, but the remaining bank 14/15/34 spares and the XADC pins have no doc
    any other net on any sheet; the actual chassis bond point is not captured.
 7. **JTAG HALT.** `J140.14` (HALT) is no-connect; documents do not mention it.
 8. **Switched driver rail — corrected.** §2, §5 and §6 now describe the captured
-   `+15V_FUSED`: there is no `+15V_DRV` net. `+15V_FUSED` reaches the driver sheet
+   `+15V_FUSED`: there is no `+15V_DRV` net.    `+15V_FUSED` reaches the driver sheet
    directly and feeds `U20.7` (LMH6321 V+) and `U39.5` (OPA192 V+). The arm STOP
-   latch gates only `PICO_STOP_N` (E-stop scope change). No K1/K2 relay remains.
+   latch and `PICO_STOP_N` were removed with the arm link (#37). No K1/K2 relay remains.
 9. **Cross-sheet net count.** The old §5 heading said 57 global cross-sheet nets.
    The netlist has 59 global plus 2 hierarchical labels (`DRIVER_FAULT_N`,
    `BUCK_SYNC`) = 61, and the old list omitted `+5V_EXC`; §5 is corrected.
@@ -341,15 +335,15 @@ unassigned, but the remaining bank 14/15/34 spares and the XADC pins have no doc
   system-schematic §6 revision would settle it.
 - `BUCK_SYNC` is a 1.024 MHz clock from 32.768/32 per `docs/phase2/power_tree_v2.md` §U147;
   its FPGA source RTL is not in the repo (the `fpga/` folder has no constraint file naming it).
-- `DRIVER_FAULT_N` (`U4.R1`) and `PICO_STOP_REQ_N` (`U4.P4`) are wired to U4; `ESTOP_ASSERTED`
-  no longer exists at U4. The actual *response* (what the PL does on asserting them) is in
+- `DRIVER_FAULT_N` (`U4.R1`) is wired to U4; `PICO_STOP_REQ_N` was removed and `U4.P4` is a
+  no-connect (#37). `ESTOP_ASSERTED` no longer exists at U4. The actual *response* (what the PL does on asserting them) is in
   `contract/system_contract.md` SC-08 and `docs/handoff/m16-fpga-handoff.md` §10, not in this
   handoff.
 - No power-good net reaches U4: `PG_6V`/`PG_1V0`/`PG_1V8` are local to the `power` sheet and
   only feed regulator enables. The "power-good/sync" row is the `BUCK_SYNC` clock only.
 - K1/K2 were removed from BRD-01: draft mushroom/relay symbols remain in the
   shared library but no relay is instantiated, the `J750` panel-harness
-  terminal was deleted with it, and `SW750` is the on-board rearm contact.
+  terminal and the `SW750` rearm contact were deleted with the whole latch (#37).
   This is a closed scope change, not a relay-selection decision.
 
 ---
