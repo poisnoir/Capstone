@@ -1,6 +1,6 @@
 # Phase 2 — Manipulator requirements (XYZ + pitch/yaw follower)
 
-**Canonical location:** `contract/requirements/manipulator.md` · **Contract version:** 1.1.5; tag `contract-v1.1.5` published when CI runs; two-approval review pending
+**Canonical location:** `contract/requirements/manipulator.md` · **Contract version:** 1.2.0; intended tag `contract-v1.2.0` NOT created; two-approval review pending
 **Change process:** `contract/README.md`.
 
 This doc tells the stage builders what the follower must do, and tells the
@@ -9,8 +9,9 @@ examiner where every number came from. No invented numbers.
 Reading guide: Part A reads cover-to-cover in plain English. Part B is the
 formal reference (IDs, full sources, test hooks) you cite in the report.
 
-Traces to: `docs/phase2/README.md` §§2–6 (specs #1–25), AGENTS.md full-FPGA
-override, Jaeger 2018 Eqs.(3.17)–(3.27), (7.1)–(7.9).
+Traces to: `docs/phase2/README.md` §§2–6 (specs #1–25), AGENTS.md architecture
+(#37: pose stays on the FPGA, motion processing/filtering/logging on the PC,
+follower driven from the PC), Jaeger 2018 Eqs.(3.17)–(3.27), (7.1)–(7.9).
 
 Test conditions for every row unless stated: indoor lab, 18–28 °C,
 30–60% humidity, no metal except the system within 150 mm of the tracking
@@ -158,9 +159,9 @@ hardware pivot or compensate in software to the same residual.
     (RQ-M12)
 13. With filter on: shrink 6–12 Hz shaking by ≥20 dB, leave deliberate
     motion below 1 Hz nearly untouched (≤3 dB). (RQ-M13)
-14. Deterministic FPGA-to-motor path; log every pose at ≥100 Hz with time
-    stamps; always show state: tracking / out-of-volume / stopped / fault;
-    camera view magnified ≥50×. (RQ-M14)
+14. Deterministic FPGA→PC→Pico setpoint-to-motor path; the PC logs every pose
+    at ≥100 Hz with time stamps; always show state: tracking / out-of-volume /
+    stopped / fault; camera view magnified ≥50×. (RQ-M14)
 15. Motors and brackets must not distort tracking: prove with a fixed-distance
     two-sensor test while motors switch on/off; hold calibration 18–28 °C;
     drive coils with closed-loop current. (RQ-M15)
@@ -183,7 +184,8 @@ Over 100 mm/s, jump over 10 mm, or tracking lost → brakes on, flag
 past 45° or 90°/s → hold last good tilt, flag `tilt-stale`. Log every event
 with its pose and timestamp. A STOP here is **arm motion only** (decision #30):
 the tracker keeps its field, DAC output and pose stream; RQ-M12's 100 ms is the
-arm-motion limit.
+arm-motion limit. Under #37 the stop is enforced locally by the Pico on a stale
+setpoint (>50 ms) or a missing heartbeat (100 ms); there is no BRD-01 arm link.
 
 ---
 
@@ -203,10 +205,10 @@ arm-motion limit.
 | RQ-M8 orientation | Tilt error ≤0.5°, repeat ≤0.2° over ±30°; flagged to ±45° | #5–6 at 1:1; Ch.7 edge degradation | tilt test at 85.6/152 mm heights |
 | RQ-M9 pivot point | Tilt about tool tip: parasitic shift ≤25 µm over ±20° (hardware or software RCM) | lever-arm budget | pure-rotation tip indicator |
 | RQ-M10 dynamics | Resonance >50 Hz; 6–12 Hz ripple ≥20 dB below budget | #12–13 split | tap + run-up spectra loaded |
-| RQ-M11 tracker link | Accept 100–250 Hz; full accuracy ≥100 Hz; stale+filter above knee; zero retry storms at ≥100 Hz | Yaniv tradeoff; 8-tone SNR; Nyquist >24 Hz | rate-vs-noise curve, retry counter |
-| RQ-M12 latency/stop | Onset ≤20 ms off / ≤100 ms on; stop ≤100 ms | #14–15, #17; JND 15–20 ms | onset-to-onset + watchdog timing |
+| RQ-M11 setpoint link (PC→Pico) | Accept setpoints at 100–250 Hz; full accuracy ≥100 Hz; stale+filter above knee; zero retry storms at ≥100 Hz | Yaniv tradeoff; 8-tone SNR; Nyquist >24 Hz; #37 link | rate-vs-noise curve, retry counter |
+| RQ-M12 latency/stop | End-to-end onset ≤20 ms off / ≤100 ms on; stop ≤100 ms (PC→Pico, #37) | #14–15, #17; JND 15–20 ms | onset-to-onset + watchdog timing |
 | RQ-M13 tremor | ≥20 dB @6–12 Hz, ≤3 dB <1 Hz (0.5 + 1 Hz sines) at tool | #12–13; Wells; shelving fL=0.15 fH=2 kS=1/3 | sine sweep in/out dB |
-| RQ-M14 interfaces | Deterministic pose→motor path; step rate covers RQ-M6; ≥50× view; ≥100 Hz timestamped log; tracking/out-of-volume/stopped/fault | #16, #18, full-FPGA | timed loop + drop counter; screen calibration |
+| RQ-M14 interfaces | Deterministic FPGA→PC→Pico setpoint→motor path; step rate covers RQ-M6; ≥50× view; ≥100 Hz timestamped PC log; tracking/out-of-volume/stopped/fault | #16, #18, #37 | timed loop + drop counter; screen calibration |
 | RQ-M15 metal/thermal | Fixed-separation test unaffected by motors energized; 18–28 °C cal; closed-loop coil current | 150 mm rule; κ drift O'Donoghue §II / thesis §4.3.3 | separation test + κ recheck |
 | RQ-M16 mass/power/cost | Bench follower; tether unloads pen; outlet only; ≤1000 CAD/pair | #19–21; C$962+C$75+15% envelope | scale; outlet; BOM |
 | RQ-M17 field | ≤27 µT at operator anywhere in volume | #20 ICNIRP | AC probe sweep |

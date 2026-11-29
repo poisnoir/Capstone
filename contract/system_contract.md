@@ -1,6 +1,6 @@
 # Phase 2 — System contract (SC-0)
 
-**Canonical location:** `contract/` · **Version:** 1.1.5 · **Tag:** `contract-v1.1.5` (published when CI runs; two-approval review pending)
+**Canonical location:** `contract/` · **Version:** 1.2.0 · **Tag:** `contract-v1.2.0` (NOT created; two-approval review pending)
 **Change process:** `contract/README.md` — do not edit without a contract-change PR.
 
 **Status:** draft for team sign-off, 2026-10-27. Technical items SC-01…SC-05 are
@@ -10,6 +10,10 @@ SC-07 clock tree and the SC-08 STOP scope were updated in the 1.1.3 contract PR
 (decisions #21/#25/#28/#30/#31/#32/#33/#34); SC-06's Ch3 reference path was
 clarified in 1.1.4 (#35). The tags are published (2026-11-26); the two-approval review is pending. The #20 power part
 list is superseded by decision #31 (v2 adopted 2026-11-25); see `decisions_log.md`.
+**Decision #37 (2026-11-29, contract 1.2.0)** makes BRD-01 and the manipulator
+electrically independent: SC-08's path is now FPGA → PC → Pico, the tracker is
+electrically isolated from any arm stop, and SC-10's filter/scaling owner is
+host-side. Intended tag `contract-v1.2.0` is NOT created.
 
 **Sources:** `docs/phase2/design_order.md`; `docs/phase2/tone_plan.md`;
 `docs/phase2/adc_justification.md`; `hardware/bom/BOM_ADC-01.xlsx`; AD7768/AD7768-4 Rev.D
@@ -40,9 +44,9 @@ deviation; `PROPOSED` = needs approval/test; `OPEN` = team decision required.
 | SC-05c | Coil capacitance budget: 73 pF total at 34 kHz (cable + connector + preamp input; 10 pF connector per RQ-C3, 10 pF preamp-input stack, 53 pF cable budget). The AD7768 switched-cap network is behind the preamp and is not part of this budget. | `tone_plan.md` §6; `adc_justification.md` §4 (decision #34) | LOCKED |
 | SC-06 | Channel map = **D3-A (LOCKED)**: Ch0 current-sense, Ch1 pen 1, Ch2 pen 2, Ch3 reference sensor path wired but parts DNP on the first build (#35); enable when populated; Ch2 wired but enabled when pen 2 is built | `adc_justification.md`; `fSysSetup.m`; D3 decision 2026-10-27; #35 | LOCKED |
 | SC-07 | Clock tree: one 32.768 MHz XO (Citizen CSX750FBC32.768M-UT) drives ADC MCLK through 33 Ω and the FPGA clock input directly; FPGA DDS clock = 32.768 MHz; PLL ×3 = 98.304 MHz → ÷2 = 49.152 MHz DAC SPI; DAC update ÷164 = 199.805 kSPS; ADC ODR ÷128 = 256 kSPS; no discrete clock buffer; single sync reset; DDS 32-bit; integer-J frames; one-time ADC START/SYNC, then count DRDY; discard the first 68 samples (266 µs) after sync. | Decision #21 (locked XO/clock interface); `system_schematic.md` §5.1/§6.0; `dig6_requirements.md` §1; BRD-01 netlist | LOCKED architecture + part (#21); verify clock integrity on BRD-01 |
-| SC-08 | Budget: \(T_{acq}=512/256\text{ k}=2.000\) ms; ADC group delay 0.133 ms; 2.133 ms total; 7.867 ms left for demod + solver + overhead at 10 ms/100 Hz; filter-off latency <20 ms, filter-on <100 ms; **arm-motion STOP ≤100 ms — the tracker keeps field and pose through a STOP (#30)**. | `tone_plan.md` §3; Phase 1 #14–17; #30 | LOCKED budget; STOP scope clarified 1.1.0 |
+| SC-08 | End-to-end path and latency budget (#37): FPGA acquisition \(T_{acq}=512/256\text{ k}=2.000\) ms + ADC group delay 0.133 ms = **2.133 ms**; demod + LM/TRF solve stay on the FPGA (8.633 ms pose period, ≥100 Hz) and the FPGA streams pose (x, y, z, θ, φ + validity + age) over the existing USB-C host port `J124` to the PC. The PC performs motion processing (scaling, limits, coordinate mapping), tremor filtering and logging, then streams the filtered setpoint to the Pico at ≥100 Hz over the Pico's own USB CDC. Total = 2.133 ms acquisition + USB up + host filter + USB down + Pico: **filter-off ≤20 ms, filter-on ≤100 ms; arm-motion stop ≤100 ms** (Pico local stop on stale setpoint >50 ms or missing heartbeat 100 ms). **The tracker is electrically independent of the manipulator: field, DDS/DAC and pose continue through any arm stop** (#30 scope, #37 path). | `tone_plan.md` §3; Phase 1 #14–17; #30; #37; `icd/pico_link.md` Rev C | LOCKED budget; path/ownership re-assigned 1.2.0 (#37) |
 | SC-09 | Units/naming: RMS unless stated; dBc; T/A; mm; frame = N samples; tone frequencies in Hz; phase in degrees/radians; ICNIRP field values RMS. | Team convention | LOCKED |
-| SC-10 | Change control: one owner per interface; SC-0 sign-off freezes the contract; any change requires a written deviation and re-run of affected gates. Owners follow `design_order.md` (FG/driver/front-end/ADC: Tung; DDS: Kevin; sampling/demod: William; solver: Kevin+William+Tristan; filter/scaling: Amirmohammad; PMS: Tristan/Joyal; view/log/failsafe: shared). | Phase 1 Table 8; `design_order.md` | PROPOSED |
+| SC-10 | Change control: one owner per interface; SC-0 sign-off freezes the contract; any change requires a written deviation and re-run of affected gates. Owners follow `design_order.md` (FG/driver/front-end/ADC: Tung; DDS: Kevin; sampling/demod: William; solver: Kevin+William+Tristan; **filter/scaling: Amirmohammad, now host-side per #37**; PMS: Tristan/Joyal; view/log/failsafe: shared). The FPGA owns acquisition/pose; the host owns motion processing, tremor filtering and logging; the Pico owns the local stop. | Phase 1 Table 8; `design_order.md`; #37 | PROPOSED |
 
 ---
 
