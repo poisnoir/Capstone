@@ -1,11 +1,13 @@
 # ICD — Power, rails and grounding
 
 **Status:** stub, not frozen. **Owner:** Tung. **Canonical sources:**
-`contract/decisions_log.md` #7, #10, #11, #20, #25, #30, #31;
+`contract/decisions_log.md` #7, #10, #11, #20, #25, #30, #31, #37;
 `docs/phase2/power_tree_v2.md`; `docs/phase2/system_schematic.md` §2.
-The STOP scope follows #30; the rail list follows **decision #31, power tree v2
-adopted 2026-11-25** (#20's part list is superseded; its adapter and one-board
-intent stand).
+The arm-only STOP scope follows #30; its transport follows **#37 (2026-11-29)**:
+BRD-01 has no arm connection, so the former hardware latch is deleted, not
+replaced. The rail list follows **decision #31, power tree v2 adopted
+2026-11-25** (#20's part list is superseded; its adapter and one-board intent
+stand).
 
 This stub does not add requirements. Until frozen, the decisions log and the
 schematic are authoritative.
@@ -30,15 +32,20 @@ schematic are authoritative.
   captured BRD-01 schematic already implements these rails; BOM reconciliation
   is tracked separately. #31 closes the former contract-vs-board part conflict.
 - One box with an internal shield partition. There is **no panel E-stop, K1 or
-  K2** on BRD-01; `+15V_FUSED` feeds the eight LMH6321 continuously and a STOP
-  never removes the field (#30). Arm STOP is active low `PICO_STOP_N` from the U755
-  AND of the FPGA request (`PICO_STOP_REQ_N`, `U4.P4` + `R754` pull-down) and
-  the arm latch `U753.5 (Q)` via `/power/ARM_Q`; `U753.3 (~Q)` is NC.
-- Power-up/brownout (U751) and `/DRIVER_FAULT_N` (U752) clear the latch and
-  assert arm STOP; SW750 arms it. The last hardware-independent stop path is
-  gone — accepted explicitly in #30. **Arm motion stops in ≤100 ms while field,
-  DDS/DAC and pose continue.** A genuine FPGA/ADC/driver fault still stops the
-  DDS (see `icd/dac_fpga.md` §3).
+  K2** on BRD-01; `+15V_FUSED` feeds the eight LMH6321 continuously and an arm
+  STOP never removes the field (#30).
+- **No arm connection on BRD-01 (#37, 2026-11-29).** `J123`, `PICO_STOP_N`,
+  `PICO_STOP_REQ_N`, `/power/ARM_Q` and the whole arm-stop latch (`U751`–`U755`,
+  `SW750`, `R750`–`R754`, `C755`) are **deleted**, not replaced; `U4.P4` is freed.
+  The arm stop is now PC→Pico over the Pico's own USB CDC (`icd/pico_link.md`
+  Rev C): the Pico stops locally on a stale setpoint (>50 ms) or a missing
+  heartbeat (100 ms), ≤100 ms end-to-end, while field, DDS/DAC and pose on
+  BRD-01 continue. The former hardware-independent stop path (#30) is gone —
+  accepted explicitly. **There is no replacement hardware stop on BRD-01.**
+- A genuine FPGA/ADC/driver fault still reaches `/DRIVER_FAULT_N` at `U4.R1`
+  and stops the DDS (zero-scale + one TRIGGER, `icd/dac_fpga.md` §3). This
+  tracker-side safe state is separate from the arm stop and does not depend on
+  the deleted latch.
 - Programmable current setpoint 150–500 mA; prototype at 150 mA first; 250 mA
   fallback with rail/series-cap/heatsink changes.
 

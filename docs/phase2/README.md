@@ -11,7 +11,7 @@ No new spec numbers invented here — every number traces to a source below.
 Sources (frozen, do not edit):
 - `Capstone_Manual_2026.pdf` pp.13–14 — official Phase 2 definition (report + presentation).
 - `Phase 1 Report - Team 25 (ELEC-COEN 490).docx` (local-only; see `docs/phase1/README.md`) — team specs (#1–25), success criteria, tasks, schedule, budget.
-- `AGENTS.md` (2026-10-12 architecture decision) — **full-FPGA pose overrides Phase 1 §1** ("pose on PC" is stale).
+- `AGENTS.md` (2026-10-12 architecture decision, amended by #37 2026-11-29) — **pose on FPGA overrides Phase 1 §1** ("pose on PC" is stale); motion processing/tremor filtering/logging are host-side under #37.
 - `docs/phase2/anser-baseline-findings.md` — Anser baseline vs Phase 1 gap analysis (pose rate, jitter, spur budget).
 - `software/anser-matlab-ref/README.md` — MATLAB golden-model port map for the FPGA solver.
 - `docs/phase2/signal_chain_math.md` — source-backed equations from excitation and field model through sensing, demodulation and the 5-DOF pose solve.
@@ -56,7 +56,7 @@ Committed deliverable = **one** controller-and-follower pair; second pair only a
 
 ## 3. Architecture override (design to this, document the deviation)
 
-`AGENTS.md` 2026-10-12: **full-FPGA pose** — DDS excitation + ADC sync + demod + LM/TRF solver all in HDL/HLS. No PC-side solver, no MATLAB-in-loop. Phase 2 report must carry this as an explicit Phase 1 deviation with rationale: Anser baseline only reaches 15 Hz (paper) / 50–72 Hz MATLAB (see `anser-baseline-findings.md` §4–5) — Nyquist 7.5 Hz misses the 6–12 Hz tremor band — so ≥100 Hz needs common-clock DDS+ADC, streaming demod (Goertzel in HDL, matrix form kept as Python golden-check), parallel filament kernel (thesis Eq.3.17–3.18), relaxed TolFun, ping-pong acq/solve, Fs >100 kHz. Cite Eq.(3.17)–(3.27), (7.1)–(7.9) in code comments per AGENTS.md.
+`AGENTS.md` 2026-10-12, amended by **decision #37 (2026-11-29)**: **pose stays on the FPGA** — DDS excitation + ADC sync + demod + LM/TRF solver all in HDL/HLS. No PC-side pose solver, no MATLAB-in-loop. The FPGA streams pose (x,y,z,θ,φ + validity + age) to the PC over `J124`; the PC owns motion processing (scaling, limits, coordinate mapping), tremor filtering and logging, and streams the filtered setpoint to the Pico over the Pico's own USB CDC. BRD-01 has no arm connection; the Pico stops locally on a stale setpoint (>50 ms) or missing heartbeat (100 ms), with end-to-end latency ≤20 ms off / ≤100 ms on and stop ≤100 ms. Phase 2 report must carry this as an explicit Phase 1 deviation with rationale: Anser baseline only reaches 15 Hz (paper) / 50–72 Hz MATLAB (see `anser-baseline-findings.md` §4–5) — Nyquist 7.5 Hz misses the 6–12 Hz tremor band — so ≥100 Hz needs common-clock DDS+ADC, streaming demod (Goertzel in HDL, matrix form kept as Python golden-check), parallel filament kernel (thesis Eq.3.17–3.18), relaxed TolFun, ping-pong acq/solve, Fs >100 kHz. Cite Eq.(3.17)–(3.27), (7.1)–(7.9) in code comments per AGENTS.md.
 
 ## 4. Component-level design work (owner in brackets, from Phase 1 Table 8)
 
@@ -66,7 +66,7 @@ Committed deliverable = **one** controller-and-follower pair; second pair only a
 - FPGA DDS + excitation [Kevin Michel Mandiouba]: multichannel DDS, one 32.768 MHz XO → ADC MCLK through 33 Ω and FPGA clock directly (no discrete buffer); PLL ×3 → ÷2 = 49.152 MHz DAC SPI only; integer-J frames, single DAQ_phase_offset + per-coil κ absorb group delay (SC-07, decisions #21/#28).
 - FPGA sampling + demod + pose-estimate interface [William White]: Goertzel-per-tone streaming; spur budget ~60–70 dB below tone (recompute with pen N/Ac, Iout when FG changes); port map in `software/anser-matlab-ref/README.md`.
 - 5-DOF solver port → HDL/HLS LM/TRF [Kevin + William, with Tristan]: cost F=Vd−κ·Vm (Eq.3.26–3.27), bounded lb≤p≤ub, retry +[0,0,0,π,π]; κ via 7×7 grid fit (Sec.7.2.2), RMS metric Eq.(7.10) over 98 pts @85.6/152 mm; coils Table 7.1 A–E (e.g. C: 120T/0.32 mm/12 mm/9/12.2 mm ID/OD; D/E ferrite 3C90 µr≈2300, +10 dB but Barkhausen — Eqs.7.5–7.7).
-- Tremor filter + motion scaling + schedule tracking [Amirmohammad Gharibipour]: Kalman from Oct→Mar; 20 dB / 3 dB split; scaling 20:1–1000:1 (default 100:1); tool_error = hand_error/S.
+- Tremor filter + motion scaling + schedule tracking [Amirmohammad Gharibipour] (host-side under #37): Kalman from Oct→Mar; 20 dB / 3 dB split; scaling 20:1–1000:1 (default 100:1); tool_error = hand_error/S.
 - PMS mechanics/fabrication/assembly/characterization [Tristan Ovesson]: MicroManipulatorStepper XYZ; resolution test (~10 µm/full-step @2 mm lead baseline; backlash/microstep error budget vs 10 µm repeatability).
 - PMS firmware/motor/host-comm/tracker integration [Joyal Biju Kulangara]: homing/limits (Nov–Jan), host commands, engage/disengage + stop watchdog (≤100 ms), status states (tracking / out-of-volume / stopped / fault).
 - Magnified view + logging + failsafes [shared]: ≥50× camera/display; timestamped ≥100 Hz pose log; volume-excursion halt+alarm; excess-tremor halt; field-instability halt; comm-loss watchdog.

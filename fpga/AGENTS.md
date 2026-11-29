@@ -1,11 +1,15 @@
 # fpga/AGENTS.md
 
-Scope: RTL/HLS for the full-FPGA pose engine. Read `../AGENTS.md` and
-`../contract/` first.
+Scope: RTL/HLS for the FPGA pose engine; pose + validity + age are streamed to
+the host PC over `J124` (decision #37). Read `../AGENTS.md` and `../contract/`
+first.
 
 ## Non-negotiables
 
-- The pose is solved on the FPGA. Do not add a PC-side or MCU-side solver.
+- The pose is solved on the FPGA. Do not add a PC-side or MCU-side pose solver.
+  Motion processing, tremor filtering and logging are host-side (#37), not here.
+- Pose output goes to the host PC over the existing USB-C port `J124`, ≥100 Hz.
+  There is no FPGA↔Pico link and no BRD-01 arm connector (#37).
 - The fixed interfaces are in `contract/system_contract.md` SC-03, SC-05,
   SC-07 and `contract/decisions_log.md` #19/#21. A pin, clock, frame length or
   tone change is a contract change.

@@ -4,7 +4,9 @@
 evaluation trail. Decision row #26 in `decisions_log.md`.
 
 **Scope:** how the programmable logic physically gets into BRD-01. It does not reopen the
-architecture lock (full-FPGA pose, `AGENTS.md`) or the M16 excitation.
+pose-on-FPGA decision (`AGENTS.md`, amended by #37) or the M16 excitation. Under #37
+motion processing, tremor filtering and logging are host-side and the follower connects
+to the PC rather than BRD-01; the PS-less option D itself is unchanged.
 
 ---
 

@@ -1,92 +1,74 @@
-# Pico 2 link — interface control document
+# PC ↔ Pico 2 link — interface control document
 
-**Canonical location:** `contract/icd/pico_link.md` · **Contract version:** 1.1.5; tag `contract-v1.1.5` published when CI runs; two-approval review pending
-**Status:** Rev B, 2026-11-26; STOP scope clarified 2026-11-25 (#30); pin 1
-changed to no-connect by #32. Applies to BRD-01 (PL) ↔ Pico 2 (follower).
-**Owners:** PL side = FPGA engineer; Pico side = follower firmware.
-**Scope:** the minimum contract. Encoding, framing and timing details are the implementers' choice
-as long as this document holds.
+**Canonical location:** `contract/icd/pico_link.md` · **Contract version:** 1.2.0; intended tag `contract-v1.2.0` NOT created; two-approval review pending
+**Status:** Rev C, 2026-11-29 — **repurposed in place** from the BRD-01 (PL) ↔ Pico 2 UART link to the **PC ↔ Pico 2 USB CDC** link by decision #37. Rev B (2026-11-26) and its `J123` pin table are historical and no longer apply.
+**Owners:** PC side = host software (motion processing / filter owner: Amirmohammad); Pico side = follower firmware (arm team).
+**Scope:** the minimum contract between the host PC and the follower. Encoding, framing and timing details are the implementers' choice as long as this document holds. **BRD-01 has no connection to the arm** — this ICD is not an FPGA interface.
 
 ---
 
-## 1. Division of work (fixed)
+## 1. Division of work (fixed, #37)
 
-- The **PL solves the pose** (architecture lock, `AGENTS.md`).
-- The **Pico drives the follower**: motion, limits, homing, local stop.
-- The Pico is **not** the pose solver.
+- The **FPGA solves the pose** and streams it to the PC over the existing USB-C host port `J124` (x, y, z, θ, φ + validity + age, ≥100 Hz). It has **no link to the Pico**. The pose solve does not move to the PC; there is no PC-side pose solver and no MATLAB-in-loop.
+- The **PC owns motion processing** (scaling, limits, coordinate mapping), **tremor filtering** (≥20 dB at 6–12 Hz, ≤3 dB below 1 Hz), **logging**, and sends the filtered setpoint to the Pico at ≥100 Hz.
+- The **Pico drives the follower**: step/dir, limits, homing, fault reporting and local stop. It is not the pose solver.
 
-Why: the LM solve needs 0.6–0.7 GFLOP/s nominal (`fpga_vs_mcu_compute_budget.md` §3) and the
-RP2350 delivers ~0.15 GFLOP/s. A Pico-side solve runs at ~20–25 Hz against a 100 Hz requirement.
-The PL also keeps the ADC capture and Goertzel regardless — raw ADC would be ~3 MB/s.
+Why: the LM solve needs 0.6–0.7 GFLOP/s nominal (`fpga_vs_mcu_compute_budget.md` §3) and the RP2350 delivers ~0.15 GFLOP/s; the FPGA keeps the ADC capture and Goertzel regardless (~3 MB/s of raw ADC). Filtering, scaling and logging are not hard real-time at the FPGA deadline and belong with the host's magnified view and calibration UI. Removing the board-to-motor link removes electrical coupling between BRD-01's 15 V current loops and the motor stages.
 
 ## 2. Physical layer
 
 | Item | Value |
 |---|---|
-| Connector on BRD-01 | 6-pin `J123`: pin 1 **NC**, pin 2 GND, pin 3 `PICO_TX`, pin 4 `PICO_RX`, pin 5 `PICO_STOP_N`, pin 6 `PICO_HEARTBEAT` (Rev B, #32) |
-| Cable | 1 m, shielded, **signal ground only** — no motor current in it |
-| Level | 3.3 V LVCMOS UART, no translation (both ends 3.3 V) |
-| Rate | 1 Mbaud default; 0.5–3 Mbaud acceptable |
-| Grounding | motor return bonded at the Pico, not at BRD-01; single-point bond to chassis |
-| Fallback | RS-485 on the same TX/RX pins if the ground test shows >200 mV |
+| Interface | Pico 2's **own USB CDC** (virtual serial). The PC is the USB host; the Pico is the device. |
+| Host side | Any PC USB port (or hub) on the host running the motion-processing software. Not `J124` — that port is the FPGA→PC pose stream. |
+| Cable | Standard USB cable to the Pico, ≤1 m recommended. Signal and power share the USB cable; no separate logic supply. |
+| Level | USB CDC; 3.3 V logic on the Pico side. RP2350 I/O is **not** 5 V tolerant. |
+| Grounding | Pico ground via USB; motor return bonded at the Pico, single-point bond to chassis. No motor current in the USB cable shield. |
+| BRD-01 connection | **None.** No `J123`, no `PICO_TX`/`PICO_RX`, no `PICO_STOP_N`, no `PICO_HEARTBEAT` level, no shared signal ground between BRD-01 and the follower. |
 
-RP2350 I/O is **not** 5 V tolerant. Keep everything 3.3 V.
-
-**Pico power (Rev B, #32).** BRD-01 supplies **no 3V3 on J123** — pin 1 is a
-no-connect in the committed netlist. The Pico is powered from its own USB;
-do not assume a 3V3 source on this connector. RP2350 I/O is not 5 V tolerant.
+The Pico is powered from its own USB. BRD-01 supplies no power to the follower.
 
 ## 3. Information that must cross
 
 | Direction | Content |
 |---|---|
-| PL → Pico | tool pose (x, y, z, θ, φ), validity/status flags, pose age or timestamp, commands (engage / home / stop) |
-| Pico → PL | state (idle / homing / tracking / stopped / fault), limit status, encoder position, fault code |
-| Discrete | STOP (PL → Pico, level) |
-| Discrete | HEARTBEAT (PL → Pico, 100 Hz toggle) |
+| PC → Pico | filtered **setpoint pose** (x, y, z, θ, φ), validity/status, setpoint **age**, commands (engage / home / stop), heartbeat |
+| Pico → PC | state (idle / homing / tracking / stopped / fault), limit status, encoder position, fault code |
+| Discrete | **None.** STOP is a message/setpoint plus the Pico's local watchdog, not a wire level. |
+
+A stale or invalid setpoint is never actuated: see §4/§6.
 
 ## 4. Rates and limits
 
 | Requirement | Value |
 |---|---|
-| Pose update | ≥100 Hz |
-| Maximum pose age acted on | **50 ms** — older → stop |
-| State / encoder report | ≥50 Hz |
-| Arm-motion stop response | ≤100 ms from host request, power-up/brownout, overcurrent or unconfigured FPGA; tracker field and pose continue (#30) |
+| Setpoint update | ≥100 Hz |
+| Maximum setpoint age acted on | **50 ms** — older → local stop |
+| State / encoder / fault report | ≥50 Hz |
+| Heartbeat | PC→Pico at 100 Hz; absent for **100 ms** → local stop |
+| Arm-motion stop response | ≤100 ms from stale setpoint, lost link/heartbeat, host request, limit or fault; end-to-end PC→Pico (#37) |
+| End-to-end latency | filter-off ≤20 ms, filter-on ≤100 ms (2.133 ms acquisition + USB up + host filter + USB down + Pico; `contract/system_contract.md` SC-08) |
+| Tracker independence | field, DDS/DAC and pose on BRD-01 continue through any arm stop (#30/#37) |
 
 ## 5. Free choices (implementers)
 
-Encoding (binary, ASCII, JSON), field widths, byte order, CRC or checksum, baud rate within the
-range above, cadence above 100 Hz, acks/retries, the Pico state machine, homing sequence,
-acceleration profile, steps/mm, limit handling, and how the Pico clamps out-of-range targets.
+Encoding (binary, ASCII, JSON), field widths, byte order, CRC or checksum, CDC cadence above 100 Hz, acks/retries, the Pico state machine, homing sequence, acceleration profile, steps/mm, limit handling and how the Pico clamps out-of-range targets are implementer choices. The host filter algorithm is also an implementer choice provided it meets the ≥20 dB @6–12 Hz / ≤3 dB <1 Hz contract.
 
 ## 6. Failsafe
 
-- **STOP** is an active-low level at `J123.5` (`PICO_STOP_N`), driven by the
-  power-sheet latch: `U755` (74LVC1G08) ANDs `PICO_STOP_REQ_N` (`U4.P4`, with the
-  `R754` pull-down for an unconfigured FPGA) with the arm latch `U753.5 (Q)` on
-  `/power/ARM_Q`. `U753.3 (~Q)` is a no-connect. Cable unplugged → 0 V → stop.
-  It is a level, not a message.
-- Power-up / +3.3 V brownout (U751) and `/DRIVER_FAULT_N` (U752) clear the latch,
-  which asserts STOP; SW750 arms it. STOP is **arm motion only**, ≤100 ms; the
-  field rail `+15V_FUSED` is unswitched and pose keeps flowing (#30).
-- **HEARTBEAT** absent for 100 ms → the Pico stops locally.
-- There is **no panel E-stop on BRD-01**. The last hardware-independent stop path
-  was removed by explicit decision (#30): STOP depends on the host link, the
-  FPGA, the cable and the Pico firmware. The UART carries control data, and a
-  host STOP request travels over it; it is no longer correct to call the UART
-  "never the safety path".
-- A genuine FPGA/ADC/driver fault is a separate tracker-side safe state: the DDS
-  stops and all eight DAC channels go zero-scale (`icd/dac_fpga.md` §3).
+- The **Pico stops locally** when the setpoint is older than 50 ms, the heartbeat is absent for 100 ms, the USB link drops, a limit/fault is asserted, or the host requests a stop. STOP is a setpoint/message plus a watchdog, **not** a hardware level — the BRD-01 arm latch (`PICO_STOP_N`, `PICO_STOP_REQ_N`, `/power/ARM_Q`) and `J123` are deleted by the hardware stream under #37.
+- There is **no panel E-stop on BRD-01**. The last hardware-independent stop path was removed by #30; with #37 there is no BRD-01 stop path at all — the arm stop depends on the host link, the PC software, the Pico USB and the Pico firmware. This is accepted explicitly.
+- A genuine FPGA/ADC/driver fault is a separate tracker-side safe state: the DDS stops and all eight DAC channels go zero-scale (`icd/dac_fpga.md` §3). It does not itself move the arm; a host/PC fault or a stale setpoint causes the Pico local stop.
+- An arm stop never removes the field: `+15V_FUSED` is unswitched and the pose stream continues (#30/#37).
 
 ## 7. Open items
 
-1. Confirm a free UART plus two GPIO on the existing follower board (header or test pads). If not
-   available, a 4-wire pigtail is the fallback — no board respin.
-2. The Pico side supplies the frame definition once chosen; the PL side freezes its encoder to it.
+1. The Pico side supplies the frame definition once chosen; the PC side freezes its encoder to it. Add the agreed vectors to `pico_link/vectors/`.
+2. Measure end-to-end latency (§4) on the bench; the old FPGA-only ≈9.1 ms figure does not cover the USB→host→USB→Pico path.
 
 ## 8. Related
 
-- `docs/handoff/m16-fpga-handoff.md` §1.1 — role split.
-- `docs/phase2/system_schematic.md` §6 — BRD-01 pin assignment.
-- `docs/phase2/fpga_integration_options.md` — why there is no PS.
+- `contract/system_contract.md` SC-08/SC-10 — end-to-end path and ownership.
+- `contract/decisions_log.md` #30 (arm-only STOP scope) and #37 (this split).
+- `docs/phase2/contract_change_architecture_draft.md` — change record.
+- `docs/phase2/system_flowchart.md` — flow charts (Rev A historical, #37 note).

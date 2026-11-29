@@ -8,7 +8,7 @@ follows the higher-authority source (`contract/` > `AGENTS.md` > `docs/phase2/` 
 
 Sources of authority for this file: `AGENTS.md` (Jaeger 2018 reference model and
 Eq. numbers), `contract/system_contract.md` (SC-01…SC-10),
-`contract/decisions_log.md` (#19, #23, #27, #28, #33, #34),
+`contract/decisions_log.md` (#19, #23, #27, #28, #33, #34, #37),
 `contract/icd/dac_fpga.md`, `docs/handoff/solver-algorithm-handoff.md` §3–4
 (frozen golden formulation and FPGA numerics), and the frozen Phase 2 design
 record listed per row below.
@@ -62,8 +62,13 @@ INA163/ADA4940-2 front end maps into the AD7768-4's ±4.096 V differential input
 The FPGA captures \(N=512\) simultaneous samples, runs one Goertzel per
 tone/channel, reduces each tone to a signed amplitude using the Ch0 phase sign
 and \(A_{sens}\), and minimises an 8-residual least-squares cost against the
-filament model to obtain \((x,y,z,\theta,\phi)\). No PC solver is in the loop
-(`AGENTS.md`; `docs/handoff/m16-fpga-handoff.md` §1.1).
+filament model to obtain \((x,y,z,\theta,\phi)\). No PC **pose** solver is in the loop
+(`AGENTS.md`; `docs/handoff/m16-fpga-handoff.md` §1.1). **Decision #37 (2026-11-29)**
+extends the map beyond pose: the FPGA streams pose (x, y, z, θ, φ + validity + age) at
+≥100 Hz over USB-C `J124` to the PC; the PC applies motion processing (scaling, limits,
+coordinate mapping), tremor filtering and logging, then streams the filtered setpoint to
+the Pico over the Pico's own USB CDC. There is no FPGA↔Pico link and BRD-01 has no arm
+connection; this file's equations up to \((x,y,z,\theta,\phi)\) are unchanged.
 
 | Block | Governing equation | Source |
 |---|---|---|
@@ -639,7 +644,7 @@ values are tracking / clamped / stopped / fault (M16 handoff §10).
 | Solver | 5.000 ms (proposed FPGA nominal ≈0.5–1.1 ms) | `docs/phase2/dig6_requirements.md` §6; `docs/handoff/solver-algorithm-handoff.md` §5 |
 | Overhead | 1.000 ms | `docs/phase2/dig6_requirements.md` §6 |
 | **Total / pose rate** | **8.633 ms / 115.8 Hz**; 10 ms / 100 Hz requirement leaves 1.367 ms | `docs/phase2/dig6_requirements.md` §6 |
-| Filter-off / filter-on latency | ≈9.1 ms / ≤100 ms | `docs/phase2/dig6_requirements.md` §6 |
+| FPGA pose-output latency / end-to-end latency | ≈9.1 ms (FPGA stage only) / filter-off ≤20 ms, filter-on ≤100 ms end-to-end PC→Pico (#37) | `docs/phase2/dig6_requirements.md` §6; **end-to-end figure requires bench verification — the ≈9.1 ms number no longer covers the USB→host→USB→Pico path** |
 | Demod ops | 32 × 512 = 16,384 real multiplies/frame; 1.90 M/s | `docs/phase2/dig6_requirements.md` §4 |
 | Model ops | 800 segments/eval, ~30 MAC/segment = 24 kMAC/eval; 288–864 kMAC/pose; 28,800–86,400 rsqrt/pose | `docs/handoff/solver-algorithm-handoff.md` §5 |
 | Capture memory | 4 × 512 × 32 bit = 64 kb/frame; ping-pong 128 kb (4 BRAM36) | `docs/phase2/dig6_requirements.md` §3 DIG-02c |

@@ -10,10 +10,14 @@ requirement without a test is not frozen.
 `docs/handoff/system-flowchart-handoff.md`; `HAJ_Thesis_2018.pdf` §4.2–4.8; Jaeger Ch.3/Ch.7
 (Eq.3.17–3.27, 7.1–7.9); `simulations/field_jacobian.py`.
 
-**Contract alignment (2026-11-25).** Gate rows follow contract 1.1.0 (pending tag):
-adopted power tree v2 (#31 supersedes #20's part list), arm-only STOP (#30),
-XO-direct clock (#28), FG-01 vendor coils (#27), BRD-01 one-board/PS-less FPGA
-(#25/#26).
+**Contract alignment (2026-11-29, contract 1.2.0).** Gate rows follow the
+current contract: adopted power tree v2 (#31 supersedes #20's part list),
+arm-only STOP (#30), XO-direct clock (#28), FG-01 vendor coils (#27),
+BRD-01 one-board/PS-less FPGA (#25/#26). **#37 (2026-11-29)** makes the tracker
+and manipulator electrically independent: the FPGA streams pose to the PC, the
+PC owns motion processing/filtering/logging and streams the setpoint to the
+Pico; SC-08 latency is end-to-end PC→Pico. The field/pose continue through any
+arm stop. Historical rows below keep their original wording where marked.
 
 **Status tags.**
 
@@ -90,7 +94,7 @@ tone plan ↔ integer-J/frame length.
 | SC-05 | ADC contract: AD7768-4, differential ±VREF (±4.096 V), VCM output, input network (precharge buffer, external RC/charge reservoirs, drive/settling); preamp input capacitance ≤20 pF in the coil budget; ADR434 4.096 V reference, MCLK ≤32.768 MHz, ODR 256 kSPS, DCLK/DOUT lanes, SYNC/START/DRDY, SPI configuration only | AD7768 datasheet; `BOM_ADC-01`; correct stale RQ-A4/A5/A6 | LOCKED part, PROPOSED interface corrections | Datasheet + bench (ADC-5) |
 | SC-06 | Channel map = **D3-A**: Ch0 current-sense, Ch1 pen 1, Ch2 pen 2, Ch3 reference; Ch2 wired but enabled when pen 2 is built | `adc_justification.md`; `fSysSetup.m`; D3 decision | LOCKED (D3-A) | Schematic review |
 | SC-07 | Clock tree: one 32.768 MHz XO → ADC MCLK (33 Ω) + FPGA clock input; DDS 32.768 MHz; PLL ×3 → ÷2 = 49.152 MHz DAC SPI; ÷164 DAC; ÷128 ADC; no buffer; single sync reset; integer-J frames | Decision #21; contract SC-07 | LOCKED architecture + part | Clock-phase sweep; leakage test |
-| SC-08 | Budget gate: \(T_{pose}=T_{acq}+T_{demod}+T_{solv}<10\) ms; pose rate ≥100 Hz; latency ≤20 ms off / ≤100 ms on; lane rate and pin budget | Phase 1 #14–16; `adc_justification.md` §5 | PROPOSED | Budget spreadsheet + timed loop |
+| SC-08 | Budget gate: 2.133 ms acquisition (2.000 ms + 0.133 ms ADC delay); FPGA pose period 8.633 ms / 115.8 Hz, pose streamed to the PC over `J124` at ≥100 Hz; PC filters/scales/logs and streams the setpoint to the Pico. End-to-end = 2.133 ms + USB up + host filter + USB down + Pico: latency ≤20 ms off / ≤100 ms on; stop ≤100 ms. Tracker electrically independent of the arm (#37) | Phase 1 #14–16; `adc_justification.md` §5; #30/#37; `contract/system_contract.md` SC-08 | PROPOSED | Budget spreadsheet + end-to-end timed loop |
 | SC-09 | Units/naming: RMS unless stated; dBc; T/A; mm; sample/frame definitions | Team convention | PROPOSED | Document review |
 | SC-10 | Change control: one owner per interface; freeze date; written deviation for any reopen | Team process | PROPOSED | Signed table |
 
@@ -160,13 +164,13 @@ after FG-1. First-pass requirements: `docs/phase2/driver_power_requirements.md`.
 
 | ID | Requirement | Source / rationale | Status | Verification |
 |---|---|---|---|---|
-| DRV-01 | Excitation: **FPGA DDS on Artix-7 XC7A35T PL (PS-less, BRD-01) + M16 DAC/filter: 1× DAC80508 (16-bit, 8 ch, 200 kSPS) + 8× LTC1563-2 (4th-order, 60 kHz); XADC 12-bit not used; DAC update 199.805 kSPS (÷164); SPI 49.152 MHz, 8×24-bit + TRIGGER frame = 216 bits, software LDAC (no LDAC pin)**; amplitude/phase control | `tone_plan.md`; AGENTS full-FPGA; `simulations/m16/FINAL_REPORT.md` | LOCKED (M16 selected 2026-10-27) | 8-tone FFT + phase; filter/image/EVM |
+| DRV-01 | Excitation: **FPGA DDS on Artix-7 XC7A35T PL (PS-less, BRD-01) + M16 DAC/filter: 1× DAC80508 (16-bit, 8 ch, 200 kSPS) + 8× LTC1563-2 (4th-order, 60 kHz); XADC 12-bit not used; DAC update 199.805 kSPS (÷164); SPI 49.152 MHz, 8×24-bit + TRIGGER frame = 216 bits, software LDAC (no LDAC pin)**; amplitude/phase control | `tone_plan.md`; AGENTS pose-on-FPGA (#37); `simulations/m16/FINAL_REPORT.md` | LOCKED (M16 selected 2026-10-27) | 8-tone FFT + phase; filter/image/EVM |
 | DRV-02 | Output: 250 mA nominal / 500 mA max; **150 mA prototype first**; programmable 150–500 mA; load **79 µH + 2.9 Ω** (paper; thesis 70 µH/2 Ω); at 34 kHz \(\lvert Z\rvert\approx16.9\ \Omega\); 250 mA → 4.2 V peak; 500 mA → 8.4 V peak, **above the 7.5 V rail** (500 mA only below ~30 kHz); 20–34 kHz | AnserEMT 2017 Table 2; Thesis §4.2–4.3; `tone_plan.md` | PROPOSED; 150 mA first | Load-step test |
 | DRV-03 | Constant-current: phase margin ≥45° at 34 kHz; output impedance high; current error ≤0.1%; drift ≤0.1% over 18–28 °C | Thesis §4.3.3; O'Donoghue §II | PROPOSED | Step/load response; current log |
 | DRV-04 | Distortion: THD ≤−60 dBc at 250 mA; **all-tone IMD** below the spur budget (3rd-order products fall on tone bins); crosstalk ≤−60 dB; noise | Docs spur budget; `tone_plan.md` IMD note | PROPOSED | Sense-resistor FFT + 8-tone IMD |
 | DRV-05 | Power: **C1 + medical-grade locked** — one external ME60A1503F01 15 V/60 W adapter (no on-board mains stage); BRD-01 rails per **adopted v2 (#31)**: `+15V_FUSED` → `+6V` (TPSM63604) → `+1V0_FPGA` / `+1V8_FPGA` / `+3.3V` (TPS62130A) and `+5V_EXC` / `+5VA` (TPS7A4701); `±12VA` via MGJ2D151515SC + LT3045-1/LT3093; OKI/RV/TPS7A20 removed | `driver_power_requirements.md` §3; #20 superseded in part by #31; `docs/phase2/power_tree_v2.md` | LOCKED adapter + v2 rails (#31) | Rail noise/load test |
 | DRV-06 | Thermal: 8 channels at 250 mA; coil \(I^2R\) ≈0.125 W/coil, sense ≈0.06 W each, LMH6321 dissipation; no 3 kg heatsink; ~180 cm² board; **one-box enclosure with internal shield partition** | Thesis §4.3; measured R/L; D5 decision | LOCKED one-box; thermal test PROPOSED | Thermal soak |
-| DRV-07 | Protection: overcurrent, overtemp, disable, fault, **arm-motion STOP ≤100 ms (#30)**; no DC current in coil (100 µF AC coupling); **no panel E-stop/K1/K2 on BRD-01** — `PICO_STOP_N` = `PICO_STOP_REQ_N` (`U4.P4` + `R754`) AND arm latch `U753.5 (Q)`; `U753.3 (~Q)` NC; A+ per-coil peak comparators; genuine faults still stop the DDS | Phase 1 #17; thesis §4.3.1; #30; `estop_scope_change.md` §D | LOCKED arm-only STOP; other protection PROPOSED | Fault injection; arm STOP timing with field on |
+| DRV-07 | Protection: overcurrent, overtemp, disable, fault; no DC current in coil (100 µF AC coupling); **no panel E-stop/K1/K2 on BRD-01 and no arm link at all** — under #37 the arm stop is enforced by the Pico on a stale setpoint (>50 ms) / missing heartbeat (100 ms) ≤100 ms, with no `J123`, `PICO_STOP_N` or `U751`–`U755` latch; A+ per-coil peak comparators; genuine faults still stop the DDS | Phase 1 #17; thesis §4.3.1; #30/#37; `estop_scope_change.md` §D (historical) | LOCKED arm-only STOP scope (#30), path host→Pico (#37); other protection PROPOSED | Fault injection; arm STOP timing with field on |
 | DRV-08 | Current-sense **A+ locked**: per-coil \(R_{store}\) + analog summer → ADC Ch0; individual peak/overcurrent comparators; no mux/extra ADC; V/I/phase at 34 kHz; keep \(R_{store}\) 0.957–1.239 Ω / summer 2.0103 baseline | `fSysSetup.m`; `driver_power_requirements.md` | LOCKED A+ | Known-current injection; phase check |
 | DRV-09 | Test: constant-current step/load, THD/IMD, thermal, fault/disable | Phase 1 test plan | PROPOSED | Test report |
 
@@ -186,7 +190,9 @@ individual peak/overcurrent taps). Power is **C1 + medical-grade** (external
 15 V/60 W adapter + on-board v2 rails per #31). Enclosure is **one box with
 internal shield**; the stop is **arm-only** (#30): no panel mushroom, unswitched
 `+15V_FUSED`, and the field/pose continue through a STOP. The last
-hardware-independent stop path was removed by explicit decision.
+hardware-independent stop path was removed by explicit decision; #37 removes the
+BRD-01 arm link entirely (no `J123`/latch) and moves stop enforcement to the
+Pico local watchdog.
 
 **Exit gate.** One channel constant-current verified before any accuracy claim; THD/IMD,
 thermal, protection, current-sense V/I/phase, DAC part, power rails, schematic/BOM
@@ -312,7 +318,7 @@ frames. If integer-J fails, return to SC-03 — do not patch it in DIG-6.
 | INT-02 | κ calibration on 7×7 grid | Jaeger §7.2.2 | LOCKED method | κ fit residuals |
 | INT-03 | 98-point RMS at 85.6/152 mm, Eq.7.10 | Jaeger Eq.7.10 | LOCKED | Accuracy run |
 | INT-04 | Hand accuracy ≤2 mm / ≤1°; repeatability ≤10 µm | Phase 1 #5–6, #11 | LOCKED | 7×7 grid + 10 approaches |
-| INT-05 | Tremor ≥20 dB @6–12 Hz; ≤3 dB <1 Hz; latency; stop ≤100 ms | Phase 1 #12–17 | LOCKED | Sine sweep + timing |
+| INT-05 | Tremor ≥20 dB @6–12 Hz; ≤3 dB <1 Hz (PC filter, #37); end-to-end latency ≤20/100 ms; stop ≤100 ms | Phase 1 #12–17; #37 | LOCKED | Sine sweep + end-to-end timing |
 | INT-06 | ICNIRP scan, thermal, EMC; ≤27 µT at accessible points | Phase 1 #20–25 | LOCKED | Field-probe scan + thermal log |
 | INT-07 | BOM ≤1000 CAD/pair | Phase 1 #24 | LOCKED | BOM roll-up |
 | INT-08 | Test report + Phase 2 report | Manual pp.13–14 | PROPOSED | Submitted report |
@@ -353,5 +359,5 @@ report.
 1. Review the Rev A draft system flow chart, board-level schematic, and system BOM; the team decides the open items before sign-off.
 2. Bench-close ADC-5: 4-channel/4-lane capture, RC settling, FFT/SINAD, zero dropped frames.
 3. Run the FG-1 closure at the 150 mm/B baseline: full CRLB/jitter, ICNIRP/current/thermal; final volume by SC-01d.
-4. Bench-close DRV-2 one channel at 150 mA: constant-current, THD/IMD, thermal, arm STOP (field/pose continue) and overcurrent, EMI with the one-box shield.
+4. Bench-close DRV-2 one channel at 150 mA: constant-current, THD/IMD, thermal, overcurrent and EMI with the one-box shield; separately bench the end-to-end PC→Pico arm stop (≤100 ms) with field/pose continuing on BRD-01 (#37).
 5. Bench-close DIG-6: integer-J leakage, golden demod/solver, 8.633 ms worst-case timing, 1-hour moving run.

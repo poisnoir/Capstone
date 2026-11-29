@@ -3,6 +3,46 @@
 All notable contract changes. Versioning: MAJOR = breaking interface change,
 MINOR = additive, PATCH = clarification.
 
+**Historical entries:** all entries below 1.2.0 are point-in-time records. The 1.2.0
+entry (#37) supersedes the `J123` / `PICO_STOP_N` / `PICO_STOP_REQ_N` / arm-latch
+wording in the 1.1.x entries and the "Full-FPGA pose / no PC-side solver"
+motion-ownership lock recorded there; those older rows are not current.
+
+## 1.2.0 — 2026-11-29 — tag `contract-v1.2.0` NOT created; pending two-approval review
+
+MAJOR: breaking interface change. BRD-01 (tracker) and the manipulator are now
+**independent systems with no electrical connection**. The user approved this
+directly on 2026-11-29 (decision #37) in place of the usual `contract-change` PR
+and two approvals; those approvals and the arm-repo re-pin remain outstanding.
+**Do not create or push a git tag** — the intended tag is `contract-v1.2.0`.
+Change record: `docs/phase2/contract_change_architecture_draft.md`.
+
+- **Decision #37 (tracker / manipulator split):** the FPGA keeps DDS, ADC
+  capture, Goertzel demod and the LM/TRF pose solve, and streams pose
+  (x, y, z, θ, φ + validity + age) at ≥100 Hz to the PC over the existing
+  USB-C host port `J124`. The PC owns motion processing (scaling, limits,
+  coordinate mapping), tremor filtering (≥20 dB @6–12 Hz, ≤3 dB <1 Hz),
+  logging and the ≥100 Hz filtered setpoint to the Pico over the Pico's own USB
+  CDC. The Pico stops locally on a stale setpoint (>50 ms) or missing heartbeat
+  (100 ms). Latency stays ≤20 ms filter-off / ≤100 ms filter-on and arm stop
+  ≤100 ms, now **end-to-end PC→Pico**. Supersedes the "Full-FPGA pose / no
+  PC-side solver" motion-ownership lock in `AGENTS.md`, the pose-origin half of
+  `pico_link.md` §1 and the PL→Pico pose/hardware-latch half of #30. It does
+  **not** move the pose solve off the FPGA and does not change #26 or #31.
+- `system_contract.md` SC-08 rewritten to the new path and ownership; SC-10
+  filter/scaling owner stays Amirmohammad, now host-side.
+- `icd/pico_link.md` **repurposed in place** (Rev C): PC ↔ Pico 2 USB CDC.
+  No BRD-01 connector, no PL link, no `J123`, no `PICO_STOP_N` level. Rev B's
+  pin table is historical. `icd/README.md` and the shared-vector README follow.
+- `requirements/manipulator.md`: pose/setpoint origin and RQ-M11/M12/M14
+  interface wording updated to the FPGA→PC→Pico path.
+- Hardware stream (separate owner) deletes `J123` and the arm-stop latch
+  (`U751`–`U755`, `SW750`, `R750`–`R754`, `C755`); `PICO_STOP_N`,
+  `PICO_STOP_REQ_N` and `/power/ARM_Q` cease to exist and `U4.P4` is freed.
+- Consumers that must act: the arm repo re-pins to `contract-v1.2.0`; host
+  software adds the filter/log/setpoint stage; `fpga/`, `software/` and
+  `robot-arm/` READMEs follow the new ownership.
+
 ## 1.1.5 — 2026-11-26 — tag `contract-v1.1.5` pending release
 
 PATCH metadata correction; no decision, SC row, ICD interface or value changed.
