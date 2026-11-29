@@ -2,8 +2,10 @@
 
 The robot arm (Pico 2 firmware, motor config, mechanics) lives in a **separate
 repo owned by the arm team** (Tristan + Joyal). This folder is the integration
-layer: it pins the contract, holds the FPGA-side test harness, and documents the
-handshake. It is **not** a second copy of the firmware.
+layer: it pins the contract, holds the host-side test harness, and documents the
+handshake. It is **not** a second copy of the firmware. Under **decision #37
+(2026-11-29)** the follower connects to the **host PC** over the Pico's own USB
+CDC — not to BRD-01.
 
 **Arm repo URL:** `ARM_REPO_URL` — to be filled in when the arm team creates or
 points the repo. Until then, the contract release and the ICD are the interface.
@@ -13,18 +15,21 @@ points the repo. Until then, the contract release and the ICD are the interface.
 | Item | Where |
 |---|---|
 | Canonical contract + versioned releases | `../contract/`, GitHub Releases `contract-vX.Y.Z` |
-| FPGA ↔ arm ICD | `../contract/icd/pico_link.md` |
+| PC ↔ Pico 2 ICD (USB CDC) | `../contract/icd/pico_link.md` Rev C |
 | Follower requirements (RQ-M1…M17) | `../contract/requirements/manipulator.md` |
 | Shared conformance vectors | `../contract/icd/pico_link/vectors/` |
-| FPGA-side mock-Pico tests | `tests/` |
+| Host-side mock-Pico tests | `tests/` |
 | Handshake templates | `templates/` |
 
-The ICD in `contract/icd/pico_link.md` Rev B now lists pin 1 as NC, matching the
-committed BRD-01 netlist (`J123.1` no-connect, recorded in
-`docs/phase2/brd01_wiring_manifest.md` §5 note 2). BRD-01 supplies no 3V3 on
-J123; the Pico runs from its own USB. Closed by decision #32 (2026-11-26). Keep
-Pico firmware, motor config and mechanics in the arm repo — nothing here is a
-second copy.
+The ICD (`contract/icd/pico_link.md`) was **repurposed in place** as Rev C
+(2026-11-29, #37): it now describes the PC ↔ Pico 2 USB CDC link. BRD-01 has
+**no arm connection** — `J123`, `PICO_STOP_N`/`PICO_STOP_REQ_N` and the arm latch
+are deleted; the Pico is powered from its own USB. Rev B's `J123.1` pin table
+(decision #32, 2026-11-26) is historical. The PC streams a filtered setpoint
+(pose + validity + age) at ≥100 Hz; the Pico returns state/limits/fault/encoder
+and stops locally on a stale setpoint (>50 ms) or missing heartbeat (100 ms).
+Keep Pico firmware, motor config and mechanics in the arm repo — nothing here is
+a second copy.
 
 ## Handshake (5 steps, arm-team side)
 

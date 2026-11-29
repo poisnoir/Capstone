@@ -1,8 +1,8 @@
 # fpga/ — FPGA pose engine
 
-Owner: Kevin (DDS/solver) + William (capture/demod) + Amirmohammad
-(filter/scaling). Read `../contract/` first; the contract is not negotiable in a
-team branch.
+Owner: Kevin (DDS/solver) + William (capture/demod); Amirmohammad owns
+filter/scaling, now host-side under decision #37. Read `../contract/` first; the
+contract is not negotiable in a team branch.
 
 ## What lives here
 
@@ -26,8 +26,10 @@ team branch.
   clock input directly and ADC MCLK through 33 Ω; PLL ×3 feeds only ÷2 =
   49.152 MHz DAC SPI; DAC update ÷164, ADC ODR ÷128; single sync reset
   (decision #28, `SC-07`).
-- Pose output: x, y, z, θ, φ + validity/status + age; ≥100 Hz
-  (`contract/icd/pico_link.md`).
+- Pose output: x, y, z, θ, φ + validity/status + age; ≥100 Hz to the **host PC**
+  over the existing USB-C port `J124` (`contract/system_contract.md` SC-08).
+  There is no FPGA↔Pico link: the PC filters/scales/logs and sends the setpoint
+  to the Pico over the Pico's own USB CDC (#37, `contract/icd/pico_link.md`).
 - Budget: 2.000 ms acquisition + 0.133 ms ADC delay + 0.5 ms demod + 5.0 ms
   solve + 1.0 ms overhead = 8.633 ms (`SC-08`).
 
@@ -41,6 +43,7 @@ bounded solver.
 ## Rules
 
 - Cite the thesis equation numbers in code comments (AGENTS.md).
-- No PC-side pose solver; no MATLAB-in-loop.
+- The pose solve stays here; motion processing, tremor filtering and logging are
+  host-side (#37). No PC-side pose solver, no MATLAB-in-loop.
 - Do not change a pin, clock, frame length or tone without a contract change.
 - Keep generated build output out of git (`build/`, `*.bit`, `*.dcp`, `*.jou`).

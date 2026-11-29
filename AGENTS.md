@@ -100,15 +100,24 @@ in its README).
 
 ## Architecture decisions (overrides Phase 1 where noted)
 
-- **Full-FPGA pose (2026-10-12, overrides Phase 1 §1):** DDS excitation + ADC
-  sync + demodulation + LM/TRF pose solver all in HDL/HLS on the FPGA. No
-  PC-side pose solver; no MATLAB-in-loop. The Phase 1 report says "pose on PC"
-  — stale; follow this file.
-- **Electronics = one board (BRD-01, 2026-10-28):** power entry/DC-DC/arm-only
-  STOP (no panel E-stop; #30), FPGA + clock, DAC80508 + 8× LTC1563-2 + 8 current loops + current sense,
+- **Pose on FPGA, motion on PC (2026-11-29, #37; supersedes the 2026-10-12
+  "Full-FPGA pose / no PC-side solver" motion-ownership lock, overrides
+  Phase 1 §1):** DDS excitation + ADC capture + Goertzel demod + LM/TRF pose
+  solver stay in HDL/HLS on the FPGA. The FPGA streams pose (x, y, z, θ, φ +
+  validity + age) at ≥100 Hz to the host PC over the existing USB-C host port
+  `J124`. The PC owns motion processing (scaling, limits, coordinate mapping),
+  tremor filtering (≥20 dB at 6–12 Hz, ≤3 dB below 1 Hz), logging, and the
+  ≥100 Hz filtered setpoint to the Pico over the Pico's own USB CDC. The Pico
+  stops locally on a stale setpoint (>50 ms) or missing heartbeat (100 ms).
+  End-to-end latency ≤20 ms filter-off / ≤100 ms filter-on, arm stop ≤100 ms.
+  BRD-01 and the manipulator are electrically independent: no `J123`, no
+  FPGA↔Pico link; field and pose continue through any arm stop. The Phase 1
+  report says "pose on PC" — stale for the pose solve; follow this file.
+- **Electronics = one board (BRD-01, 2026-10-28):** power entry/DC-DC, FPGA + clock, DAC80508 + 8× LTC1563-2 + 8 current loops + current sense,
   receiver (INA163 + ADA4940-2 + AD7768-4), and the FG/pen connectors are zones
   of one 6-layer board (layer count amended 2026-11-28, decisions_log #36).
-  FG-01 stays a separate passive coil PCB; the pen stays passive.
+  FG-01 stays a separate passive coil PCB; the pen stays passive. No arm link
+  or panel E-stop on this board (#30/#37).
 - **FPGA = PS-less Artix-7 on BRD-01 (option D, 2026-10-28):**
   XC7A35T-1FTG256C baseline, XC7A50T-1FTG256C same-footprint upgrade; QSPI
   config, USB-UART host link, no DDR3/Linux. Part checks before layout: HR
@@ -122,10 +131,11 @@ in its README).
   `simulations/m16/FINAL_REPORT.md`, `docs/handoff/m16-fpga-handoff.md`,
   `docs/handoff/m16-section-diagram.png`.
 - **Follower = separate repo:** the Pico 2 firmware, motor config and arm
-  mechanics live in the robot-arm repo, not here. This repo owns the ICD
-  (`contract/icd/pico_link.md`), the requirements
-  (`contract/requirements/manipulator.md`) and the integration stub
-  (`robot-arm/`). See `robot-arm/README.md`.
+  mechanics live in the robot-arm repo, not here. The follower connects to the
+  **host PC** over the Pico's own USB CDC, not to BRD-01 (#37). This repo owns
+  the ICD (`contract/icd/pico_link.md`, repurposed PC↔Pico in place), the
+  requirements (`contract/requirements/manipulator.md`) and the integration
+  stub (`robot-arm/`). See `robot-arm/README.md`.
 
 ## Repo layout (team-first, 2026-10-29)
 
@@ -134,7 +144,7 @@ contract/                  <- canonical contract: SC, decisions, ICDs, requireme
 fpga/                      <- HDL/HLS: DDS, ADC sync, demod, LM/TRF solver
 hardware/                  <- BRD-01, FG-01, pen, mechanical, BOMs
 robot-arm/                 <- integration stub for the separate arm repo
-software/                  <- host tools: logging, calibration, viz (no pose solve)
+software/                  <- host tools: motion processing/filter, logging, calibration, viz (no pose solve)
 simulations/               <- field/solver/filter sims; .raw outputs are gitignored
 docs/
   phase1/                  <- Phase 1 report (local-only; student IDs; not in repo)
