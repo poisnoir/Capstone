@@ -366,7 +366,7 @@ Sheet: power (2) · Footprint: Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxS
 
 | Pin | Name | Type | Net | Connects to |
 |---|---|---|---|---|
-| 1 | +VIN_1 | power_in | `+15V_FUSED` | J750.1, C30.1, L760.2, D1.1, U147.1, U147.16 — 40 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
+| 1 | +VIN_1 | power_in | `+15V_FUSED` | C30.1, L760.2, D1.1, U147.1, U147.16 — 39 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
 | 2 | -VIN_2 | power_in | `GND` | C5.2, U5.6, C782.2, U6.13, U6.9, R4.2 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
 | 5 | -VOUT_5 | power_out | `-15V` | U2.1, U2.2, U2.3, U2.5, U2.13, TP761.1, C781.1 |
 | 6 | COM_6 | power_out | `GND` | U5.2, C782.2, C5.2, U6.13, U6.9, C783.2 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
@@ -731,7 +731,7 @@ Sheet: power (2) · Footprint: accubot:ST_SMBJ_DO-214AA_DS1283 · 2 pins
 
 | Pin | Name | Type | Net | Connects to |
 |---|---|---|---|---|
-| 1 | K_1 | passive | `+15V_FUSED` | L760.2, C30.1, J750.1, C803.1, C802.1, R803.1 — 40 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
+| 1 | K_1 | passive | `+15V_FUSED` | L760.2, C30.1, C803.1, C802.1, R803.1 — 39 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
 | 2 | A_2 | passive | `GND` | C770.2, L1.3, R770.2, C30.2, C803.2, C802.2 — 442 ends total; full list in `brd01_wiring_manifest.md` §3.2 |
 
 #### D760 — BZX38450-C12X, D_Zener

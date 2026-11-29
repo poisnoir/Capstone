@@ -348,9 +348,9 @@ unassigned, but the remaining bank 14/15/34 spares and the XADC pins have no doc
 - No power-good net reaches U4: `PG_6V`/`PG_1V0`/`PG_1V8` are local to the `power` sheet and
   only feed regulator enables. The "power-good/sync" row is the `BUCK_SYNC` clock only.
 - K1/K2 were removed from BRD-01: draft mushroom/relay symbols remain in the
-  shared library but no relay is instantiated; `SW750` is the on-board rearm
-  contact and `J750.2` is a no-connect. This is a closed scope change, not a
-  relay-selection decision.
+  shared library but no relay is instantiated, the `J750` panel-harness
+  terminal was deleted with it, and `SW750` is the on-board rearm contact.
+  This is a closed scope change, not a relay-selection decision.
 
 ---
 
