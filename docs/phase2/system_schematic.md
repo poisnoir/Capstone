@@ -93,16 +93,21 @@ drawing). Power rails remain global power symbols.
 | `CURRENT_SUM` | Driver | Receiver | current sense to ADC Ch 0 |
 | `FG0–7_OUT` / `FG0–7_RETURN` | Driver | Connectors | FG-01 coils |
 | `PEN1_P/N`, `PEN2_P/N`, `REF_COIL_P/N` | Connectors | Receiver | sensor coils |
-| `USB_DP`, `USB_DM`, `USB_VBUS` | Connectors | FPGA/Power | host PC link (ends at the PC, per #37) |
+| `USB_DP`, `USB_DM`, `USB_VBUS` | Connectors | FPGA | host PC link (ends at the PC, per #37) |
 | `DRIVER_FAULT_N` | Driver | FPGA | driver overcurrent trip into `U4.R1`; the FPGA stops the DDS (field fault only, no arm STOP) |
 | `BUCK_SYNC` | FPGA | Power | 1.024 MHz (32.768 MHz ÷ 32) through 1 nF to `U147` EN/SYNC, the +6V buck (`power_tree_v2.md`) |
 
 Root layout: FPGA → Driver → Receiver → FPGA loop, Power above, external
 interfaces at Connectors.
 
-**Status:** as planned; the KiCad branch `hw/brd01-root-signals` is the
-implementation — any net it reports as skipped/renamed will be reconciled before
-merge.
+**Status:** implemented on `hw/brd01-root-signals` (`d43789d`): every net
+above is a hierarchical label on its two child sheets, a pin on each sheet
+symbol and a labelled wire on the root sheet; none was skipped. Net names gain
+the root prefix (`DAC_CS` → `/DAC_CS`, 45 nets), matching the existing
+`/BUCK_SYNC` and `/DRIVER_FAULT_N`. Connectivity and parts are unchanged
+(2102 pins, 593 nets, 625 parts); ERC 0/0. `USB_VBUS` lands on the `fpga`
+sheet, not `power`. `brd-01.kicad_pcb` still carries the old names until
+Update PCB from Schematic is run.
 
 ---
 
