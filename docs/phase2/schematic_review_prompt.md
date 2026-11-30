@@ -61,8 +61,8 @@ must build, probe and debug the board from it.
 ## B. Evidence discipline
 
 - Judge from the **rendered images**. Every finding must describe something visible in
-  them: name the block, reference designator, net, or image region (for example "J123 block,
-  lower-left, note above the connector").
+  them: name the block, reference designator, net, or image region (for example "J124 block,
+  lower-right, note above the connector").
 - You may open the `.kicad_sch` to confirm a coordinate, a pin number, or whether a label is
   attached — but the image is the evidence. If you use the file for a finding, say which
   coordinate or pin you confirmed.
@@ -150,7 +150,7 @@ change; a violation you cannot locate is not an acceptable finding. Do not skip 
   this same sheet contradict? Quote the note and the contrary evidence.
 - **N6 — Rail and net name consistency.** Are rails and active-low nets named by the house
   convention — for example `+15V_FUSED` for a fused rail (not bare `+15V`) and
-  `PICO_STOP_N` for an active-low stop (not `PICO_STOP`)? Flag a name whose suffix or
+  `DRIVER_FAULT_N` for an active-low fault (not `DRIVER_FAULT`)? Flag a name whose suffix or
   prefix contradicts the drawn polarity or supply.
 - **N7 — One name per net.** Are there two names for the same node drawn as if it were one
   net without a shown buffer or driver, or one name used for two different nodes?
