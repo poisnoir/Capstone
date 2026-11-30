@@ -13,14 +13,15 @@ Board:          EM AccuBot BRD-01, 6-layer, PS-less Artix-7 XC7A35T-1FTG256C
 Sheet:          <file, e.g. hardware/brd-01/kicad/connectors.kicad_sch>
 Page / paper:   <page N, size>
 What this sheet carries:
-  <blocks and the nets they carry; e.g. "FG headers J20–J27; pen harness; J123 Pico
-   follower link; USB-C J124 + ESD; reference and Pico headers">
+  <blocks and the nets they carry; e.g. "FG headers J20–J27; pen harness; USB-C
+   host port J124 + ESD (pose stream to the PC); no arm connector (decision #37)">
 Nets entering / leaving, and from where:
   <take from docs/handoff/brd01_io_handoff.md §1, §5, §6 — not a guess>
 Deliberate decisions to judge against (do not assume the conventional choice):
-  - <e.g. "BRD-01 has no panel E-stop or K1/K2 relay: the power-sheet arm latch
-    U755.4 drives PICO_STOP_N -> J123.5; FPGA U4.P4 drives PICO_STOP_REQ_N into U755.1">
-  - <e.g. "J123 pin 1 is a no-connect by decision (D4): BRD-01 does not power the Pico">
+  - <e.g. "BRD-01 has no panel E-stop, relay or arm link (#30/#37): the Pico is
+    driven by the PC over its own USB, and field/pose continue through an arm stop">
+  - <e.g. "An overcurrent trip is reported on /DRIVER_FAULT_N to the FPGA (U4.R1);
+    a driver fault stops the DDS but never removes +15V_FUSED from the driver">
   - <e.g. "CHASSIS is deliberately unbonded; this is an open item, not a drafted bond">
 Known open items (not yet decided; say so if the drawing pretends otherwise):
   <...>
@@ -60,8 +61,8 @@ must build, probe and debug the board from it.
 ## B. Evidence discipline
 
 - Judge from the **rendered images**. Every finding must describe something visible in
-  them: name the block, reference designator, net, or image region (for example "J123 block,
-  lower-left, note above the connector").
+  them: name the block, reference designator, net, or image region (for example "J124 block,
+  lower-right, note above the connector").
 - You may open the `.kicad_sch` to confirm a coordinate, a pin number, or whether a label is
   attached — but the image is the evidence. If you use the file for a finding, say which
   coordinate or pin you confirmed.
@@ -149,7 +150,7 @@ change; a violation you cannot locate is not an acceptable finding. Do not skip 
   this same sheet contradict? Quote the note and the contrary evidence.
 - **N6 — Rail and net name consistency.** Are rails and active-low nets named by the house
   convention — for example `+15V_FUSED` for a fused rail (not bare `+15V`) and
-  `PICO_STOP_N` for an active-low stop (not `PICO_STOP`)? Flag a name whose suffix or
+  `DRIVER_FAULT_N` for an active-low fault (not `DRIVER_FAULT`)? Flag a name whose suffix or
   prefix contradicts the drawn polarity or supply.
 - **N7 — One name per net.** Are there two names for the same node drawn as if it were one
   net without a shown buffer or driver, or one name used for two different nodes?
