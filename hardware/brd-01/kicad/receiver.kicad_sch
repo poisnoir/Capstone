@@ -12275,7 +12275,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 480.06 331.47 90)
+		(at 440.69 360.68 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12285,7 +12285,7 @@
 		(dnp no)
 		(uuid "409b9f53-e362-41dc-8a46-1c1e9ac19e7f")
 		(property "Reference" "R113"
-			(at 480.06 334.264 90)
+			(at 440.69 356.87 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12295,7 +12295,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 479.806 335.836 90)
+			(at 440.69 358.65 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21554,5 +21554,77 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 476.25 331.47) (xy 478.79 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2782d771-545a-4ba7-837d-cbbcac5c0b0d")
+	)
+	(wire
+		(pts
+			(xy 478.79 331.47) (xy 483.87 331.47)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14f2b165-9248-422e-b9e8-129e83ec0844")
+	)
+	(wire
+		(pts
+			(xy 478.79 331.47) (xy 478.79 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc3093a0-eee9-4c50-90b4-5a314f56e0bb")
+	)
+	(wire
+		(pts
+			(xy 478.79 360.68) (xy 444.5 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0763192a-cd13-40d5-aaaf-fa8a14cd602e")
+	)
+	(wire
+		(pts
+			(xy 436.88 360.68) (xy 412.75 360.68)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "35ef27a3-2f3c-4fb3-8425-7ce28f3b21e4")
+	)
+	(wire
+		(pts
+			(xy 412.75 360.68) (xy 412.75 334.01)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6e3cc7f8-ba8f-4c0a-ba7f-a44399af4bd6")
+	)
+	(junction
+		(at 478.79 331.47)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "861f4914-fdb3-4c45-9fdc-4a95e9619393")
+	)
+	(junction
+		(at 412.75 334.01)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "85c5206e-d45e-481d-bcac-f99f6d450464")
 	)
 )
