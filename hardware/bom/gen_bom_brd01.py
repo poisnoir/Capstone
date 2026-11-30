@@ -453,7 +453,7 @@ def write(lines, nparts):
         ("Sourcing table: hardware/bom/sourcing_brd01.py (supplier, P/N, tier, URL per line).", ""),
         ("Notes: AD7768-4 out of stock at LCSC (fallback DigiKey CAD 49.65); LMH6321MR/NOPB obsolete,", ""),
         ("MRX/NOPB used; MGJ2D151515SC bought genuine Murata, not the LCSC YLPTEC clone; TNPW 0.1 %", ""),
-        ("resistors replaced by equivalent 0.1 % 25 ppm thin film; CAA572 bought at the 10+ tier.", ""),
+        ("resistors replaced by equivalent 0.1 % 25 ppm thin film; coil-coupling caps are 22 uF 1210 X7R (C_bulk line).", ""),
     ]
     for r, (a, b) in enumerate(rows, 1):
         cs.cell(r, 1, a)

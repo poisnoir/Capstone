@@ -38,7 +38,6 @@ PARTS = {
     "SN74LVC2G07DBVR": ("LCSC", "C37708", 0.12, "USD", 1, "est. 1+ (reel 0.047)", "https://www.lcsc.com/product-image/C37708.html"),
     "TPD2EUSB30DRTR": ("LCSC", "C97502", 0.48, "USD", 1, "", "https://www.lcsc.com/product-image/C97502.html"),
     "DMP6023LE-13": ("LCSC", "C154901", 0.42, "USD", 1, "", "https://www.lcsc.com/product-detail/MOSFETs_Diodes-Incorporated-DMP6023LE-13_C154901.html"),
-    "CAA572X7R1E107M670LJ": ("Mouser", "810-CAA572X7R1E107MJ", 12.82, "USD", 10, "10+ tier cheaper than 9 at 17.32", "https://www.edinventory.com/parts/caa572x7r1e107m670lj_tdk-corporation"),
     "EEUFR1V102": ("LCSC", "C128518", 0.57, "USD", 1, "", "https://lcsc.com/product-detail/Aluminum-Electrolytic-Capacitors-Leaded_PANASONIC-EEUFR1V102_C128518.html"),
     "EEUFR1E102": ("LCSC", "EEUFR1E102", 0.57, "USD", 1, "est. from EEUFR1V102", "https://www.lcsc.com/product-image/C128518.html"),
     "EEU-FR1V680": ("LCSC", "EEU-FR1V680", 0.30, "USD", 1, "est.", ""),
