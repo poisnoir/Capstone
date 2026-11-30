@@ -1,4 +1,4 @@
-# Phase 2 report — §5.2 Hardware Schematic (paste-ready text)
+# Phase 2 report — §5.2 Hardware Schematic (paste-ready text, rewritten for flow)
 
 > Report text for §5.2 of the Phase 2 report (Google Doc). Paste everything
 > below the line into the report, replacing the old "5.2 PCB" section. Insert
@@ -10,99 +10,106 @@
 
 ## 5.2 Hardware Schematic
 
-All tracker electronics sit on one 6-layer board, BRD-01. The field generator
-(FG-01) is a separate passive coil PCB, and the pen is passive: it carries only
-the sensing coil and its cable. The schematic has five child sheets under one
-top-level sheet: power, driver (eight identical channel instances), receiver,
-FPGA and connectors. BRD-01 has no electrical connection to the manipulator. The
-FPGA streams pose to the host PC over USB-C, and the PC drives the arm
-controller over its own USB link, so the field and the pose stream keep running
-through any arm stop.
+All of the tracker's electronics live on a single six-layer board, BRD-01. Only
+two parts sit outside it, and both are passive: the field generator (FG-01), a
+separate PCB of eight coils, and the pen, which holds the sensing coil and its
+cable. BRD-01 is also fully independent of the robot arm. The FPGA sends each
+pose to the host PC over USB-C, and the PC drives the arm controller over its
+own USB link. Stopping the arm therefore never interrupts the magnetic field or
+the pose stream.
+
+The schematic follows the same split. Five child sheets (power, driver,
+receiver, FPGA and connectors) hang from one top-level sheet, and the driver
+sheet repeats a single coil-drive channel eight times. Figure 5.2a shows the top
+level, where only the signals that cross between sheets appear. The layout
+follows the system block diagram, so the drawing reads from left to right as the
+signal travels.
 
 **[Figure 5.2a]**
 
-*Figure 5.2a: BRD-01 top-level sheet. Excitation runs from the FPGA through the
-driver to the FG-01 coils (top row). Sensing runs from the pen and reference
-coils through the receiver back to the FPGA (bottom row). The host link leaves
-over USB-C, and the power sheet sits above.*
+*Figure 5.2a: BRD-01 top-level schematic. The excitation path runs along the top
+row, from the FPGA through the coil drivers to FG-01. The sensing path returns
+along the bottom row, from the pen and reference coils through the receiver to
+the FPGA. The host link leaves over USB-C, and the power sheet sits above.*
 
-The top-level sheet follows the system block diagram. Only the signals that
-cross between sheets are drawn, as labelled wires between sheet pins:
+The excitation path starts at the FPGA, which writes all eight coil commands to
+a single DAC80508 over a 49.152 MHz SPI bus (DAC_CS, DAC_SCLK, DAC_SDI and
+DAC_SDO). The driver sheet turns each command into a regulated coil current and
+sends it off the board as eight output and return pairs (FG0_OUT to FG7_RETURN)
+to the field generator. The driver also adds up the voltage across all eight
+current-sense resistors into one signal, CURRENT_SUM, which the receiver
+digitises on ADC channel 0. The pose solver therefore works from the currents
+actually flowing in the coils, not just the commanded values.
 
-- **Excitation.** The FPGA writes all eight coil commands to one DAC80508 over
-  a 49.152 MHz SPI bus (`DAC_CS`, `DAC_SCLK`, `DAC_SDI`, `DAC_SDO`). The driver
-  sheet turns each command into a closed-loop coil current and leaves the board
-  as eight output/return pairs (`FG0–7_OUT`, `FG0–7_RETURN`) to FG-01.
-- **Current monitor.** The driver sums the eight sense-resistor voltages into
-  `CURRENT_SUM`, which the receiver digitises on ADC channel 0. The solver
-  therefore sees the actual coil currents, not just the commanded ones.
-- **Sensing.** The pen coils (`PEN1`, `PEN2`) and the fixed reference coil
-  (`REF_COIL`) enter through the connectors sheet. The receiver amplifies them
-  onto ADC channels 1–3. The reference path is wired but left unpopulated on
-  the first build.
-- **Acquisition.** The AD7768-4 returns data to the FPGA on four serial lanes
-  with a shared data clock and data-ready (`ADC_DCLK`, `ADC_DOUT0–3`,
-  `ADC_DRDY_N`). The FPGA configures it over SPI and controls reset, start and
-  sync. One 32.768 MHz oscillator (`CLOCK_32M768`) clocks both the ADC and the
-  FPGA, so excitation and sampling share one time base.
-- **Control and host.** `DRIVER_FAULT_N` reports a driver overcurrent trip to
-  the FPGA, which then stops excitation. `BUCK_SYNC` locks the 6 V
-  pre-regulator to 1.024 MHz (32.768 MHz ÷ 32). The FPGA's USB interface
-  (`USB_DP`, `USB_DM`, `USB_VBUS`) reaches the host PC through the USB-C
-  connector.
+The sensing path runs the other way. The two pen coils (PEN1 and PEN2) and the
+fixed reference coil (REF_COIL) come in through the connectors sheet, and the
+receiver amplifies them onto ADC channels 1 to 3. The AD7768-4 returns its
+samples to the FPGA on four serial data lanes with a shared clock and a
+data-ready strobe (ADC_DCLK, ADC_DOUT0 to ADC_DOUT3 and ADC_DRDY_N). The FPGA
+configures the converter over a separate SPI port and controls its reset, start
+and synchronisation lines. A single 32.768 MHz oscillator (CLOCK_32M768) clocks
+both the ADC and the FPGA, so excitation and sampling share one time base.
+
+Three control signals complete the top level. DRIVER_FAULT_N tells the FPGA when
+any coil driver trips on overcurrent, and the FPGA then stops excitation.
+BUCK_SYNC locks the 6 V pre-regulator to 1.024 MHz (32.768 MHz ÷ 32). The FPGA's
+USB interface (USB_DP, USB_DM and USB_VBUS) reaches the host PC through the
+USB-C connector.
 
 **[Figure 5.2b]**
 
-*Figure 5.2b: One of the eight identical coil-drive channels (channel 0 shown).*
+*Figure 5.2b: One coil-drive channel (channel 0 shown). The driver sheet
+contains eight identical copies.*
 
-Each drive channel (Figure 5.2b) takes one DAC80508 output through an
-LTC1563-2 4th-order Butterworth reconstruction filter (60 kHz). It then drives
-the coil from an OPA192 error amplifier and an LMH6321 current buffer powered
-from the unswitched 15 V rail. A 1.00 Ω, 0.1 % sense resistor in series with
-the coil closes the current loop. This is what holds the coil current constant
-as coil temperature and inductance drift, which the per-coil calibration
-depends on. A TLV3201 comparator on each channel trips at 1.2× the maximum coil
-current; the driver sheet combines the eight trip flags onto
-`DRIVER_FAULT_N`. Channel *i* carries the tone at
-20 + 2*i* kHz (20–34 kHz).
+Figure 5.2b shows one of the eight drive channels. The DAC output first passes
+through an LTC1563-2, a fourth-order Butterworth filter set to 60 kHz, which
+removes the DAC's stepped output. An OPA192 error amplifier and an LMH6321
+current buffer then drive the coil, powered directly from the unswitched 15 V
+rail. A 1.00 Ω, 0.1 % sense resistor in series with the coil closes the loop.
+This feedback holds the coil current constant as the coil warms up and its
+inductance drifts, and the per-coil calibration depends on that constancy. A
+TLV3201 comparator on each channel trips at 1.2 times the maximum coil current,
+and the driver sheet combines the eight trip signals onto DRIVER_FAULT_N.
+Channel n carries the tone at 20 + 2n kHz, so the eight channels span 20 to
+34 kHz.
 
 **[Figure 5.2c]**
 
-*Figure 5.2c: Receiver. Pen 1, pen 2 and the reference coil each pass through
-an INA163 → ADA4940-2 chain into the AD7768-4. The coil-current monitor uses
-channel 0.*
+*Figure 5.2c: Receiver, showing the pen 1 channel, the AD7768-4 converter and
+its voltage reference. Pen 2 and the reference coil use identical channels.*
 
-Each sensing channel (Figure 5.2c) has 100 Ω series resistors and Schottky
-clamps to the ±12 V rails for input protection, followed by 10 µF DC blocking.
-An INA163 instrumentation amplifier (gain 35) and an ADA4940-2 differential
-driver (gain 2) follow, for 70× overall, then an RC anti-alias network into the
-AD7768-4 (4.096 V reference, 256 kSPS). At that gain the strongest 34 kHz tone
-reaches 3.40 V differential, inside the ±4.096 V input range. With the selected
-air-core pen coil, the front end's input-referred noise is about 5.3 pT at
-20 kHz, against the ≤26 pT the 150 mm tracking volume requires. Channel 2
-(pen 2) is wired from the first build, so a second stylus needs no board
-change; the host decides whether to use one pen or both. The channel 3
-reference-coil path is also wired, but its front-end parts are not fitted on
-the first build.
+Figure 5.2c follows one sensing channel from the pen connector to the converter.
+At the input, 100 Ω series resistors and Schottky clamps to the ±12 V rails
+protect the amplifier, and 10 µF capacitors block any DC. An INA163
+instrumentation amplifier then provides a gain of 35, and an ADA4940-2
+differential driver adds a further gain of 2, for 70 in total. A small RC
+network filters the signal before it enters the AD7768-4, which samples at
+256 kSPS against a 4.096 V reference. At this gain the strongest tone, at
+34 kHz, reaches 3.40 V differential, safely inside the ±4.096 V input range.
+With the selected air-core pen coil, the receiver's noise floor is about 5.3 pT
+at 20 kHz, well below the 26 pT needed for a 150 mm tracking volume.
 
-Power enters as 15 V from an external adapter, fused and filtered. The driver
-stages take this 15 V directly, with no switch in the field path. A TPSM63604
-buck converter makes +6 V, synchronised to the FPGA so its switching harmonics
-stay clear of the 20–34 kHz tones. From +6 V:
+The board supports a second stylus without modification. Channel 2 is wired for
+pen 2 from the first build, and the host PC decides whether to use one pen or
+both. The channel 3 reference-coil path is also wired, but its front-end parts
+are left unfitted on the first build.
 
-- three TPS62130A converters make the FPGA's 1.0 V and 1.8 V and the 3.3 V
-  logic rail;
-- two TPS7A4701 low-noise regulators make the separate +5 V rails for the
-  excitation (DAC and filters) and for the receiver (ADC and drivers).
+Power enters as 15 V from an external adapter and is fused and filtered on the
+board. The coil drivers take this 15 V directly, with no switch in the field
+path. A TPSM63604 buck converter produces +6 V and is synchronised to the FPGA,
+which keeps its switching harmonics clear of the 20 to 34 kHz tones. From +6 V,
+three TPS62130A converters generate the FPGA's 1.0 V and 1.8 V supplies and the
+3.3 V logic rail. Two TPS7A4701 low-noise regulators produce separate +5 V
+rails, one for the excitation circuitry (DAC and filters) and one for the
+receiver (ADC and its drivers). The +6 V rail carries 0.33 A in normal operation
+and 0.71 A in the worst case: 0.49 A into the switching converters plus 0.22 A
+through the 5 V regulators. An isolated MGJ2D151515SC converter, followed by
+LT3045 and LT3093 low-noise regulators, supplies the ±12 V analogue rails for
+the receiver front end and the current-loop amplifiers.
 
-The +6 V rail carries 0.33 A typical and 0.71 A worst case (0.49 A into the
-switchers plus 0.22 A through the 5 V regulators). An isolated MGJ2D151515SC
-converter with LT3045/LT3093 post-regulators supplies the ±12 V analogue rails
-for the receiver front end and the current-loop amplifiers.
-
-The board uses a six-layer stack, signal / ground / signal / power / ground /
-signal. Six layers rather than four were chosen for escape-routing margin
-under the FPGA's ball-grid package. The fast DAC and ADC buses run on the top layer
-over the unbroken layer-2 ground plane, and an on-board shield can separates the driver and DC-DC zone
-from the receiver and FPGA zone. The filter design is covered in §5.3 and the
-FPGA timing in §5.4.
+The board uses a six-layer stack: signal, ground, signal, power, ground,
+signal. Six layers were chosen over four to give enough routing room to escape
+the FPGA's ball-grid package. The fast DAC and ADC buses run on the top layer
+over the unbroken ground plane on layer 2, and an on-board shield can separates
+the driver and DC-DC zone from the receiver and FPGA zone. Section 5.3 covers the
+filter design, and Section 5.4 covers the FPGA timing.
