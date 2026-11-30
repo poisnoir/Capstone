@@ -1,7 +1,7 @@
 # Handoff: Phase 2 report §5.2 "Hardware Schematic"
 
 **For:** whoever edits the Phase 2 report (Google Doc, §5.2). **Source state:**
-KiCad branch `hw/brd01-root-signals` at `d43789d` (not merged). **Written:**
+KiCad branch `hw/brd01-root-signals` at `2f573b8` (not merged). **Written:**
 2026-11-29.
 
 The report text lives in the team's Google Doc, which is not reachable from the
@@ -51,7 +51,7 @@ Suggested captions:
 | +6V rail load | 0.33 A typ, 0.71 A max (= 0.49 A buck inputs + 0.22 A LDO pass-through) | `docs/phase2/power_tree_v2.md` "+6V (sum)" table; `docs/phase2/system_schematic.md` §2 |
 | +6V buck sync | `BUCK_SYNC` = 32.768 MHz ÷ 32 = 1.024 MHz into U147 (TPSM63604) EN/SYNC | `docs/phase2/power_tree_v2.md` |
 | Excitation | 1× DAC80508 + 8× LTC1563-2, 8 tones 20–34 kHz | `contract/decisions_log.md` #19 |
-| Schematic state | ERC 0 errors / 0 warnings; 593 nets, 625 parts | commit `d43789d` message |
+| Schematic state | ERC 0 errors / 0 warnings; 593 nets, 625 parts | commit `d43789d` and `2f573b8` messages |
 
 Do not quote the ERC or net counts in the report as final. They describe the
 unmerged branch.
@@ -68,7 +68,7 @@ pdftoppm -r 200 -png -f 4  -l 4  brd-01.pdf fig-5-2b   # /driver/CH0/
 pdftoppm -r 200 -png -f 12 -l 12 brd-01.pdf fig-5-2c   # /receiver/
 ```
 
-The page numbers are those of the PDF export at `d43789d`. Confirm with
+The page numbers are those of the PDF export at `2f573b8`. Confirm with
 `pdftotext -f N -l N brd-01.pdf - | grep Sheet:`. Crop the root page to the
 drawing area (the title block adds nothing). Do not commit the PNGs or the PDF.
 
