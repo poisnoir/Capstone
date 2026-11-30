@@ -76,6 +76,34 @@ The two signal chains are short loops on one board: **drive** FPGA → DAC → f
 FG coil → \(R_{store}\) → summer → ADC Ch0; **receive** pen coil → INA163 → ADA4940-2 → AD7768-4
 Ch1–3 → FPGA.
 
+### 1.1 BRD-01 root-sheet hierarchy — owner ruling (2026-11-29)
+
+Sheet partitioning is **unchanged**: components stay on the `fpga`, `power`, `driver`,
+`driver_channel` ×8, `receiver` and `connectors` child sheets. What changes is net
+visibility, not placement: the main signal-path nets move from global labels to
+**hierarchical labels plus root sheet pins**, so the root sheet reads like the
+report's high-level block diagram (same flow and naming, not an identical
+drawing). Power rails remain global power symbols.
+
+| Net group | From sheet | To sheet | Purpose |
+|---|---|---|---|
+| DAC SPI: `DAC_CS`, `DAC_SCLK`, `DAC_SDI`, `DAC_SDO` | FPGA | Driver | DAC80508 excitation |
+| ADC capture: `ADC_DCLK`, `ADC_DOUT0–3`, `ADC_DRDY_N` | Receiver | FPGA | AD7768-4 data |
+| ADC control/clock: `ADC_CS`, `ADC_SCLK`, `ADC_SDI`, `ADC_SDO`, `ADC_RESET_N`, `ADC_START_N`, `ADC_SYNC_IN`, `ADC_SYNC_OUT`, `CLOCK_32M768` | FPGA | Receiver | — |
+| `CURRENT_SUM` | Driver | Receiver | current sense to ADC Ch 0 |
+| `FG0–7_OUT` / `FG0–7_RETURN` | Driver | Connectors | FG-01 coils |
+| `PEN1_P/N`, `PEN2_P/N`, `REF_COIL_P/N` | Connectors | Receiver | sensor coils |
+| `USB_DP`, `USB_DM`, `USB_VBUS` | Connectors | FPGA/Power | host PC link (ends at the PC, per #37) |
+| `DRIVER_FAULT_N` | Driver | FPGA | — |
+| `BUCK_SYNC` | FPGA | Power | — |
+
+Root layout: FPGA → Driver → Receiver → FPGA loop, Power above, external
+interfaces at Connectors.
+
+**Status:** as planned; the KiCad branch `hw/brd01-root-signals` is the
+implementation — any net it reports as skipped/renamed will be reconciled before
+merge.
+
 ---
 
 ## 2. Power tree
