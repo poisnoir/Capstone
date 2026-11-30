@@ -10696,7 +10696,7 @@
 			)
 		)
 	)
-	(global_label "DAC_SCLK"
+	(hierarchical_label "DAC_SCLK"
 		(shape passive)
 		(at 189.23 261.62 180)
 		(effects
@@ -10705,18 +10705,7 @@
 			)
 			(justify right)
 		)
-		(uuid "0b7b766a-c758-5e56-94af-db3f3e8bdba7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 189.23 261.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "95009c38-178b-4dc3-8323-5c81d0fa0e61")
 	)
 	(global_label "+1V0_FPGA"
 		(shape passive)
@@ -10828,7 +10817,7 @@
 			)
 		)
 	)
-	(global_label "ADC_SYNC_IN"
+	(hierarchical_label "ADC_SYNC_IN"
 		(shape passive)
 		(at 542.29 139.7 0)
 		(effects
@@ -10837,18 +10826,7 @@
 			)
 			(justify left)
 		)
-		(uuid "13a9ac08-9197-48b0-a1b8-0b11488de230")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 542.29 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a8925f4f-9196-43f1-b364-6f654cd92a09")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -11224,7 +11202,7 @@
 			)
 		)
 	)
-	(global_label "DAC_SDO"
+	(hierarchical_label "DAC_SDO"
 		(shape passive)
 		(at 189.23 256.54 180)
 		(effects
@@ -11233,18 +11211,7 @@
 			)
 			(justify right)
 		)
-		(uuid "36a7e4df-b972-46e8-b618-ab8fa7d2521a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 189.23 256.54 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "09eff018-3d1a-4da7-bf05-ac8a6b3c9d0d")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -11356,7 +11323,7 @@
 			)
 		)
 	)
-	(global_label "DAC_CS"
+	(hierarchical_label "DAC_CS"
 		(shape passive)
 		(at 189.23 259.08 180)
 		(effects
@@ -11365,18 +11332,7 @@
 			)
 			(justify right)
 		)
-		(uuid "3ca358a3-aa6a-4f07-8ee4-df28b14b74af")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 189.23 259.08 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a30c317b-a8d5-4c1b-8b2b-155be2628832")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -11444,7 +11400,7 @@
 			)
 		)
 	)
-	(global_label "CLOCK_32M768"
+	(hierarchical_label "CLOCK_32M768"
 		(shape passive)
 		(at 213.36 43.18 0)
 		(effects
@@ -11453,18 +11409,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4532c166-4f1a-4b4b-9e88-0c623ffd6ce8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 213.36 43.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "8b5815e9-3142-4a78-8edc-8263c60362d1")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -11576,7 +11521,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DRDY_N"
+	(hierarchical_label "ADC_DRDY_N"
 		(shape passive)
 		(at 477.52 119.38 0)
 		(effects
@@ -11585,18 +11530,7 @@
 			)
 			(justify left)
 		)
-		(uuid "48ca6acf-5aca-428d-b106-94731331e2a9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 119.38 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a5460409-ea9b-40f1-bfdd-d99e829abe92")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -11708,7 +11642,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DOUT1"
+	(hierarchical_label "ADC_DOUT1"
 		(shape passive)
 		(at 477.52 111.76 0)
 		(effects
@@ -11717,18 +11651,7 @@
 			)
 			(justify left)
 		)
-		(uuid "4ca428af-9a93-4c70-a376-3174e4de036d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "949d5480-e433-4ced-b561-17d1e298b2c2")
 	)
 	(global_label "+1V0_FPGA"
 		(shape passive)
@@ -11796,7 +11719,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DOUT0"
+	(hierarchical_label "ADC_DOUT0"
 		(shape passive)
 		(at 477.52 109.22 0)
 		(effects
@@ -11805,18 +11728,7 @@
 			)
 			(justify left)
 		)
-		(uuid "56335473-5a81-4ccb-ae64-a2e27dee4b4c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "b3fb3039-4658-4105-9610-4754537d4c5d")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -11906,7 +11818,7 @@
 			)
 		)
 	)
-	(global_label "ADC_SCLK"
+	(hierarchical_label "ADC_SCLK"
 		(shape passive)
 		(at 542.29 134.62 0)
 		(effects
@@ -11915,18 +11827,7 @@
 			)
 			(justify left)
 		)
-		(uuid "60832826-1456-4619-b51e-60a2bfd684cd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 542.29 134.62 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "9de0891f-1a53-4fb6-8598-ed6bd4ab1fca")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -11994,7 +11895,7 @@
 			)
 		)
 	)
-	(global_label "DAC_SDI"
+	(hierarchical_label "DAC_SDI"
 		(shape passive)
 		(at 189.23 254 180)
 		(effects
@@ -12003,18 +11904,7 @@
 			)
 			(justify right)
 		)
-		(uuid "685500c1-a856-53c5-8bd0-741e4136738d")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 189.23 254 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "c21ab0b7-e406-4e69-ac08-dd1ef95b403a")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -12148,7 +12038,7 @@
 			)
 		)
 	)
-	(global_label "USB_DP"
+	(hierarchical_label "USB_DP"
 		(shape passive)
 		(at 26.67 63.5 180)
 		(effects
@@ -12157,18 +12047,7 @@
 			)
 			(justify right)
 		)
-		(uuid "7d945028-3179-4bf3-8b7d-79a65de24149")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "967cfe35-30b6-46bc-b32d-95b0fa374b3a")
 	)
 	(global_label "+1V0_FPGA"
 		(shape passive)
@@ -12192,7 +12071,7 @@
 			)
 		)
 	)
-	(global_label "ADC_SDI"
+	(hierarchical_label "ADC_SDI"
 		(shape passive)
 		(at 542.29 127 0)
 		(effects
@@ -12201,18 +12080,7 @@
 			)
 			(justify left)
 		)
-		(uuid "81fd7c4f-c8b6-493b-b2c9-73ce1bb8a5ee")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 542.29 127 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "247f9a33-b5fc-4491-a6b3-cb587df07fb2")
 	)
 	(global_label "HOST_TX"
 		(shape passive)
@@ -12258,7 +12126,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DOUT2"
+	(hierarchical_label "ADC_DOUT2"
 		(shape passive)
 		(at 477.52 114.3 0)
 		(effects
@@ -12267,18 +12135,7 @@
 			)
 			(justify left)
 		)
-		(uuid "861c8fd3-5175-4508-9215-1dc74e48289f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "90f1419a-95e2-42ed-8668-9038cfcfe316")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -12412,7 +12269,7 @@
 			)
 		)
 	)
-	(global_label "CLOCK_32M768"
+	(hierarchical_label "CLOCK_32M768"
 		(shape passive)
 		(at 477.52 160.02 0)
 		(effects
@@ -12421,20 +12278,9 @@
 			)
 			(justify left)
 		)
-		(uuid "90f97741-dfa6-4d15-99ca-0160a656ba51")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a7580d83-af3f-42d2-8ba3-55601a53ee8f")
 	)
-	(global_label "ADC_START_N"
+	(hierarchical_label "ADC_START_N"
 		(shape passive)
 		(at 542.29 142.24 0)
 		(effects
@@ -12443,18 +12289,7 @@
 			)
 			(justify left)
 		)
-		(uuid "94238fa6-af1c-4a6f-989f-48186040cc7c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 542.29 142.24 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "b07d5607-9228-472c-b833-21d6181cc8a6")
 	)
 	(global_label "+1V0_FPGA"
 		(shape passive)
@@ -12478,7 +12313,7 @@
 			)
 		)
 	)
-	(global_label "ADC_SDO"
+	(hierarchical_label "ADC_SDO"
 		(shape passive)
 		(at 477.52 121.92 0)
 		(effects
@@ -12487,18 +12322,7 @@
 			)
 			(justify left)
 		)
-		(uuid "996a2058-03b3-4ec2-865f-70fec0af36a1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 121.92 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "c3b647fa-15b4-44ff-b352-4057b4ba9aed")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -12522,7 +12346,7 @@
 			)
 		)
 	)
-	(global_label "ADC_CS"
+	(hierarchical_label "ADC_CS"
 		(shape passive)
 		(at 542.29 124.46 0)
 		(effects
@@ -12531,18 +12355,7 @@
 			)
 			(justify left)
 		)
-		(uuid "9ba727af-88b8-41c6-98e7-d5a695d8bfe5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 542.29 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "89f2cd0e-6f0c-426f-a63c-38d500f7a284")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -12786,7 +12599,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DCLK"
+	(hierarchical_label "ADC_DCLK"
 		(shape passive)
 		(at 477.52 154.94 0)
 		(effects
@@ -12795,18 +12608,7 @@
 			)
 			(justify left)
 		)
-		(uuid "b4bd62e4-a423-4f25-bff8-b8983383e9c7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 154.94 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "0117ad40-db74-4fc4-b3ef-7178ab2f3104")
 	)
 	(global_label "+3.3V"
 		(shape passive)
@@ -13204,7 +13006,7 @@
 			)
 		)
 	)
-	(global_label "ADC_RESET_N"
+	(hierarchical_label "ADC_RESET_N"
 		(shape passive)
 		(at 542.29 137.16 0)
 		(effects
@@ -13213,18 +13015,7 @@
 			)
 			(justify left)
 		)
-		(uuid "dfe85f62-a623-439b-ade9-47882bebf3d8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 542.29 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "3e28d000-6b45-4054-b913-650837c012ec")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -13292,7 +13083,7 @@
 			)
 		)
 	)
-	(global_label "ADC_DOUT3"
+	(hierarchical_label "ADC_DOUT3"
 		(shape passive)
 		(at 477.52 116.84 0)
 		(effects
@@ -13301,20 +13092,9 @@
 			)
 			(justify left)
 		)
-		(uuid "e2933af5-069d-4eef-b88d-19bd3a1c22b8")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 116.84 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "f0844e8a-8a50-439f-889d-2d5996c18f30")
 	)
-	(global_label "USB_DM"
+	(hierarchical_label "USB_DM"
 		(shape passive)
 		(at 26.67 60.96 180)
 		(effects
@@ -13323,18 +13103,7 @@
 			)
 			(justify right)
 		)
-		(uuid "e37d3637-f5f0-4e61-9a11-a854bc687435")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 26.67 60.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "e4fe9e62-284f-47ff-98c7-f1428dbf4722")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -13556,7 +13325,7 @@
 			)
 		)
 	)
-	(global_label "USB_VBUS"
+	(hierarchical_label "USB_VBUS"
 		(shape passive)
 		(at 123.19 72.39 0)
 		(effects
@@ -13565,18 +13334,7 @@
 			)
 			(justify left)
 		)
-		(uuid "f19b46a3-82a4-5c9e-9575-f599c217457f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 123.19 72.39 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "c753c956-b869-4676-a97e-075b8fe57adf")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -13688,7 +13446,7 @@
 			)
 		)
 	)
-	(global_label "ADC_SYNC_OUT"
+	(hierarchical_label "ADC_SYNC_OUT"
 		(shape passive)
 		(at 477.52 147.32 0)
 		(effects
@@ -13697,18 +13455,7 @@
 			)
 			(justify left)
 		)
-		(uuid "ff0ae2e4-f50f-4e86-b367-79f2755d1f91")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 477.52 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "40a89c7c-5dc0-48fc-9caf-ed850ee1d62f")
 	)
 	(hierarchical_label "BUCK_SYNC"
 		(shape output)
