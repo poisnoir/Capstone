@@ -9,7 +9,7 @@
 		(date "2026-11-23")
 		(rev "0.1")
 		(company "Team 25 | ELEC/COEN 490 | Concordia University")
-		(comment 1 "Engineering draft. Contract v1.0.0.")
+		(comment 1 "Engineering draft. Contract v1.2.0.")
 		(comment 2 "Analog power: MGJ2D151515SC / LT3045EDD-1 / LT3093EMSE, user-approved.")
 		(comment 3 "Artix-7 controller. Open: timing and bypass verification.")
 	)
