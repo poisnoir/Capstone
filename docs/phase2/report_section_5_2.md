@@ -100,9 +100,11 @@ Figure 5.2d follows one sensing channel from the pen connector to the converter.
 At the input, 100 Ω series resistors and Schottky clamps to the ±12 V rails
 protect the amplifier, and 10 µF capacitors block any DC. An INA163
 instrumentation amplifier then provides a gain of 35, and an ADA4940-2
-differential driver adds a further gain of 2, for 70 in total. A small RC
-network filters the signal before it enters the AD7768-4, which samples at
-256 kSPS against a 4.096 V reference. At this gain the strongest tone, at
+differential driver adds a further gain of 2, for 70 in total. A 330 pF
+capacitor across each of the driver's feedback resistors sets the 482 kHz
+anti-aliasing pole described in §5.3. A small RC network then supplies the
+charge the AD7768-4 draws as it samples, at 256 kSPS against a 4.096 V
+reference. At this gain the strongest tone, at
 34 kHz, reaches 3.40 V differential, safely inside the ±4.096 V input range.
 With the selected air-core pen coil, the receiver's noise floor is about 5.3 pT
 at 20 kHz, well below the 26 pT needed for a 150 mm tracking volume.

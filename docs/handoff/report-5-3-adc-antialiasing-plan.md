@@ -1,7 +1,9 @@
 # Plan: Phase 2 report §5.3 "ADC Anti-Aliasing Filter"
 
-**Updated:** 2026-11-29. **Status:** plan; the hardware change (D1) is done, the
-text is not drafted.
+**Updated:** 2026-11-29. **Status:** drafted, cut for page length, in
+`docs/phase2/report_section_5_3.md`. O1 resolved: the INA163 is ≈1.5 MHz at
+G = 35 (datasheet curve). Its 1.3° lag is fixed and calibrated out; the
+INA163 stays for its noise (owner decision). D2 is still open.
 **Source state:** KiCad `hw/brd01-root-signals` at `3d5c3fb` (D1 caps) on top of
 `1a4f4dc` (Ch0 feedback fix).
 
