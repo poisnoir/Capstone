@@ -97,7 +97,7 @@ eight 20–34 kHz tones, and how do we know it is enough?*
 - Optional: a small inset of the RC network cropped from Figure 5.2d, or a
   pointer back to it.
 
-Both figures come from one script, `simulations/aa/aa_filter.py` (to write):
+Both figures come from one new script under simulations/aa/ (to write):
 first-order and amplifier responses plus the image and alias arithmetic used
 above. No KiCad change is needed for the figures.
 
@@ -108,7 +108,7 @@ above. No KiCad change is needed for the figures.
    relative to the 5.3 pT input-referred floor.
 2. Read the chop-envelope attenuation from datasheet Fig. 93 at 512 kHz,
    1.024 MHz and 2.56 MHz. Finish the §2 "level" column.
-3. Write `simulations/aa/aa_filter.py`. Generate Figures 5.3a/5.3b as PNGs.
+3. Write the simulations/aa/ script. Generate Figures 5.3a/5.3b as PNGs.
 4. Get D1–D3 decided. If D1 = add pole: a KiCad change on
    `hw/brd01-root-signals` (4 × 2 C0G, value from the script), ERC/netlist
    gates, and re-render Figure 5.2d.
