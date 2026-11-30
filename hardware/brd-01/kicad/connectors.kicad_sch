@@ -9,7 +9,7 @@
 		(date "2026-11-23")
 		(rev "0.1")
 		(company "Team 25 | ELEC/COEN 490 | Concordia University")
-		(comment 1 "Engineering draft. Contract v1.0.0.")
+		(comment 1 "Engineering draft. Contract v1.2.0.")
 		(comment 2 "Analog power: MGJ2D151515SC / LT3045EDD-1 / LT3093EMSE, user-approved.")
 		(comment 3 "External interfaces. Open: harness and polarity freeze.")
 	)
@@ -2082,17 +2082,6 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "Pico follower | provisional keyed JST GH. Pin 1 is no-connect: BRD-01 does not supply 3V3 to the Pico. Pins 2–6 follow ICD order."
-		(exclude_from_sim no)
-		(at 22 146 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "2538aefd-0310-4517-bc94-82c9f46299fa")
-	)
 	(text "J121 mates with J122 off-board. At the feedthrough bond only XLR J120 pin 1 (SHIELD) and its shell to chassis; J121/J122 pin 1 are live PEN1_P/PEN1_N, never chassis."
 		(exclude_from_sim no)
 		(at 22 127 0)
@@ -2202,17 +2191,6 @@
 			(justify left)
 		)
 		(uuid "eecb7df0-0ee2-4033-bf80-0db76ed07b20")
-	)
-	(text "STOP pull-down is at the Pico. Verify shield termination."
-		(exclude_from_sim no)
-		(at 22 201 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f7b86359-d266-4152-aa5b-64b93583d6fb")
 	)
 	(text "Place ESD arrays at J124. Verify USB shield bonding and power-off behavior."
 		(exclude_from_sim no)
@@ -3017,7 +2995,7 @@
 		)
 		(uuid "ff0c5564-3ced-4d45-a007-79903c772d7a")
 	)
-	(global_label "PEN1_N"
+	(hierarchical_label "PEN1_N"
 		(shape passive)
 		(at 142.24 111.76 180)
 		(effects
@@ -3026,20 +3004,9 @@
 			)
 			(justify right)
 		)
-		(uuid "14f10f02-6ffc-402d-b422-2d7d1a646cd7")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 111.76 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "4af3bd9f-d161-46aa-be5a-f8d2e48d5374")
 	)
-	(global_label "PEN2_N"
+	(hierarchical_label "PEN2_N"
 		(shape passive)
 		(at 127 254 180)
 		(effects
@@ -3048,20 +3015,9 @@
 			)
 			(justify right)
 		)
-		(uuid "22c5a5a0-93e9-4da8-b9a0-58fe5ebf3188")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127 254 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "6ef47d12-8198-4e52-9c63-4d2c5880e6c1")
 	)
-	(global_label "FG5_OUT"
+	(hierarchical_label "FG5_OUT"
 		(shape passive)
 		(at 119.38 63.5 180)
 		(effects
@@ -3070,18 +3026,7 @@
 			)
 			(justify right)
 		)
-		(uuid "2a2f381c-1f25-4a4a-9443-8c04f0853992")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "b51478b4-2d0b-4d65-916b-cff7cf829cbc")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3105,7 +3050,7 @@
 			)
 		)
 	)
-	(global_label "REF_COIL_P"
+	(hierarchical_label "REF_COIL_P"
 		(shape passive)
 		(at 160.02 251.46 180)
 		(effects
@@ -3114,20 +3059,9 @@
 			)
 			(justify right)
 		)
-		(uuid "2ff389fd-ba8f-4495-a051-e6be253cba87")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 251.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "56bac17c-1166-4ec8-9708-f5cda16704c1")
 	)
-	(global_label "FG0_RETURN"
+	(hierarchical_label "FG0_RETURN"
 		(shape passive)
 		(at 54.61 41.91 180)
 		(effects
@@ -3136,18 +3070,7 @@
 			)
 			(justify right)
 		)
-		(uuid "32a49a9a-91bb-4c70-a535-85d2a8afbb0b")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 54.61 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a4478e28-4096-40ef-9ba0-57eeacc5e251")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3171,7 +3094,7 @@
 			)
 		)
 	)
-	(global_label "FG7_OUT"
+	(hierarchical_label "FG7_OUT"
 		(shape passive)
 		(at 246.38 63.5 180)
 		(effects
@@ -3180,18 +3103,7 @@
 			)
 			(justify right)
 		)
-		(uuid "39972bb2-3619-4856-b131-2d3db6c2f4b6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 246.38 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "380073e3-24a8-4e2f-aaa6-5c57defe54a9")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3215,7 +3127,7 @@
 			)
 		)
 	)
-	(global_label "REF_COIL_N"
+	(hierarchical_label "REF_COIL_N"
 		(shape passive)
 		(at 160.02 254 180)
 		(effects
@@ -3224,18 +3136,7 @@
 			)
 			(justify right)
 		)
-		(uuid "4c339b54-0552-434e-934c-f76bbb1e8c44")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 160.02 254 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "1ef1a422-c425-4e76-8dbf-084d6cc1175c")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3259,7 +3160,7 @@
 			)
 		)
 	)
-	(global_label "PEN1_P"
+	(hierarchical_label "PEN1_P"
 		(shape passive)
 		(at 142.24 109.22 180)
 		(effects
@@ -3268,20 +3169,9 @@
 			)
 			(justify right)
 		)
-		(uuid "623cfaca-c312-48cc-99f3-0eadca5966a6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 142.24 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "cc220948-6d45-4808-b6ad-8641e722d3b8")
 	)
-	(global_label "FG3_RETURN"
+	(hierarchical_label "FG3_RETURN"
 		(shape passive)
 		(at 246.38 41.91 180)
 		(effects
@@ -3290,20 +3180,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6937b154-b783-4d2d-84b8-b94bd142416f")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 246.38 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "495bce3e-aad6-435b-9f6e-dde13a78671c")
 	)
-	(global_label "FG5_RETURN"
+	(hierarchical_label "FG5_RETURN"
 		(shape passive)
 		(at 119.38 66.04 180)
 		(effects
@@ -3312,20 +3191,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6e664422-65ad-4c58-9e8b-d64d7a21367c")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a876fcee-d4c3-4d22-90d3-0614bdb14796")
 	)
-	(global_label "FG3_OUT"
+	(hierarchical_label "FG3_OUT"
 		(shape passive)
 		(at 246.38 39.37 180)
 		(effects
@@ -3334,20 +3202,9 @@
 			)
 			(justify right)
 		)
-		(uuid "6e9a590f-2f94-4adb-a7d7-44bd65109d76")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 246.38 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "9011412a-8ad0-4a61-b59a-c92444a3ccd7")
 	)
-	(global_label "FG2_RETURN"
+	(hierarchical_label "FG2_RETURN"
 		(shape passive)
 		(at 182.88 41.91 180)
 		(effects
@@ -3356,20 +3213,9 @@
 			)
 			(justify right)
 		)
-		(uuid "74dc6d6b-c292-4283-a2eb-20e00b0ee806")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "da400d03-bccc-44cf-af10-06527559890b")
 	)
-	(global_label "FG4_RETURN"
+	(hierarchical_label "FG4_RETURN"
 		(shape passive)
 		(at 54.61 66.04 180)
 		(effects
@@ -3378,20 +3224,9 @@
 			)
 			(justify right)
 		)
-		(uuid "7c3b2c76-c071-4a66-82f9-a8afa9864eba")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 54.61 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "6c715f3e-19c0-4f6d-9a34-7fc5e8459645")
 	)
-	(global_label "FG4_OUT"
+	(hierarchical_label "FG4_OUT"
 		(shape passive)
 		(at 54.61 63.5 180)
 		(effects
@@ -3400,20 +3235,9 @@
 			)
 			(justify right)
 		)
-		(uuid "88da43c3-e239-48bb-bba4-5dc9c517d898")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 54.61 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "f11694a1-bf6a-496b-8660-4601410a3044")
 	)
-	(global_label "PEN2_P"
+	(hierarchical_label "PEN2_P"
 		(shape passive)
 		(at 127 251.46 180)
 		(effects
@@ -3422,20 +3246,9 @@
 			)
 			(justify right)
 		)
-		(uuid "9962d1ab-6f49-4c74-ae43-7bb2d57633fa")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 127 251.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "b19daeee-2174-40a8-abf3-ade174a5007d")
 	)
-	(global_label "USB_VBUS"
+	(hierarchical_label "USB_VBUS"
 		(shape passive)
 		(at 262.89 162.56 0)
 		(effects
@@ -3444,20 +3257,9 @@
 			)
 			(justify left)
 		)
-		(uuid "9b018893-f45e-4cc1-893b-a933bd67cfdc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 262.89 162.56 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "559c1daf-59f9-4fac-b503-b2c2117b7ed8")
 	)
-	(global_label "USB_DP"
+	(hierarchical_label "USB_DP"
 		(shape passive)
 		(at 262.89 190.5 0)
 		(effects
@@ -3466,20 +3268,9 @@
 			)
 			(justify left)
 		)
-		(uuid "9fc058a8-4c00-4ee0-ac31-56c6f1b0ec51")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 262.89 190.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "435b8112-d4ca-4fa3-a27a-a3408ec8c9f0")
 	)
-	(global_label "FG6_OUT"
+	(hierarchical_label "FG6_OUT"
 		(shape passive)
 		(at 182.88 63.5 180)
 		(effects
@@ -3488,20 +3279,9 @@
 			)
 			(justify right)
 		)
-		(uuid "acb2a4e3-58d3-4c97-b52a-6d6fb0354c81")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 63.5 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "a5be42f2-478e-49c9-ba1e-3b4bcd3428de")
 	)
-	(global_label "FG7_RETURN"
+	(hierarchical_label "FG7_RETURN"
 		(shape passive)
 		(at 246.38 66.04 180)
 		(effects
@@ -3510,20 +3290,9 @@
 			)
 			(justify right)
 		)
-		(uuid "adfb5a62-c94b-472a-a5de-327c985a5ea9")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 246.38 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "65e6f479-bf4e-4d21-9e48-55edfea2c0e6")
 	)
-	(global_label "FG0_OUT"
+	(hierarchical_label "FG0_OUT"
 		(shape passive)
 		(at 54.61 39.37 180)
 		(effects
@@ -3532,18 +3301,7 @@
 			)
 			(justify right)
 		)
-		(uuid "b079cad4-587a-46e1-aace-f3bd78d3d964")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 54.61 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "ab90fb61-8227-4df7-b40c-a1311e1a810e")
 	)
 	(global_label "GND"
 		(shape passive)
@@ -3567,7 +3325,7 @@
 			)
 		)
 	)
-	(global_label "USB_DM"
+	(hierarchical_label "USB_DM"
 		(shape passive)
 		(at 284.48 179.07 0)
 		(effects
@@ -3576,20 +3334,9 @@
 			)
 			(justify left)
 		)
-		(uuid "bb3ffebb-9b93-427c-8a71-0c28f5b1852e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 179.07 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "b140597c-b321-44f9-bffb-3de619a8cc80")
 	)
-	(global_label "FG2_OUT"
+	(hierarchical_label "FG2_OUT"
 		(shape passive)
 		(at 182.88 39.37 180)
 		(effects
@@ -3598,20 +3345,9 @@
 			)
 			(justify right)
 		)
-		(uuid "c6512be3-609e-4d7f-9a21-fe605df537f5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "97e67166-9523-4f15-9975-9187b2724408")
 	)
-	(global_label "FG1_RETURN"
+	(hierarchical_label "FG1_RETURN"
 		(shape passive)
 		(at 119.38 41.91 180)
 		(effects
@@ -3620,20 +3356,9 @@
 			)
 			(justify right)
 		)
-		(uuid "c8c72f7e-e018-4a4d-a68b-3267d47a5601")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 41.91 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "ef717256-844d-4a87-85e6-6f8cc8274996")
 	)
-	(global_label "FG1_OUT"
+	(hierarchical_label "FG1_OUT"
 		(shape passive)
 		(at 119.38 39.37 180)
 		(effects
@@ -3642,20 +3367,9 @@
 			)
 			(justify right)
 		)
-		(uuid "d622a810-c7aa-43ca-bbbc-1a95423a4c26")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 119.38 39.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "c9765b0c-7886-4fb2-bba2-daa8a2e690fe")
 	)
-	(global_label "FG6_RETURN"
+	(hierarchical_label "FG6_RETURN"
 		(shape passive)
 		(at 182.88 66.04 180)
 		(effects
@@ -3664,18 +3378,7 @@
 			)
 			(justify right)
 		)
-		(uuid "f3c22d53-f017-46ae-847c-1498a0aad03e")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 182.88 66.04 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+		(uuid "de98af59-6a22-4463-a1bf-9e045b840d4d")
 	)
 	(symbol
 		(lib_id "Connector_Generic:Conn_01x02")

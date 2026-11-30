@@ -8552,7 +8552,7 @@
 				)
 			)
 		)
-		(property "Value" "CAA572X7R1E107M670LJ"
+		(property "Value" "22u / 25V X7R"
 			(at 363.22 81.28 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8562,7 +8562,7 @@
 				)
 			)
 		)
-		(property "Footprint" "accubot:TDK_CAA572"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 364.77 97.11 180)
 			(hide yes)
 			(show_name no)
