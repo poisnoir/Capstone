@@ -38,6 +38,8 @@ from collections import OrderedDict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sourcing_brd01 as SRC  # noqa: E402
 SCH = ROOT / "hardware/brd-01/kicad/brd-01.kicad_sch"
 OUT = ROOT / "hardware/bom"
 SYSBOM = OUT / "BOM_SYSTEM-01.xlsx"
@@ -160,6 +162,31 @@ def describe(ref, value, desc):
     return desc
 
 
+def source(l):
+    """Apply the cheapest-source table (sourcing_brd01.py); keep the system-BOM price as baseline."""
+    l["baseline"] = l["price"] if isinstance(l["price"], (int, float)) else ""
+    l["moq"], l["src"] = 1, ""
+    if l["first"].startswith("TP"):
+        return
+    if l["first"] == "PCB1":
+        sup, spn, price, cur, moq, note, url = SRC.PCB
+        l.update(supplier=sup, spn=spn, price=round(price / moq, 2), moq=moq, src=note)
+        return
+    hit = SRC.PARTS.get(l["mpn"]) or SRC.PARTS.get(l["value"]) or SRC.PARTS.get(l["value"].split()[0])
+    if not hit and l["mpn"].startswith("TNPW"):
+        hit = SRC.CATEGORY["R_0p1pct"]
+        l["comments"] = "; ".join(x for x in (l["comments"], "Equivalent 0.1 % 25 ppm thin film; TNPW is the design reference") if x)
+    if not hit:
+        cat = SRC.category(l)
+        hit = SRC.CATEGORY.get(cat) if cat else None
+    if not hit:
+        return
+    sup, spn, price, cur, moq, note, url = hit
+    cad = price * SRC.FX[cur]
+    l.update(supplier=sup, spn=spn, price=round(cad, 4 if cad < 0.1 else 2), moq=moq,
+             src=" ".join(x for x in (note, url) if x))
+
+
 def build():
     flat = kicad_flat()
     sysb = system_bom()
@@ -206,8 +233,12 @@ def build():
                   "price": "TBQ", "footprint": "", "comments": "Re-quote: 6-layer stack per decision #36"})
     for i, l in enumerate(lines, 1):
         l["item"] = i
+        source(l)
         l["ext"] = round(l["price"] * l["qty"], 2) if isinstance(l["price"], (int, float)) and l["type"] != "DNS" else ""
         spares(l)
+        if isinstance(l["order"], int) and l["order"] and l["moq"] > l["order"]:
+            l["order"] = l["moq"]
+            l["src"] = (l["src"] + " | buy raised to supplier minimum").strip(" |")
     return lines, len(flat)
 
 
@@ -243,11 +274,11 @@ def spares(l):
         l["spare"], l["order"] = 0, (0 if l["type"] == "DNS" else "")
         return
     if l["type"] == "PCB":
-        l["spare"], l["order"], l["basis"] = 4, 5, "fab minimum order (5 boards)"
+        l["spare"], l["order"], l["basis"] = 4, 5, "fab minimum order (5 boards); team quote CAD 88"
         return
     cls, q = next((name, qq) for name, qq, test in LOSS if test(l))
     if isinstance(l["price"], (int, float)):
-        c, basis = float(l["price"]), "system BOM price"
+        c, basis = float(l["price"]), "cheapest-source price"
     else:
         c, basis = next(v for p, v in ASSUMED if l["first"].startswith(p)), "assumed class price"
     pstar = (c - SALVAGE) / (SHIPPING + c - SALVAGE)
@@ -262,9 +293,9 @@ def spares(l):
 TEMPLATE_HEAD = ["Item #", "Design Refererence #", "Description", "Value", "QTY", "Unit",
                  "Manufacturer", "Manufacturer Part#", "Package", "Type", "Supplier",
                  "Supplier P/N", "Price", "Ext.price"]
-EXTRA_HEAD = ["Spare QTY (newsboy)", "Order QTY", "Order ext.price", "Footprint", "Comments"]
+EXTRA_HEAD = ["Spare QTY (newsboy)", "Order QTY", "Order ext.price", "Baseline price (system BOM / DigiKey)", "Footprint", "Comments", "Source / note"]
 KEYS = ["item", "refs", "desc", "value", "qty", "unit", "maker", "mpn", "package", "type",
-        "supplier", "spn", "price", "ext", "spare", "order", "oext", "footprint", "comments"]
+        "supplier", "spn", "price", "ext", "spare", "order", "oext", "baseline", "footprint", "comments", "src"]
 
 
 def write(lines, nparts):
@@ -320,10 +351,10 @@ def write(lines, nparts):
         for j, k in enumerate(KEYS, 1):
             c = ws.cell(i, j, l[k])
             c.border = Border(top=thin, bottom=thin, left=thin, right=thin)
-            c.alignment = Alignment(vertical="top", wrap_text=j in (2, 3, 19))
+            c.alignment = Alignment(vertical="top", wrap_text=j in (2, 3, 20, 21))
             if l["type"] == "DNS":
                 c.font = Font(color="808080")
-        for j in (13, 14, 17):
+        for j in (13, 14, 17, 18):
             ws.cell(i, j).number_format = "0.00"
     last = hr + len(lines)
     ws.cell(last + 1, 13, "Total:").font = bold
@@ -333,7 +364,7 @@ def write(lines, nparts):
     for j in (14, 17):
         ws.cell(last + 1, j).number_format = "0.00"
     ws.cell(last + 2, 4, f"Totals cover priced lines only; {tbq} lines are TBQ (to be quoted). "
-                         "Prices in CAD from BOM_SYSTEM-01.xlsx (estimates; re-quote before purchase). "
+                         "Price = cheapest source found 2026-11-29 (LCSC/JLCPCB/distributors), in CAD; re-check before purchase. "
                          "DNS lines are not ordered. Spares: see sheet Spares_newsboy.")
     ws.merge_cells(start_row=last + 2, start_column=4, end_row=last + 2, end_column=14)
     # board summary, as in the template
@@ -353,7 +384,7 @@ def write(lines, nparts):
         ws.cell(r0 + k, 10, len(grp))
     ws.cell(r0 + 4, 4, "DNS (not installed)")
     ws.cell(r0 + 4, 5, sum(l["qty"] for l in lines if l["type"] == "DNS"))
-    widths = [7, 26, 37, 17, 6, 6, 16, 22, 12, 9, 10, 22, 9, 10, 10, 8, 10, 26, 44]
+    widths = [7, 26, 37, 17, 6, 6, 16, 22, 12, 9, 12, 26, 9, 10, 10, 8, 10, 12, 26, 40, 60]
     for j, wdt in enumerate(widths, 1):
         ws.column_dimensions[col(j)].width = wdt
     ws.freeze_panes = ws.cell(hr + 1, 3)
@@ -388,6 +419,52 @@ def write(lines, nparts):
             sp.cell(i, j, l[k])
     for j, wdt in enumerate([7, 30, 22, 6, 6, 7, 9, 9, 60], 1):
         sp.column_dimensions[col(j)].width = wdt
+    # cost summary
+    cs = wb.create_sheet("Cost_summary", 1)
+    base = round(sum(l["baseline"] * l["qty"] for l in lines
+                     if isinstance(l["baseline"], (int, float)) and l["type"] not in ("DNS", "PCB")), 2)
+    same = round(sum(l["ext"] for l in lines if isinstance(l["baseline"], (int, float))
+                     and isinstance(l["ext"], float) and l["type"] not in ("DNS", "PCB")), 2)
+    parts_board = round(sum(l["ext"] for l in lines if isinstance(l["ext"], float) and l["type"] != "PCB"), 2)
+    parts_order = round(sum(l["oext"] for l in lines if isinstance(l["oext"], float) and l["type"] != "PCB"), 2)
+    pcb = next(l for l in lines if l["type"] == "PCB")
+    fg = SRC.FG_BOARDS
+    est = [l["refs"] for l in lines if "est." in str(l.get("src", ""))]
+    rows = [
+        ("BRD-01 cost summary (CAD)", ""),
+        ("", ""),
+        ("Components, one board (cheapest sources)", parts_board),
+        ("Components, order quantity (spares + supplier minimums)", parts_order),
+        ("BRD-01 bare PCB, JLCPCB 6-layer, 5 boards (team quote)", pcb["oext"]),
+        ("Order total, BRD-01 components + 5 PCBs", round(parts_order + pcb["oext"], 2)),
+        ("", ""),
+        ("FG-01 emitter coil PCBs, 10 boards (team quote; separate assembly, not in BRD-01 lines)", fg[2]),
+        ("Order total including FG-01 boards", round(parts_order + pcb["oext"] + fg[2], 2)),
+        ("", ""),
+        ("Comparison: lines that have a system-BOM (DigiKey) price", ""),
+        ("    at system-BOM prices", base),
+        ("    at cheapest-source prices", same),
+        ("    saving", round(base - same, 2)),
+        ("", ""),
+        ("Not included: shipping/duties per supplier (LCSC, JLCPCB, Mouser/DigiKey, Farnell),", ""),
+        ("enclosure, FG-01 connectors/plates, PEN-01, manipulator.", ""),
+        ("FX: 1 USD = 1.425 CAD, 1 EUR = 1.604 CAD (team rates, BOM_SYSTEM-01).", ""),
+        (f"Lines priced from estimates (marked 'est.'): {len(est)}", ""),
+        ("Sourcing table: hardware/bom/sourcing_brd01.py (supplier, P/N, tier, URL per line).", ""),
+        ("Notes: AD7768-4 out of stock at LCSC (fallback DigiKey CAD 49.65); LMH6321MR/NOPB obsolete,", ""),
+        ("MRX/NOPB used; MGJ2D151515SC bought genuine Murata, not the LCSC YLPTEC clone; TNPW 0.1 %", ""),
+        ("resistors replaced by equivalent 0.1 % 25 ppm thin film; CAA572 bought at the 10+ tier.", ""),
+    ]
+    for r, (a, b) in enumerate(rows, 1):
+        cs.cell(r, 1, a)
+        cs.cell(r, 2, b)
+        if isinstance(b, float):
+            cs.cell(r, 2).number_format = "0.00"
+    for r in (1, 6, 9):
+        cs.cell(r, 1).font = bold
+        cs.cell(r, 2).font = bold
+    cs.column_dimensions["A"].width = 92
+    cs.column_dimensions["B"].width = 12
     wb.save(OUT / "BOM_BRD-01.xlsx")
     return total, ototal, tbq
 
@@ -396,6 +473,6 @@ if __name__ == "__main__":
     lines, n = build()
     total, ototal, tbq = write(lines, n)
     sp = sum(l["spare"] for l in lines if isinstance(l["spare"], int) and l["type"] != "PCB")
-    print(f"{n} parts -> {len(lines)} lines; board total CAD {total}; order total with spares CAD {ototal}; "
+    print(f"{n} parts -> {len(lines)} lines; board total CAD {total} (incl. PCB share); order total CAD {ototal} (incl. 5 PCBs); "
           f"{sp} spare parts; {tbq} lines TBQ")
     sys.exit(0)
