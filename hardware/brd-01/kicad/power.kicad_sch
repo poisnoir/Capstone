@@ -8833,6 +8833,17 @@
 		)
 		(uuid "7dca9517-0a88-4b25-85d3-58ee3701cc21")
 	)
+	(text "DRIVER_FAULT_N sheet-pin stub: root sheet pin requires a matching hierarchical label; the arm-latch consumer was removed (#37), so this label terminates at a no-connect."
+		(exclude_from_sim no)
+		(at 66.802 304.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "a1de6f01-4c9b-4c2f-9a0e-37d4f8e2b911")
+	)
 	(text "+/-15V\n"
 		(exclude_from_sim no)
 		(at 149.352 107.696 0)
@@ -9445,12 +9456,6 @@
 		(uuid "f042ab30-7050-46f0-9bcc-4c3e4e237946")
 	)
 	(junction
-		(at 149.86 34.29)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f887b14f-647b-4c49-aa1c-1623fc2fd07a")
-	)
-	(junction
 		(at 81.28 182.88)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -9539,6 +9544,10 @@
 	(no_connect
 		(at 295.91 50.8)
 		(uuid "9b5a8d79-df89-42f3-a3ec-7c282876f912")
+	)
+	(no_connect
+		(at 82.55 316.23)
+		(uuid "9edafb60-7b03-4404-9789-455e3a5e313f")
 	)
 	(no_connect
 		(at 295.91 91.44)
@@ -11654,6 +11663,16 @@
 	)
 	(wire
 		(pts
+			(xy 77.47 316.23) (xy 82.55 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d608ea93-4c50-4b0d-9275-62ca58c7ed73")
+	)
+	(wire
+		(pts
 			(xy 471.17 210.82) (xy 481.33 210.82)
 		)
 		(stroke
@@ -12797,6 +12816,17 @@
 				)
 			)
 		)
+	)
+	(hierarchical_label "DRIVER_FAULT_N"
+		(shape input)
+		(at 77.47 316.23 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "00ca473a-7ad5-4fb1-924a-7378f1f70c91")
 	)
 	(hierarchical_label "BUCK_SYNC"
 		(shape input)
@@ -26731,42 +26761,5 @@
 				)
 			)
 		)
-	)
-
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape input)
-		(at 77.47 316.23 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "00ca473a-7ad5-4fb1-924a-7378f1f70c91")
-	)
-	(text "DRIVER_FAULT_N sheet-pin stub: root sheet pin requires a matching hierarchical label; the arm-latch consumer was removed (#37), so this label terminates at a no-connect."
-		(exclude_from_sim no)
-		(at 66.802 304.8 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "a1de6f01-4c9b-4c2f-9a0e-37d4f8e2b911")
-	)
-	(wire
-		(pts
-			(xy 77.47 316.23) (xy 82.55 316.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d608ea93-4c50-4b0d-9275-62ca58c7ed73")
-	)
-	(no_connect
-		(at 82.55 316.23)
-		(uuid "9edafb60-7b03-4404-9789-455e3a5e313f")
 	)
 )
