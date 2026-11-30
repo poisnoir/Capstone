@@ -218,3 +218,33 @@ entries:
     publish: false
     sha256: "see power_tree_v2.md §8; per-file hashes not pinned"
     regenerate: "download from each vendor; keep the filename"
+
+  - id: REF-15
+    file: "docs/reference/Antialiacing_filters_slyt626.pdf"
+    title: "Baker, Designing an anti-aliasing filter for ADCs in the frequency domain, TI Analog Applications Journal 2Q 2015 (SLYT626)"
+    size: "0.6 MB"
+    needed_for:
+      - "docs/handoff/report-5-3-adc-antialiasing-plan.md"
+      - "Phase 2 report §5.3 (course anti-aliasing reference)"
+    obtain:
+      method: "Texas Instruments literature number SLYT626; also distributed as course material"
+      url: "https://www.ti.com/lit/an/slyt626/slyt626.pdf"
+      local: "<local>/CAPSTONE/docs/reference/Antialiacing_filters_slyt626.pdf"
+    publish: false
+    sha256: "not pinned"
+    regenerate: "download from TI; keep the filename"
+
+  - id: REF-16
+    file: "docs/reference/ina163.pdf"
+    title: "TI INA163 low-noise instrumentation amplifier datasheet"
+    size: "0.5 MB"
+    needed_for:
+      - "docs/handoff/report-5-3-adc-antialiasing-plan.md"
+      - "hardware/brd-01/ receiver gain stage (U104, U106, U107)"
+    obtain:
+      method: "Texas Instruments, part number INA163"
+      url: "https://www.ti.com/lit/ds/symlink/ina163.pdf"
+      local: "<local>/CAPSTONE/docs/reference/ina163.pdf"
+    publish: false
+    sha256: "not pinned"
+    regenerate: "download from TI; keep the filename"
