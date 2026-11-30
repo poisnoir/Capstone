@@ -26,12 +26,12 @@ Paper sizes come from the `(paper …)` header of each sheet; page numbers from
 
 | Sheet file | `(paper …)` | Size W × H (mm) | Page | Block inventory (handoff §4 W3-A…D) |
 |---|---|---|---|---|
-| `hardware/brd-01/kicad/brd-01.kicad_sch` | A4 | 297 × 210 | 1 | hierarchical labels + root sheet pins for the exposed signal nets (§1.1 ruling); no parts to allocate |
-| `hardware/brd-01/kicad/power.kicad_sch` | A1 portrait | 594 × 841 | 2 | recorded `hw/power-redraw` blocks; do not renumber them |
-| `hardware/brd-01/kicad/driver.kicad_sch` | User 841 1320 | 841 × 1320 | 3 | DAC + Filter; 8× Current Loops; Summer + Comparators; E-stop |
-| `hardware/brd-01/kicad/receiver.kicad_sch` | A1 | 841 × 594 | 4 | Input Protection; Front-End Gain; ADC + Ref + Clock |
-| `hardware/brd-01/kicad/fpga.kicad_sch` | A2 | 594 × 420 | 5 | FPGA Power/Decoupling; ADC/DAC Interfaces; Config/USB-UART/Clock; Safety/Pico |
-| `hardware/brd-01/kicad/connectors.kicad_sch` | A3 | 420 × 297 | 6 | FG headers; pen panels + harnesses; reference/Pico headers; USB-C + ESD |
+| `hardware/brd-01/kicad/brd-01.kicad_sch` | A3 | 420 × 297 | 1 | hierarchical labels + root sheet pins for the exposed signal nets (§1.1 ruling); no parts to allocate |
+| `hardware/brd-01/kicad/power.kicad_sch` | A2 | 594 × 420 | 2 | recorded `hw/power-redraw` blocks; do not renumber them |
+| `hardware/brd-01/kicad/driver.kicad_sch` | A1 | 841 × 594 | 3 | DAC + Filter; 8× Current Loops (`driver_channel.kicad_sch`, A3, ×8); Summer + Comparators |
+| `hardware/brd-01/kicad/receiver.kicad_sch` | A2 | 594 × 420 | 4 | Input Protection; Front-End Gain; ADC + Ref + Clock |
+| `hardware/brd-01/kicad/fpga.kicad_sch` | A2 | 594 × 420 | 5 | FPGA Power/Decoupling; ADC/DAC Interfaces; Config/USB-UART/Clock; fault input |
+| `hardware/brd-01/kicad/connectors.kicad_sch` | A3 | 420 × 297 | 6 | FG headers; pen panels + harnesses; reference coil header; USB-C + ESD (no arm header, #37) |
 
 Sheet names, cross-sheet nets and the direction of each boundary are in
 `docs/handoff/brd01_io_handoff.md` §1, §5 and §6; use those, not a guess, for what enters

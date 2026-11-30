@@ -89,7 +89,7 @@ drawing). Power rails remain global power symbols.
 |---|---|---|---|
 | DAC SPI: `DAC_CS`, `DAC_SCLK`, `DAC_SDI`, `DAC_SDO` | FPGA | Driver | DAC80508 excitation |
 | ADC capture: `ADC_DCLK`, `ADC_DOUT0–3`, `ADC_DRDY_N` | Receiver | FPGA | AD7768-4 data |
-| ADC control/clock: `ADC_CS`, `ADC_SCLK`, `ADC_SDI`, `ADC_SDO`, `ADC_RESET_N`, `ADC_START_N`, `ADC_SYNC_IN`, `ADC_SYNC_OUT`, `CLOCK_32M768` | FPGA | Receiver | AD7768-4 SPI configuration, reset/start/sync; `CLOCK_32M768` is the shared XO, also the ADC MCLK (§4) |
+| ADC control/clock: `ADC_CS`, `ADC_SCLK`, `ADC_SDI`, `ADC_SDO`, `ADC_RESET_N`, `ADC_START_N`, `ADC_SYNC_IN`, `ADC_SYNC_OUT`, `CLOCK_32M768` | FPGA | Receiver | AD7768-4 SPI configuration, reset/start/sync; `CLOCK_32M768` is the shared XO, also the ADC MCLK (§5) |
 | `CURRENT_SUM` | Driver | Receiver | current sense to ADC Ch 0 |
 | `FG0–7_OUT` / `FG0–7_RETURN` | Driver | Connectors | FG-01 coils |
 | `PEN1_P/N`, `PEN2_P/N`, `REF_COIL_P/N` | Connectors | Receiver | sensor coils |
@@ -100,13 +100,14 @@ drawing). Power rails remain global power symbols.
 Root layout: FPGA → Driver → Receiver → FPGA loop, Power above, external
 interfaces at Connectors.
 
-**Status:** implemented on `hw/brd01-root-signals` (`d43789d`): every net
+**Status:** implemented on `hw/brd01-root-signals` (`d43789d`, `2f573b8`): every net
 above is a hierarchical label on its two child sheets, a pin on each sheet
 symbol and a labelled wire on the root sheet; none was skipped. Net names gain
 the root prefix (`DAC_CS` → `/DAC_CS`, 45 nets), matching the existing
 `/BUCK_SYNC` and `/DRIVER_FAULT_N`. Connectivity and parts are unchanged
 (2102 pins, 593 nets, 625 parts); ERC 0/0. `USB_VBUS` lands on the `fpga`
-sheet, not `power`. `brd-01.kicad_pcb` still carries the old names until
+sheet, not `power`. `DRIVER_FAULT_N` runs driver → FPGA only; the dead
+power-sheet stub left by #37 was removed. `brd-01.kicad_pcb` still carries the old names until
 Update PCB from Schematic is run.
 
 ---
