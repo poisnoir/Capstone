@@ -1,7 +1,7 @@
 # Handoff: Phase 2 report §5.2 "Hardware Schematic"
 
 **For:** whoever edits the Phase 2 report (Google Doc, §5.2). **Source state:**
-KiCad branch `hw/brd01-root-signals` at `2f573b8` (not merged). **Written:**
+KiCad branch `hw/brd01-root-signals` at `f263a40` (not merged); paste-ready section text in `docs/phase2/report_section_5_2.md`. **Written:**
 2026-11-29.
 
 The report text lives in the team's Google Doc, which is not reachable from the
