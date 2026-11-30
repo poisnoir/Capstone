@@ -58,27 +58,45 @@ USB-C connector.
 
 **[Figure 5.2b]**
 
-*Figure 5.2b: One coil-drive channel (channel 0 shown). The driver sheet
+*Figure 5.2b: Driver sheet. The DAC80508 on the left feeds eight identical
+channel blocks (CH0 to CH7). The current-sense amplifiers and the summer that
+produces CURRENT_SUM sit on the right.*
+
+Figure 5.2b shows how the driver sheet is organised. The DAC80508 on the left
+generates all eight tone commands, and each one feeds its own channel block,
+CH0 to CH7. Every channel is an instance of the same sub-sheet, so a change to
+one channel applies to all eight. To the right of the channel blocks, eight
+difference amplifiers (four dual OPA2192s) each measure the voltage across one
+coil's sense resistor. A single OPA192 summing amplifier then adds these eight
+signals into CURRENT_SUM, the coil-current monitor that goes to ADC channel 0.
+The fault path is just as simple. Each channel's overcurrent output drives an
+open-drain SN74LVC2G07 buffer, and all eight buffers share one line with a
+4.7 kΩ pull-up. If any channel trips, it pulls DRIVER_FAULT_N low at the FPGA.
+A further OPA192 buffers the 7.5 V mid-rail that every channel uses as its
+reference.
+
+**[Figure 5.2c]**
+
+*Figure 5.2c: One coil-drive channel (channel 0 shown). The driver sheet
 contains eight identical copies.*
 
-Figure 5.2b shows one of the eight drive channels. The DAC output first passes
+Figure 5.2c zooms in on one of those channel blocks. The DAC output first passes
 through an LTC1563-2, a fourth-order Butterworth filter set to 60 kHz, which
 removes the DAC's stepped output. An OPA192 error amplifier and an LMH6321
 current buffer then drive the coil, powered directly from the unswitched 15 V
 rail. A 1.00 Ω, 0.1 % sense resistor in series with the coil closes the loop.
 This feedback holds the coil current constant as the coil warms up and its
 inductance drifts, and the per-coil calibration depends on that constancy. A
-TLV3201 comparator on each channel trips at 1.2 times the maximum coil current,
-and the driver sheet combines the eight trip signals onto DRIVER_FAULT_N.
-Channel n carries the tone at 20 + 2n kHz, so the eight channels span 20 to
-34 kHz.
+TLV3201 comparator trips at 1.2 times the maximum coil current, and its output
+feeds the fault buffers on the driver sheet. Channel n carries the tone at
+20 + 2n kHz, so the eight channels span 20 to 34 kHz.
 
-**[Figure 5.2c]**
+**[Figure 5.2d]**
 
-*Figure 5.2c: Receiver, showing the pen 1 channel, the AD7768-4 converter and
+*Figure 5.2d: Receiver, showing the pen 1 channel, the AD7768-4 converter and
 its voltage reference. Pen 2 and the reference coil use identical channels.*
 
-Figure 5.2c follows one sensing channel from the pen connector to the converter.
+Figure 5.2d follows one sensing channel from the pen connector to the converter.
 At the input, 100 Ω series resistors and Schottky clamps to the ±12 V rails
 protect the amplifier, and 10 µF capacitors block any DC. An INA163
 instrumentation amplifier then provides a gain of 35, and an ADA4940-2

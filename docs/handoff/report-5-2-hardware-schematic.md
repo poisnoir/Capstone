@@ -64,8 +64,9 @@ From a checkout of `hw/brd01-root-signals`:
 cd hardware/brd-01/kicad
 kicad-cli sch export pdf -o brd-01.pdf brd-01.kicad_sch
 pdftoppm -r 200 -png -f 1  -l 1  brd-01.pdf fig-5-2a   # root sheet
-pdftoppm -r 200 -png -f 4  -l 4  brd-01.pdf fig-5-2b   # /driver/CH0/
-pdftoppm -r 200 -png -f 12 -l 12 brd-01.pdf fig-5-2c   # /receiver/
+pdftoppm -r 200 -png -f 3  -l 3  brd-01.pdf fig-5-2b   # /driver/ (overview)
+pdftoppm -r 200 -png -f 4  -l 4  brd-01.pdf fig-5-2c   # /driver/CH0/
+pdftoppm -r 200 -png -f 12 -l 12 brd-01.pdf fig-5-2d   # /receiver/ (crop to the pen 1 lane + AD7768-4)
 ```
 
 The page numbers are those of the PDF export at `2f573b8`. Confirm with
