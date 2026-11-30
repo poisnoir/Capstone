@@ -89,13 +89,13 @@ drawing). Power rails remain global power symbols.
 |---|---|---|---|
 | DAC SPI: `DAC_CS`, `DAC_SCLK`, `DAC_SDI`, `DAC_SDO` | FPGA | Driver | DAC80508 excitation |
 | ADC capture: `ADC_DCLK`, `ADC_DOUT0–3`, `ADC_DRDY_N` | Receiver | FPGA | AD7768-4 data |
-| ADC control/clock: `ADC_CS`, `ADC_SCLK`, `ADC_SDI`, `ADC_SDO`, `ADC_RESET_N`, `ADC_START_N`, `ADC_SYNC_IN`, `ADC_SYNC_OUT`, `CLOCK_32M768` | FPGA | Receiver | — |
+| ADC control/clock: `ADC_CS`, `ADC_SCLK`, `ADC_SDI`, `ADC_SDO`, `ADC_RESET_N`, `ADC_START_N`, `ADC_SYNC_IN`, `ADC_SYNC_OUT`, `CLOCK_32M768` | FPGA | Receiver | AD7768-4 SPI configuration, reset/start/sync; `CLOCK_32M768` is the shared XO, also the ADC MCLK (§4) |
 | `CURRENT_SUM` | Driver | Receiver | current sense to ADC Ch 0 |
 | `FG0–7_OUT` / `FG0–7_RETURN` | Driver | Connectors | FG-01 coils |
 | `PEN1_P/N`, `PEN2_P/N`, `REF_COIL_P/N` | Connectors | Receiver | sensor coils |
 | `USB_DP`, `USB_DM`, `USB_VBUS` | Connectors | FPGA/Power | host PC link (ends at the PC, per #37) |
-| `DRIVER_FAULT_N` | Driver | FPGA | — |
-| `BUCK_SYNC` | FPGA | Power | — |
+| `DRIVER_FAULT_N` | Driver | FPGA | driver overcurrent trip into `U4.R1`; the FPGA stops the DDS (field fault only, no arm STOP) |
+| `BUCK_SYNC` | FPGA | Power | 1.024 MHz (32.768 MHz ÷ 32) through 1 nF to `U147` EN/SYNC, the +6V buck (`power_tree_v2.md`) |
 
 Root layout: FPGA → Driver → Receiver → FPGA loop, Power above, external
 interfaces at Connectors.
