@@ -11,6 +11,14 @@ The §7 D2 tone band is locked by decision #33 (2026-11-26): 0.3–4.6 V, centre
 2.45 V, on a 5.0 V rail. The §7 bench checks C1/C5/C6/C7 and the §9
 `TRIP_REF` reconciliation remain open. No rail or value is changed here.
 
+> **Amendment (2026-11-29, decision #37).** BRD-01 no longer has an arm
+> connector: `J123` and the arm latch are deleted, and the Pico is powered and
+> driven by the PC over its own USB. The `J123` rows below (the +3.3V load
+> table, Decisions D4, "Schematic changes this implies" and §9) are historical;
+> D4 is moot because there is no pin to leave unconnected. Rails and values are
+> unaffected. The "Pico" share of the FPGA I/O row no longer exists; the ~10 mA
+> estimate is kept as margin.
+
 Each number is tagged:
 
 - **[DS]**: read from the manufacturer datasheet (revision given in §8).
