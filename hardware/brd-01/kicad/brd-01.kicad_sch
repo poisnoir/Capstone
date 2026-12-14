@@ -59,7 +59,7 @@
 		)
 		(uuid "9d4e8910-9da7-4fc3-85aa-15aa705f935d")
 	)
-	(text "Signal path: FPGA -> DAC SPI -> Driver -> FG-01 coils | pen + reference coils -> Receiver -> ADC bus -> FPGA -> USB-C J124 -> host PC (#37). No arm link on this board."
+	(text "Signal path: FPGA -> DAC SPI -> Driver -> FG-01 coils | pen + reference coils -> Receiver -> ADC bus -> FPGA -> USB-C J612 -> host PC (#37). No arm link on this board."
 		(exclude_from_sim no)
 		(at 50.8 222.25 0)
 		(effects
@@ -114,7 +114,7 @@
 		)
 		(uuid "58e22528-1164-4fe1-9fa1-33df27ad4276")
 	)
-	(text "USB-C J124 -> host PC (pose stream)"
+	(text "USB-C J612 -> host PC (pose stream)"
 		(exclude_from_sim no)
 		(at 106.68 203.2 0)
 		(effects

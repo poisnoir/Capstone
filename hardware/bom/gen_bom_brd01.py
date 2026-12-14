@@ -16,7 +16,7 @@ invented. Prices not in the system BOM are left "TBQ" (to be quoted).
 
 Decision #35: the Ch3 reference front end is DNP on the first build. Those parts
 are listed on separate "DNS" lines (CH3_DNP below, derived from netlist
-connectivity to REF_COIL / U107 / U108B / AIN3).
+connectivity to REF_COIL / U408 / U407B / AIN3).
 
 Redundancy: spare quantities follow the newsboy model of the course lecture
 "Materials procurement" (COEN/ELEC 390, REF-10): QTY stays the per-board count
@@ -44,10 +44,10 @@ SCH = ROOT / "hardware/brd-01/kicad/brd-01.kicad_sch"
 OUT = ROOT / "hardware/bom"
 SYSBOM = OUT / "BOM_SYSTEM-01.xlsx"
 
-CH3_DNP = {"C138", "C139", "C560", "C561", "C562", "C563", "C564", "C565",
-           "C566", "D530", "D531", "D532", "D533", "R560", "R561", "R562",
-           "R563", "R564", "R568", "R569", "R570", "R571", "R572", "R573",
-           "U107"}
+CH3_DNP = {"C445", "C449", "C443", "C444", "C447", "C448", "C435", "C439",
+           "C437", "D410", "D411", "D412", "D413", "R427", "R429", "R430",
+           "R431", "R432", "R433", "R442", "R434", "R441", "R435", "R436",
+           "U408"}
 
 # manufacturer by part-number prefix (brand identification only)
 MAKERS = [
@@ -156,7 +156,7 @@ def describe(ref, value, desc):
         return "Chip resistor, " + ", ".join(x for x in (parts[0] + " Ω", tol, pwr) if x)
     if p == "C" and not re.match(r"[A-Z]{3}", value):
         v = value.replace(" /", ",")
-        diel = " C0G" if ref in {f"C{i}" for i in range(132, 140)} else ""
+        diel = " C0G" if ref in ['C421', 'C429', 'C434', 'C442', 'C445', 'C446', 'C449', 'C450'] else ""
         return f"Ceramic capacitor, {v}{diel}"
     if p == "TP":
         return "Test point (copper pad, no part)"
@@ -219,7 +219,7 @@ def build():
             comments.append("DNS: Ch3 reference front end, first build (decision #35)")
         if off:
             comments.append("Off-board panel/harness part")
-        if first.startswith("U107") is False and "U108" in refs:
+        if first.startswith("U408") is False and "U407" in refs:
             comments.append("Dual: half A = Ch2, half B = Ch3; fitted")
         if not part and first[0] in "RC":
             comments.append("Select at order: value and footprint per schematic")
