@@ -1,5 +1,7 @@
 # BRD-01 power review
 
+> Historical revision. See the [150 mA design record](brd01_150mA.md) for current component values, wiring and qualification limits.
+
 > **150 mA RMS revision, 2026-12-14.** The [current electrical design](brd01_150mA.md) supersedes earlier midpoint, SET, bypass, filter and operating-point values below. Critical changes remain proposals.
 
 [Translate the original identifiers to the current schematic](../../hardware/brd-01/kicad/reference-map.csv).

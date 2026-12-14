@@ -1,5 +1,7 @@
 # BRD-01 BOM-to-CAD ledger
 
+> Historical revision. See the [150 mA design record](../../../docs/phase2/brd01_150mA.md) for current component values, wiring and qualification limits.
+
 **Scope:** [SYSTEM-01](../../bom/BOM_SYSTEM-01.xlsx) Rev 0.06, sheet **BOM**
 (Excel row numbers below); [ADC-01](../../bom/BOM_ADC-01.xlsx), sheet
 `BOM_ADC-01`, rows 9–11 and note row 13; [PEN-ANA-01](../../bom/BOM_PEN-ANA-01.xlsx),

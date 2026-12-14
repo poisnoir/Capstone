@@ -59,7 +59,7 @@ def midpoint():
 
 def input_filter():
     for u,l,cin,rd,cd in [('U201','L202','C203','R201','C204'),('U204','L204','C212','R205','C213')]:
-        assert net(l,1)=='+6V' and net(l,2)==net(cin,1)==net(rd,1)==net(u,15)==net(u,16)
+        assert net(l,1)=='+6V23' and net(l,2)==net(cin,1)==net(rd,1)==net(u,15)==net(u,16)
         assert net(rd,2)==net(cd,1) and net(cd,2)==net(cin,2)=='GND'
         assert (value(cin),value(rd),value(cd))==('22u','0.22','100u')
         assert pins[l,'1']['Value'].endswith(' 1u')
@@ -72,10 +72,11 @@ def input_filter():
 
 
 def tones():
-    print('kHz,coil path Vpeak,DAC Vpeak with ZOH,margin V,proposed 1.58k DAC Vpeak')
+    print('channel,Hz,path_Vpk,DAC_Vpk,margin_V,estimated_peak_counts,default_peak_counts')
+    rows=[]
     for i in range(8):
         prefix=str(7+i)
-        for part,expected in [('R03','1.00'),('R09','10k'),('R10','10k'),('R11','1.40k'),
+        for part,expected in [('R03','1.00'),('R09','10k'),('R10','10k'),('R11','1.58k'),
                               ('R13','10M'),('R14','330k'),('C01','22u'),('C02','1u'),
                               ('C06','100n'),('C07','150p')]:
             assert value(part[0]+prefix+part[1:])==expected
@@ -83,14 +84,43 @@ def tones():
         s=2j*pi*f
         z=3.9+s*79e-6+1/(s*22e-6)
         a=1/(1/1e7+1/(330000+1/(s*150e-12)))/(10000+1/(s*100e-9))
-        k=1400/(11400+1/(s*1e-6))
+        k=1580/(11580+1/(s*1e-6))
         peak=.150*sqrt(2)
         dac=peak*abs((z+a)/(1+a)/k)*sqrt(1+(f/59950)**8)
         x=pi*f/(32768000/164)
         dac*=x/sin(x)
-        alternative=dac*abs(k/(1580/(11580+1/(s*1e-6))))
-        print(f'{f/1000:.0f},{peak*abs(z):.3f},{dac:.6f},{2.15-dac:.4f},{alternative:.4f}')
+        # 16-bit DAC, 0–5 V range. No uncalibrated nonzero startup command.
+        count=int(dac*65536/5)
+        assert 3933 <= 32113-count <= 32113+count <= 60293
+        rows.append([i,f,round(peak*abs(z),5),round(dac,6),round(2.15-dac,6),count,0])
+        print(*rows[-1],sep=',')
         assert dac < 2.15
+    return rows
+
+
+def power_checks():
+    assert value('R209')=='52.3k' and value('R216')=='10.0k'
+    assert value('R204')=='1.50k' and value('R207')=='19.6k'
+    assert value('R444')=='47' and value('R402')=='22'
+    assert value('C403')=='1u' and value('C404')=='1u'
+    low=.99*(1+5.23*.999/1.001)
+    high=1.01*(1+5.23*1.001/.999)
+    assert 6 < low < high < 7
+    print(f'U207 {low:.4f} to {high:.4f} V before ripple and losses')
+    assert 4.63*1.02*1.015 < 4.875
+    # Engineering screen only. The supervisor delay is specified at 10% overdrive.
+    # Allow 20% C, 1% R and 3 ohms for the switch. Bound operation down to 1.65 V.
+    from math import exp
+    trip=4.63*.98
+    tau=(69*1.01+3)*2e-6*1.2
+    assert 4.10/(22*.99)<.2
+    for slew in (1,2,5,10):
+        t=(trip-1.65)/(slew*1000)
+        remaining=4.1*exp(-max(0,t-51e-6)/tau)
+        print(f'Linear fall {slew} V/ms, REF at 1.65 V supply: {remaining:.4f} V')
+        if slew<=5:
+            assert remaining < .3
+
 
 
 if __name__=='__main__':
@@ -98,4 +128,11 @@ if __name__=='__main__':
         raise SystemExit('Run without -O')
     midpoint()
     input_filter()
-    tones()
+    power_checks()
+    rows=tones()
+    import sys
+    if '--write' in sys.argv:
+        with (ROOT/'hardware/brd-01/kicad/dds-operating-points.csv').open('w', newline='') as f:
+            writer=csv.writer(f,lineterminator='\n')
+            writer.writerow(['channel','Hz','path_Vpk','DAC_Vpk','margin_V','estimated_peak_counts','default_peak_counts'])
+            writer.writerows(rows)

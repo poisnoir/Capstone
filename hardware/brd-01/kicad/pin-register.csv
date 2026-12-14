@@ -145,29 +145,29 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,C222,100n / 50V,2,,passive,GND,,
 /power/,C223,100n / 50V,1,,passive,+15V_FUSED,,
 /power/,C223,100n / 50V,2,,passive,GND,,
-/power/,C224,18p C0G,1,,passive,+6V,,
+/power/,C224,18p C0G,1,,passive,+6V23,,
 /power/,C224,18p C0G,2,,passive,Net-(U207-FB),,
-/power/,C225,22u / 25V X7R,1,,passive,+6V,,
+/power/,C225,22u / 25V X7R,1,,passive,+6V23,,
 /power/,C225,22u / 25V X7R,2,,passive,GND,,
-/power/,C226,22u / 25V X7R,1,,passive,+6V,,
+/power/,C226,22u / 25V X7R,1,,passive,+6V23,,
 /power/,C226,22u / 25V X7R,2,,passive,GND,,
-/power/,C227,22u / 25V X7R,1,,passive,+6V,,
+/power/,C227,22u / 25V X7R,1,,passive,+6V23,,
 /power/,C227,22u / 25V X7R,2,,passive,GND,,
-/power/,C228,1u / 16V,1,,passive,+6V,,
+/power/,C228,1u / 16V,1,,passive,+6V23,,
 /power/,C228,1u / 16V,2,,passive,GND,,
-/power/,C229,10u / 25V,1,,passive,+6V,,
+/power/,C229,10u / 25V,1,,passive,+6V23,,
 /power/,C229,10u / 25V,2,,passive,GND,,
-/power/,C230,100n,1,,passive,+6V,,
+/power/,C230,100n,1,,passive,+6V23,,
 /power/,C230,100n,2,,passive,GND,,
-/power/,C231,10u / 25V,1,,passive,+6V,,
+/power/,C231,10u / 25V,1,,passive,+6V23,,
 /power/,C231,10u / 25V,2,,passive,GND,,
-/power/,C232,100n,1,,passive,+6V,,
+/power/,C232,100n,1,,passive,+6V23,,
 /power/,C232,100n,2,,passive,GND,,
 /power/,C233,22u / 25V X7R,1,,passive,+1V8_FPGA,,
 /power/,C233,22u / 25V X7R,2,,passive,GND,,
-/power/,C234,10u / 25V X7R,1,,passive,+6V,,
+/power/,C234,10u / 25V X7R,1,,passive,+6V23,,
 /power/,C234,10u / 25V X7R,2,,passive,GND,,
-/power/,C235,100n / 25V X7R,1,,passive,+6V,,
+/power/,C235,100n / 25V X7R,1,,passive,+6V23,,
 /power/,C235,100n / 25V X7R,2,,passive,GND,,
 /power/,C236,3.3n,1,,passive,Net-(U206-SS/TR),,
 /power/,C236,3.3n,2,,passive,GND,,
@@ -237,14 +237,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/,C322,100n,2,,passive,GND,,
 /driver/,C323,100n,1,,passive,-12VA,,
 /driver/,C323,100n,2,,passive,GND,,
-/receiver/,C401,100n,1,,passive,+12VA,,
-/receiver/,C401,100n,2,,passive,GND,,
-/receiver/,C402,100n,1,,passive,Net-(U401-VOUT),,
-/receiver/,C402,100n,2,,passive,GND,,
-/receiver/,C403,1u,1,,passive,Net-(D401-A),,"Table 10, REF1+ local bypass https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf"
-/receiver/,C403,1u,2,,passive,GND,,"Table 10, REF1+ local bypass https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf"
-/receiver/,C404,10u,1,,passive,Net-(D401-A),,
-/receiver/,C404,10u,2,,passive,GND,,
+/receiver/,C401,1u,1,,passive,+5VA,,ADR4540 Rev G page 35
+/receiver/,C401,1u,2,,passive,GND,,ADR4540 Rev G page 35
+/receiver/,C402,1u,1,,passive,Net-(U401-VOUT),,ADR4540 Rev G page 35
+/receiver/,C402,1u,2,,passive,GND,,ADR4540 Rev G page 35
+/receiver/,C403,1u,1,,passive,/receiver/ADC_REF,,"AD7768-4 Table 10, local REF1+ bypass"
+/receiver/,C403,1u,2,,passive,GND,,"AD7768-4 Table 10, local REF1+ bypass"
+/receiver/,C404,1u,1,,passive,/receiver/ADC_REF,,"AD7768-4 Table 10, local REF2+ bypass"
+/receiver/,C404,1u,2,,passive,GND,,"AD7768-4 Table 10, local REF2+ bypass"
 /receiver/,C405,100n,1,,passive,GND,,
 /receiver/,C405,100n,2,,passive,+3.3V,,
 /receiver/,C406,100n,1,,passive,GND,,
@@ -337,6 +337,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,C449,330p,2,,passive,Net-(U407B--IN2),,
 /receiver/,C450,330p,1,,passive,Net-(U405A--IN1),,
 /receiver/,C450,330p,2,,passive,/receiver/FDA0_OUT_P,,
+/receiver/,C451,100n,1,,passive,+5VA,,Local supply bypass
+/receiver/,C451,100n,2,,passive,GND,,Local supply bypass
+/receiver/,C452,100n,1,,passive,+5VA,,Local supply bypass
+/receiver/,C452,100n,2,,passive,GND,,Local supply bypass
+/receiver/,C453,100n,1,,passive,+5VA,,Local supply bypass
+/receiver/,C453,100n,2,,passive,GND,,Local supply bypass
+/receiver/,C454,100n,1,,passive,+5VA,,Local supply bypass
+/receiver/,C454,100n,2,,passive,GND,,Local supply bypass
 /fpga/,C501,47p,1,,passive,Net-(U501-USBDM),,
 /fpga/,C501,47p,2,,passive,GND,,
 /fpga/,C502,47p,1,,passive,Net-(U501-USBDP),,
@@ -508,7 +516,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,D202,BZX38450-C12X,1,K_1,passive,Net-(D202-K),https://assets.nexperia.com/documents/data-sheet/BZX38450_SER.pdf,Manufacturer drawing and ratings
 /power/,D202,BZX38450-C12X,2,A_2,passive,Net-(D202-A),https://assets.nexperia.com/documents/data-sheet/BZX38450_SER.pdf,Manufacturer drawing and ratings
 /receiver/,D401,"BAS70H,115",1,K_1,passive,+5VA,https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
-/receiver/,D401,"BAS70H,115",2,A_2,passive,Net-(D401-A),https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
+/receiver/,D401,"BAS70H,115",2,A_2,passive,/receiver/ADC_REF,https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
 /receiver/,D402,"BAS70H,115",1,K_1,passive,+12VA,https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
 /receiver/,D402,"BAS70H,115",2,A_2,passive,Net-(D402-A),https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
 /receiver/,D403,"BAS70H,115",1,K_1,passive,Net-(D402-A),https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
@@ -541,6 +549,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /connectors/,D602,TPD2EUSB30DRTR,3,GND_3,passive,GND,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf,Manufacturer drawing and ratings
 /power/,F201,0031.8201,1,,passive,Net-(F201-Pad1),https://www.schurter.com/en/datasheet/typ_ogn.pdf,Manufacturer drawing and ratings
 /power/,F201,0031.8201,2,,passive,Net-(F201-Pad2),https://www.schurter.com/en/datasheet/typ_ogn.pdf,Manufacturer drawing and ratings
+/power/,F202,T1.6A,1,,passive,+15V_FUSED,https://www.bourns.com/docs/product-datasheets/sf-1206sa-w.pdf,TMR 6WI recommended input fuse
+/power/,F202,T1.6A,2,,passive,Net-(U203-+VIN),https://www.bourns.com/docs/product-datasheets/sf-1206sa-w.pdf,TMR 6WI recommended input fuse
 /power/,J201,PJ-079BH,1,,passive,Net-(F201-Pad1),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
 /power/,J201,PJ-079BH,2,,passive,Net-(J201-Pad2),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
 /power/,J201,PJ-079BH,3,,passive+no_connect,unconnected-(J201-Pad3),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
@@ -614,11 +624,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,L201,7448225007,2,2_2,passive,Net-(J201-Pad2),https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
 /power/,L201,7448225007,3,3_3,passive,GND,https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
 /power/,L201,7448225007,4,4_4,passive,/power/CMC_POS,https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
-/power/,L202,XFL4020-102MEC 1u,1,1_1,passive,+6V,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
+/power/,L202,XFL4020-102MEC 1u,1,1_1,passive,+6V23,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L202,XFL4020-102MEC 1u,2,2_2,passive,Net-(U201-EN),https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L203,7447714047,1,1_1,passive,Net-(D202-K),https://www.we-online.com/components/products/datasheet/7447714047.pdf,Manufacturer drawing and ratings
 /power/,L203,7447714047,2,2_2,passive,+15V_FUSED,https://www.we-online.com/components/products/datasheet/7447714047.pdf,Manufacturer drawing and ratings
-/power/,L204,XFL4020-102MEC 1u,1,1_1,passive,+6V,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
+/power/,L204,XFL4020-102MEC 1u,1,1_1,passive,+6V23,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L204,XFL4020-102MEC 1u,2,2_2,passive,Net-(U204-EN),https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L205,XFL4020-222MEC,1,1_1,passive,Net-(L205-Pad1),https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L205,XFL4020-222MEC,2,2_2,passive,+1V0_FPGA,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
@@ -649,8 +659,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,R1009,10k,2,,passive,Net-(U1002-IN+),,
 /driver/CH3/,R1010,10k,1,,passive,/driver/CH3/SENSE_AC_IN,,
 /driver/CH3/,R1010,10k,2,,passive,Net-(U1002-IN-),,
-/driver/CH3/,R1011,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH3/,R1011,1.40k,2,,passive,Net-(U1002-IN+),,
+/driver/CH3/,R1011,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH3/,R1011,1.58k 0.1%,2,,passive,Net-(U1002-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH3/,R1012,15k,1,,passive,Net-(U1002-OUT),,
 /driver/CH3/,R1012,15k,2,,passive,Net-(U1003-VIN),,
 /driver/CH3/,R1013,10M,1,,passive,Net-(U1002-IN-),,
@@ -681,8 +691,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,R1109,10k,2,,passive,Net-(U1102-IN+),,
 /driver/CH4/,R1110,10k,1,,passive,/driver/CH4/SENSE_AC_IN,,
 /driver/CH4/,R1110,10k,2,,passive,Net-(U1102-IN-),,
-/driver/CH4/,R1111,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH4/,R1111,1.40k,2,,passive,Net-(U1102-IN+),,
+/driver/CH4/,R1111,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH4/,R1111,1.58k 0.1%,2,,passive,Net-(U1102-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH4/,R1112,15k,1,,passive,Net-(U1102-OUT),,
 /driver/CH4/,R1112,15k,2,,passive,Net-(U1103-VIN),,
 /driver/CH4/,R1113,10M,1,,passive,Net-(U1102-IN-),,
@@ -713,8 +723,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,R1209,10k,2,,passive,Net-(U1202-IN+),,
 /driver/CH5/,R1210,10k,1,,passive,/driver/CH5/SENSE_AC_IN,,
 /driver/CH5/,R1210,10k,2,,passive,Net-(U1202-IN-),,
-/driver/CH5/,R1211,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH5/,R1211,1.40k,2,,passive,Net-(U1202-IN+),,
+/driver/CH5/,R1211,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH5/,R1211,1.58k 0.1%,2,,passive,Net-(U1202-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH5/,R1212,15k,1,,passive,Net-(U1202-OUT),,
 /driver/CH5/,R1212,15k,2,,passive,Net-(U1203-VIN),,
 /driver/CH5/,R1213,10M,1,,passive,Net-(U1202-IN-),,
@@ -745,8 +755,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,R1309,10k,2,,passive,Net-(U1302-IN+),,
 /driver/CH6/,R1310,10k,1,,passive,/driver/CH6/SENSE_AC_IN,,
 /driver/CH6/,R1310,10k,2,,passive,Net-(U1302-IN-),,
-/driver/CH6/,R1311,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH6/,R1311,1.40k,2,,passive,Net-(U1302-IN+),,
+/driver/CH6/,R1311,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH6/,R1311,1.58k 0.1%,2,,passive,Net-(U1302-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH6/,R1312,15k,1,,passive,Net-(U1302-OUT),,
 /driver/CH6/,R1312,15k,2,,passive,Net-(U1303-VIN),,
 /driver/CH6/,R1313,10M,1,,passive,Net-(U1302-IN-),,
@@ -777,8 +787,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,R1409,10k,2,,passive,Net-(U1402-IN+),,
 /driver/CH7/,R1410,10k,1,,passive,/driver/CH7/SENSE_AC_IN,,
 /driver/CH7/,R1410,10k,2,,passive,Net-(U1402-IN-),,
-/driver/CH7/,R1411,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH7/,R1411,1.40k,2,,passive,Net-(U1402-IN+),,
+/driver/CH7/,R1411,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH7/,R1411,1.58k 0.1%,2,,passive,Net-(U1402-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH7/,R1412,15k,1,,passive,Net-(U1402-OUT),,
 /driver/CH7/,R1412,15k,2,,passive,Net-(U1403-VIN),,
 /driver/CH7/,R1413,10M,1,,passive,Net-(U1402-IN-),,
@@ -795,21 +805,21 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,R202,10k,2,,passive,GND,,
 /power/,R203,120k 0.1%,1,,passive,Net-(U202-SET),,SET current and output voltage https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf
 /power/,R203,120k 0.1%,2,,passive,GND,,SET current and output voltage https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf
-/power/,R204,750,1,,passive,Net-(U202-ILIM),,
-/power/,R204,750,2,,passive,GND,,
+/power/,R204,1.50k 0.1%,1,,passive,Net-(U202-ILIM),,"LT3045-1 programmable limit, 100 mA"
+/power/,R204,1.50k 0.1%,2,,passive,GND,,"LT3045-1 programmable limit, 100 mA"
 /power/,R205,0.22,1,,passive,Net-(U204-EN),,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,R205,0.22,2,,passive,Net-(C213-Pad1),,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,R206,120k 0.1%,1,,passive,GND,,SET current and output voltage https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf
 /power/,R206,120k 0.1%,2,,passive,Net-(U205-SET),,SET current and output voltage https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf
-/power/,R207,7.5k,1,,passive,Net-(U205-ILIM),,
-/power/,R207,7.5k,2,,passive,GND,,
+/power/,R207,19.6k 0.1%,1,,passive,Net-(U205-ILIM),,"LT3093 programmable limit, 99.5 mA"
+/power/,R207,19.6k 0.1%,2,,passive,GND,,"LT3093 programmable limit, 99.5 mA"
 /power/,R208,1.00M,1,,passive,+15V_FUSED,,
 /power/,R208,1.00M,2,,passive,Net-(U207-EN/SYNC),,
-/power/,R209,49.9k 0.1%,1,,passive,+6V,,
-/power/,R209,49.9k 0.1%,2,,passive,Net-(U207-FB),,
-/power/,R210,100k,1,,passive,+6V,,
+/power/,R209,52.3k 0.1%,1,,passive,+6V23,,"TPSM63604 feedback equation, 6.23 V"
+/power/,R209,52.3k 0.1%,2,,passive,Net-(U207-FB),,"TPSM63604 feedback equation, 6.23 V"
+/power/,R210,100k,1,,passive,+6V23,,
 /power/,R210,100k,2,,passive,/power/PG_1V0,,
-/power/,R211,100k,1,,passive,+6V,,
+/power/,R211,100k,1,,passive,+6V23,,
 /power/,R211,100k,2,,passive,/power/PG_1V8,,
 /power/,R212,61.9k 0.1%,1,,passive,+3.3V,,
 /power/,R212,61.9k 0.1%,2,,passive,Net-(U206-FB),,
@@ -818,7 +828,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,R214,13.0k 1%,1,,passive,Net-(U207-RT),,
 /power/,R214,13.0k 1%,2,,passive,GND,,
 /power/,R215,100k,1,,passive,/power/PG_6V,,
-/power/,R215,100k,2,,passive,+6V,,
+/power/,R215,100k,2,,passive,+6V23,,
 /power/,R216,10.0k 0.1%,1,,passive,Net-(U207-FB),,
 /power/,R216,10.0k 0.1%,2,,passive,GND,,
 /power/,R217,4.99k 0.1%,1,,passive,+1V0_FPGA,,
@@ -929,8 +939,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/,R348,10k 0.1%,2,,passive,Net-(U311B-INB-),,
 /receiver/,R401,10k,1,,passive,+3.3V,,
 /receiver/,R401,10k,2,,passive,Net-(U403-FILTER/GPIO4),,
-/receiver/,R402,10,1,,passive,Net-(D401-A),,
-/receiver/,R402,10,2,,passive,Net-(U402-IN-),,
+/receiver/,R402,22,1,,passive,Net-(U410-COM),,"TS5A3159 section 6.1, 4.10 V / 21.78 ohm = 188 mA"
+/receiver/,R402,22,2,,passive,/receiver/ADC_REF,,"TS5A3159 section 6.1, 4.10 V / 21.78 ohm = 188 mA"
 /receiver/,R403,33,1,,passive,/CLOCK_32M768,,
 /receiver/,R403,33,2,,passive,Net-(U403-XTAL2/MCLK),,
 /receiver/,R404,10k,1,,passive,Net-(U403-DIN),,
@@ -1013,6 +1023,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,R442,499,2,,passive,Net-(U407B--IN2),,
 /receiver/,R443,1k,1,,passive,Net-(U405A--IN1),,
 /receiver/,R443,1k,2,,passive,/receiver/FDA0_OUT_P,,
+/receiver/,R444,47,1,,passive,Net-(U410-NC),,"Discharge path, pulse rated"
+/receiver/,R444,47,2,,passive,GND,,"Discharge path, pulse rated"
 /fpga/,R501,27,1,,passive,/USB_DM,,
 /fpga/,R501,27,2,,passive,Net-(U501-USBDM),,
 /fpga/,R502,27,1,,passive,/USB_DP,,
@@ -1097,8 +1109,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,R709,10k,2,,passive,Net-(U702-IN+),,
 /driver/CH0/,R710,10k,1,,passive,/driver/CH0/SENSE_AC_IN,,
 /driver/CH0/,R710,10k,2,,passive,Net-(U702-IN-),,
-/driver/CH0/,R711,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH0/,R711,1.40k,2,,passive,Net-(U702-IN+),,
+/driver/CH0/,R711,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH0/,R711,1.58k 0.1%,2,,passive,Net-(U702-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH0/,R712,15k,1,,passive,Net-(U702-OUT),,
 /driver/CH0/,R712,15k,2,,passive,Net-(U703-VIN),,
 /driver/CH0/,R713,10M,1,,passive,Net-(U702-IN-),,
@@ -1129,8 +1141,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,R809,10k,2,,passive,Net-(U802-IN+),,
 /driver/CH1/,R810,10k,1,,passive,/driver/CH1/SENSE_AC_IN,,
 /driver/CH1/,R810,10k,2,,passive,Net-(U802-IN-),,
-/driver/CH1/,R811,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH1/,R811,1.40k,2,,passive,Net-(U802-IN+),,
+/driver/CH1/,R811,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH1/,R811,1.58k 0.1%,2,,passive,Net-(U802-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH1/,R812,15k,1,,passive,Net-(U802-OUT),,
 /driver/CH1/,R812,15k,2,,passive,Net-(U803-VIN),,
 /driver/CH1/,R813,10M,1,,passive,Net-(U802-IN-),,
@@ -1161,8 +1173,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,R909,10k,2,,passive,Net-(U902-IN+),,
 /driver/CH2/,R910,10k,1,,passive,/driver/CH2/SENSE_AC_IN,,
 /driver/CH2/,R910,10k,2,,passive,Net-(U902-IN-),,
-/driver/CH2/,R911,1.40k,1,,passive,/driver/BUFFER_VMID,,
-/driver/CH2/,R911,1.40k,2,,passive,Net-(U902-IN+),,
+/driver/CH2/,R911,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
+/driver/CH2/,R911,1.58k 0.1%,2,,passive,Net-(U902-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH2/,R912,15k,1,,passive,Net-(U902-OUT),,
 /driver/CH2/,R912,15k,2,,passive,Net-(U903-VIN),,
 /driver/CH2/,R913,10M,1,,passive,Net-(U902-IN-),,
@@ -1409,11 +1421,13 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,U202,LT3045EDD-1#TRPBF,7,PGFB_7,input,+15V,https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf,"Pin functions p. 13, ILIM p. 28"
 /power/,U202,LT3045EDD-1#TRPBF,8,SET_8,passive,Net-(U202-SET),https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf,"Pin functions p. 13, ILIM p. 28"
 /power/,U202,LT3045EDD-1#TRPBF,9,GND_9,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf,"Pin functions p. 13, ILIM p. 28"
-/power/,U203,MGJ2D151515SC,1,+VIN_1,power_in,+15V_FUSED,https://www.mouser.com/datasheet/2/281/1/kdc_mgj2-2941063.pdf,Selection guide and absolute maximum ratings
-/power/,U203,MGJ2D151515SC,2,-VIN_2,power_in,GND,https://www.mouser.com/datasheet/2/281/1/kdc_mgj2-2941063.pdf,Selection guide and absolute maximum ratings
-/power/,U203,MGJ2D151515SC,5,-VOUT_5,power_out,-15V,https://www.mouser.com/datasheet/2/281/1/kdc_mgj2-2941063.pdf,Selection guide and absolute maximum ratings
-/power/,U203,MGJ2D151515SC,6,COM_6,power_out,GND,https://www.mouser.com/datasheet/2/281/1/kdc_mgj2-2941063.pdf,Selection guide and absolute maximum ratings
-/power/,U203,MGJ2D151515SC,7,+VOUT_7,power_out,+15V,https://www.mouser.com/datasheet/2/281/1/kdc_mgj2-2941063.pdf,Selection guide and absolute maximum ratings
+/power/,U203,TMR 6-2423WI,1,-VIN_1,power_in,GND,https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
+/power/,U203,TMR 6-2423WI,2,+VIN_2,power_in,Net-(U203-+VIN),https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
+/power/,U203,TMR 6-2423WI,3,CTRL_3,input+no_connect,unconnected-(U203-CTRL-Pad3),https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
+/power/,U203,TMR 6-2423WI,5,NC_5,no_connect,unconnected-(U203-NC-Pad5),https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
+/power/,U203,TMR 6-2423WI,6,+VOUT_6,power_out,+15V,https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
+/power/,U203,TMR 6-2423WI,7,COM_7,power_out,GND,https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
+/power/,U203,TMR 6-2423WI,8,-VOUT_8,power_out,-15V,https://www.tracopower.com/products/tmr6wi.pdf,"TMR 6WI dual pinout, CTRL open = on"
 /power/,U204,TPS7A4701RGWR,1,OUT_1,power_out,+5V_EXC,https://www.ti.com/lit/ds/symlink/tps7a47.pdf,"Table 4-1, Sections 6.5.1 and 7.2.2"
 /power/,U204,TPS7A4701RGWR,10,0P4V_10,input,GND,https://www.ti.com/lit/ds/symlink/tps7a47.pdf,"Table 4-1, Sections 6.5.1 and 7.2.2"
 /power/,U204,TPS7A4701RGWR,11,0P2V_11,input+no_connect,unconnected-(U204-0P2V-Pad11),https://www.ti.com/lit/ds/symlink/tps7a47.pdf,"Table 4-1, Sections 6.5.1 and 7.2.2"
@@ -1449,9 +1463,9 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,U205,LT3093EMSE#TRPBF,8,SET_8,passive,Net-(U205-SET),https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf,"Pin functions p. 15, ILIM p. 25"
 /power/,U205,LT3093EMSE#TRPBF,9,GND_9,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf,"Pin functions p. 15, ILIM p. 25"
 /power/,U206,TPS62130ARGTR,1,SW_1,output,Net-(L207-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,10,VIN_10,power_in,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,11,VIN_11,passive,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,12,VIN_12,passive,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,10,VIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,11,VIN_11,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,12,VIN_12,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,13,EN_13,input,/power/PG_1V8,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,14,VOS_14,input,+3.3V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,15,GND_15,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
@@ -1480,15 +1494,15 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,U207,TPSM63604RDLR,20,PGND_20,passive,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,3,CBOOT_3,passive+no_connect,unconnected-(U207-CBOOT-Pad3),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,4,RBOOT_4,passive+no_connect,unconnected-(U207-RBOOT-Pad4),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
-/power/,U207,TPSM63604RDLR,5,VLDOIN_5,power_in,+6V,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
+/power/,U207,TPSM63604RDLR,5,VLDOIN_5,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,6,AGND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,7,VCC_7,passive+no_connect,unconnected-(U207-VCC-Pad7),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
-/power/,U207,TPSM63604RDLR,8,VOUT1_8,power_out,+6V,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
-/power/,U207,TPSM63604RDLR,9,VOUT2_9,passive,+6V,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
+/power/,U207,TPSM63604RDLR,8,VOUT1_8,power_out,+6V23,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
+/power/,U207,TPSM63604RDLR,9,VOUT2_9,passive,+6V23,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U208,TPS62130ARGTR,1,SW_1,output,Net-(L205-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,10,VIN_10,power_in,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,11,VIN_11,passive,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,12,VIN_12,passive,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,10,VIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,11,VIN_11,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,12,VIN_12,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,13,EN_13,input,/power/PG_6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,14,VOS_14,input,+1V0_FPGA,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,15,GND_15,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
@@ -1503,9 +1517,9 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,U208,TPS62130ARGTR,8,DEF_8,input,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,9,SS/TR_9,input,Net-(U208-SS/TR),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,1,SW_1,output,Net-(L206-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,10,VIN_10,power_in,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,11,VIN_11,passive,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,12,VIN_12,passive,+6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,10,VIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,11,VIN_11,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,12,VIN_12,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,13,EN_13,input,/power/PG_1V0,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,14,VOS_14,input,+1V8_FPGA,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,15,GND_15,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
@@ -1602,19 +1616,19 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/,U311,OPA2192IDR,6,INB-_6,input,Net-(U311B-INB-),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U311,OPA2192IDR,7,OUTB_7,output,/driver/I_SENSE7,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U311,OPA2192IDR,8,V+_8,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,1,DNC_1,no_connect,unconnected-(U401-DNC-Pad1),https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,2,VIN_2,power_in,+12VA,https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,3,NIC_3,no_connect,unconnected-(U401-NIC-Pad3),https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,4,GND_4,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,5,TRIM_5,passive+no_connect,unconnected-(U401-TRIM-Pad5),https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,6,VOUT_6,power_out,Net-(U401-VOUT),https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,7,COMP_7,passive+no_connect,unconnected-(U401-COMP-Pad7),https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U401,ADR434BRZ,8,DNC_8,no_connect,unconnected-(U401-DNC-Pad8),https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf,Pin functions and application circuit
-/receiver/,U402,OPA192IDBVR,1,OUT_1,output,Net-(U402-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/receiver/,U401,ADR4540BRZ,1,NIC_1,no_connect,unconnected-(U401-NIC-Pad1),https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,2,VIN_2,power_in,+5VA,https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,3,NIC_3,no_connect,unconnected-(U401-NIC-Pad3),https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,4,GND_4,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,5,NIC_5,no_connect,unconnected-(U401-NIC-Pad5),https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,6,VOUT_6,power_out,Net-(U401-VOUT),https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,7,NIC_7,no_connect,unconnected-(U401-NIC-Pad7),https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U401,ADR4540BRZ,8,DNC_8,no_connect,unconnected-(U401-DNC-Pad8),https://www.analog.com/media/en/technical-documentation/data-sheets/adr4520_4525_4530_4533_4540_4550.pdf,"Rev G Tables 5, 9 and 11"
+/receiver/,U402,OPA192IDBVR,1,OUT_1,output,/receiver/REF_BUF,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /receiver/,U402,OPA192IDBVR,2,V-_2,power_in,GND,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /receiver/,U402,OPA192IDBVR,3,IN+_3,input,Net-(U401-VOUT),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/receiver/,U402,OPA192IDBVR,4,IN-_4,input,Net-(U402-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/receiver/,U402,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/receiver/,U402,OPA192IDBVR,4,IN-_4,input,/receiver/REF_BUF,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/receiver/,U402,OPA192IDBVR,5,V+_5,power_in,+5VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /receiver/,U403,AD7768-4BSTZ-RL7,1,AIN1-_1,input,/receiver/AIN1-,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,10,AVSS_10,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,11,FILTER/GPIO4_11,bidirectional,Net-(U403-FILTER/GPIO4),https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
@@ -1652,7 +1666,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,U403,AD7768-4BSTZ-RL7,40,AVSS_40,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,41,AVSS_41,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,42,AVSS_42,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
-/receiver/,U403,AD7768-4BSTZ-RL7,43,REF2+_43,input,Net-(D401-A),https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
+/receiver/,U403,AD7768-4BSTZ-RL7,43,REF2+_43,input,/receiver/ADC_REF,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,44,REF2-_44,input,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,45,AVDD1B_45,power_in,+5VA,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,46,AVSS1B_46,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
@@ -1670,7 +1684,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,U403,AD7768-4BSTZ-RL7,57,PIN/SPI_57,input,+3.3V,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,58,CLK_SEL_58,input,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,59,VCM_59,output,/receiver/ADC_VCM,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
-/receiver/,U403,AD7768-4BSTZ-RL7,6,REF1+_6,input,Net-(D401-A),https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
+/receiver/,U403,AD7768-4BSTZ-RL7,6,REF1+_6,input,/receiver/ADC_REF,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,60,AVDD2A_60,power_in,+5VA,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,61,REGCAPA_61,power_out,/receiver/REGCAPA,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,62,AVSS2A_62,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
@@ -1771,6 +1785,15 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,U408,INA163UA,7,NC_7,no_connect,unconnected-(U408-NC-Pad7),https://www.ti.com/lit/ds/symlink/ina163.pdf,"Pinout and gain equation, pp. 1-2, 6, 8"
 /receiver/,U408,INA163UA,8,SENSE_8,input,Net-(U408-SENSE),https://www.ti.com/lit/ds/symlink/ina163.pdf,"Pinout and gain equation, pp. 1-2, 6, 8"
 /receiver/,U408,INA163UA,9,VO_9,output,Net-(U408-SENSE),https://www.ti.com/lit/ds/symlink/ina163.pdf,"Pinout and gain equation, pp. 1-2, 6, 8"
+/receiver/,U409,TLV809EC46DBZR,1,GND_1,power_in,GND,https://www.ti.com/lit/ds/symlink/tlv809e.pdf,"DBZ standard pinout, active low 4.63 V, 10 ms"
+/receiver/,U409,TLV809EC46DBZR,2,~{RESET}_2,output,/receiver/REF_VALID,https://www.ti.com/lit/ds/symlink/tlv809e.pdf,"DBZ standard pinout, active low 4.63 V, 10 ms"
+/receiver/,U409,TLV809EC46DBZR,3,VDD_3,power_in,+5VA,https://www.ti.com/lit/ds/symlink/tlv809e.pdf,"DBZ standard pinout, active low 4.63 V, 10 ms"
+/receiver/,U410,TS5A3159DBVR,1,NO_1,passive,/receiver/REF_BUF,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
+/receiver/,U410,TS5A3159DBVR,2,GND_2,power_in,GND,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
+/receiver/,U410,TS5A3159DBVR,3,NC_3,passive,Net-(U410-NC),https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
+/receiver/,U410,TS5A3159DBVR,4,COM_4,passive,Net-(U410-COM),https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
+/receiver/,U410,TS5A3159DBVR,5,V+_5,power_in,+5VA,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
+/receiver/,U410,TS5A3159DBVR,6,IN_6,input,/receiver/REF_VALID,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
 /fpga/,U501,FT231XQ,1,RXD_1,input,/fpga/HOST_TX,https://ftdichip.com/wp-content/uploads/2021/10/DS_FT231X.pdf,Pin functions and application circuit
 /fpga/,U501,FT231XQ,10,3V3OUT_10,passive,+3.3V,https://ftdichip.com/wp-content/uploads/2021/10/DS_FT231X.pdf,Pin functions and application circuit
 /fpga/,U501,FT231XQ,11,~{RESET}_11,input,+3.3V,https://ftdichip.com/wp-content/uploads/2021/10/DS_FT231X.pdf,Pin functions and application circuit

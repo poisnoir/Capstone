@@ -1,6 +1,6 @@
 # BRD-01 KiCad project
 
-**150 mA RMS revision.** See the [updated electrical design and outstanding approvals](../../../docs/phase2/brd01_150mA.md).
+**150 mA RMS revision.** See the [updated electrical design and qualification limits](../../../docs/phase2/brd01_150mA.md).
 
 **Engineering review.** Read the [electrical findings and release holds](../../../docs/phase2/brd01_review.md) before ordering or using the board. The [annotation map](reference-map.csv) translates earlier references.
 
@@ -16,9 +16,9 @@ following release holds.
 
 | Page | Sheet | Captured | Open |
 |---|---|---|---|
-| 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6 V via FL2, and the approved MGJ2D151515SC/LT3045EDD-1#TRPBF/LT3093EMSE#TRPBF ±12VA chain | Verify converter headroom and combined receiver and driver load against the 67 mA per-rail rating. Verify startup, rail load and dissipation against the 67 mA per-rail rating, clamp/release time, restart behavior and input protection; fault-bus capture at U503.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
+| 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6V23 via FL2 and the TMR 6-2423WI / LT3045-1 / LT3093 chain | Verify 200 mA raw outputs, nominal 100 mA LDO limits, clamp/release time, restart behavior and input protection; fault-bus capture at U503.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
 | 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 280 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U503.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. The loaded comparator network predicts 252.7 mA peak. Verify its tolerance and the separate buffer clamp on the bench. |
-| 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR434 reference, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U404/U406/U408) and two dual ADA4940-2ACPZ (U405/U407), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
+| 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR4540BRZ reference with supervised discharge, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U404/U406/U408) and two dual ADA4940-2ACPZ (U405/U407), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
 | 5 | FPGA | FTG256 ball assignments, QSPI and JTAG, shared clock, USB-UART (no Pico link, #37) | Verify timing, rail transients and [bypass placement](#artix-7-power-and-placement) on the target device. Program FT231X CBUS2 for VBUS sensing and verify USB ESD and power-off behavior. |
 | 6 | Connectors | Eight keyed FG headers, two pen panel connectors and JST harnesses, C2 (pen 1) and C4 (pen 2) as wired harness blocks, provisional JST GH header for the reference coil, plus USB-C with data and CC ESD clamps (Pico header deleted by #37) | Freeze pen and reference polarity and verify mating harnesses and shield termination. Approve USB shield bonding, enclosure fit and FG mating hardware. |
 
@@ -74,9 +74,9 @@ truth is [brd01_wiring_manifest.md](../../../docs/phase2/brd01_wiring_manifest.m
 
 | Page | Sheet | Contents |
 |---|---|---|
-| 2 | Power | Adapter entry, protection and EMI filter, unswitched `+15V_FUSED` driver rail, board-local fault bus (no arm latch, #37), FPGA rail sequencing, +5VA from `+6V` and the approved ±12VA chain |
+| 2 | Power | Adapter entry, protection and EMI filter, unswitched `+15V_FUSED` driver rail, board-local fault bus (no arm latch, #37), FPGA rail sequencing, +5VA from `+6V23` and the TMR 6-2423WI / ±12VA chain |
 | 3 | Driver | DAC80508, eight 60 kHz filters, eight current loops, sense summer, comparators and open-drain fault bus |
-| 4 | Receiver | AD7768-4, ADR434 reference, Ch0 current sense and Ch1–Ch3 sensor front ends |
+| 4 | Receiver | AD7768-4, ADR4540BRZ reference with supervised discharge, Ch0 current sense and Ch1–Ch3 sensor front ends |
 | 5 | FPGA | FTG256 ball map, QSPI, JTAG, clock, USB-UART (no Pico link, #37) |
 | 6 | Connectors | FG headers, pen panels, wired C2/C4 harness blocks, reference header, USB-C and ESD (Pico header deleted by #37) |
 
@@ -113,20 +113,7 @@ comparators. The former power-sheet latch consumer (`U752`) and the whole arm
 STOP chain were deleted with the arm link (#37); `U503.P4` is a no-connect. The
 field rail stays live. The board-local fault response still needs
 fault-injection validation. The prototype loop uses AC-coupled command scaling, a DC feedback path and provisional PI compensation. The summer uses a nominal gain of −2.000 from each input. Measure phase margin, tracking gain and polarity before operating the full array.
-A nominal small-signal check used the captured 10 kΩ/100 nF sense path,
-parallel 10 MΩ feedback and 330 kΩ/150 pF compensation, a one-pole 10 MHz
-gain-bandwidth OPA192 model, an ideal buffer, and a legacy 70 µH + 2 Ω coil
-approximation with
-1 Ω shunt and 100 µF series coupling. The reduced closed-loop polynomial
-has no right-half-plane poles. Its upper unity crossover is about 70 kHz
-with about 80° nominal phase margin. The calculated shunt-current gain
-from the filter output is 0.118 A/V at 20 kHz and 0.114 A/V at 34 kHz, so
-150 mA RMS requires about 1.80–1.86 V peak at that node. Set initial DDS
-amplitude below the nominal trip and trim against the shunt measurement.
-Cable parasitics, real buffer and sense-amplifier dynamics, saturation,
-capacitor ESR and rail transients are outside this reduced model. **Re-run this
-check with the locked FG coil (79 µH / 2.9 Ω, decision #27) before using its
-crossover numbers for component selection.**
+The [DDS estimates](dds-operating-points.csv) assume 79 µH, 2.9 Ω, a 1 Ω shunt, 22 µF series coupling and 1.58 kΩ command resistors. Start at zero amplitude and calibrate against measured shunt current. The ideal phasor model cannot establish phase margin.
 
 The blank PCB
 reports `invalid_outline` until layout adds a real outline. Put only the

@@ -10,7 +10,7 @@
 		(rev "0.1")
 		(company "Team 25 | ELEC/COEN 490 | Concordia University")
 		(comment 1 "Engineering draft. Contract v1.2.0.")
-		(comment 2 "Analog power: MGJ2D151515SC / LT3045EDD-1 / LT3093EMSE, user-approved.")
+		(comment 2 "Analog power: TMR 6-2423WI / LT3045-1 / LT3093, shared GND.")
 		(comment 3 "Power entry and rails. No panel E-stop (#30); no arm link (#37).")
 	)
 	(lib_symbols
@@ -8652,7 +8652,196 @@
 			)
 			(embedded_fonts no)
 		)
+
+(symbol "accubot:TMR_6-2423WI"
+		(pin_names (offset 0.508))
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "TMR 6-2423WI" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TMR8-xxxxWI_THT" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "https://www.tracopower.com/products/tmr6wi.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Description" "TRACO SIP-8 dual regulated +/-15 V, 9-36 V input, 6 W" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(symbol "TMR_6-2423WI_1_1"
+			(rectangle (start -7.62 5.08) (end 7.62 -5.08) (stroke (width 0.254) (type default)) (fill (type background)))
+			(polyline (pts (xy 0 3.81) (xy 0 -3.81)) (stroke (width 0.1524) (type dash)) (fill (type none)))
+			(pin input line (at -10.16 0 0) (length 2.54) (name "CTRL" (effects (font (size 1 1)))) (number "3" (effects (font (size 1 1)))))
+(pin no_connect line (at 0 -7.62 90) (length 2.54) (name "NC" (effects (font (size 1 1)))) (number "5" (effects (font (size 1 1)))))
+(pin power_in line (at -10.16 2.54 0) (length 2.54)
+				(name "+VIN" (effects (font (size 1.016 1.016))))
+				(number "2" (effects (font (size 1.016 1.016))))
+			)
+			(pin power_in line (at -10.16 -2.54 0) (length 2.54)
+				(name "-VIN" (effects (font (size 1.016 1.016))))
+				(number "1" (effects (font (size 1.016 1.016))))
+			)
+			(pin power_out line (at 10.16 -2.54 180) (length 2.54)
+				(name "-VOUT" (effects (font (size 1.016 1.016))))
+				(number "8" (effects (font (size 1.016 1.016))))
+			)
+			(pin power_out line (at 10.16 0 180) (length 2.54)
+				(name "COM" (effects (font (size 1.016 1.016))))
+				(number "7" (effects (font (size 1.016 1.016))))
+			)
+			(pin power_out line (at 10.16 2.54 180) (length 2.54)
+				(name "+VOUT" (effects (font (size 1.016 1.016))))
+				(number "6" (effects (font (size 1.016 1.016))))
+			)
+		)
 	)
+(symbol "Device:Fuse"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "F"
+			(at 2.032 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Fuse"
+			(at -1.905 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at -1.778 0 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_keywords" "fuse"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "ki_fp_filters" "*Fuse*"
+			(at 0 0 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(symbol "Fuse_0_1"
+			(rectangle
+				(start -0.762 -2.54)
+				(end 0.762 2.54)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy 0 2.54) (xy 0 -2.54)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "Fuse_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 1.27)
+				(name ""
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+)
 	(rectangle
 		(start 329.565 149.225)
 		(end 430.53 254)
@@ -8789,7 +8978,7 @@
 		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "54ad3e65-e970-4c7e-b247-d59ff06fd3bb")
 	)
-	(text "6 V   /   Intermediate rail and FPGA sequencing"
+	(text "6.23 V   /   Intermediate rail and FPGA sequencing"
 		(exclude_from_sim no)
 		(at 42.722308 156.953077 0)
 		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
@@ -10963,7 +11152,7 @@
 	)
 	(wire
 		(pts
-			(xy 71.12 91.44) (xy 76.2 91.44)
+			(xy 67.31 91.44) (xy 76.2 91.44)
 		)
 		(stroke
 			(width 0)
@@ -12238,7 +12427,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "76ce7cb0-3195-45f1-a0e7-ff167efa8f62")
 		(property "Reference" "#PWR20155" (at 271.78 182.88 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+6V" (at 271.780 179.070 0) (effects (font (size 1 1))))
+		(property "Value" "+6V23" (at 271.780 179.070 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "a282b5c5-026d-4d2f-8948-0554355caba3"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20155") (unit 1))))
 	)
@@ -12348,7 +12537,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "312f2868-e9b6-46fa-954b-0185ddc7fb6d")
 		(property "Reference" "#PWR20145" (at 373.38 182.88 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+6V" (at 373.380 179.070 0) (effects (font (size 1 1))))
+		(property "Value" "+6V23" (at 373.380 179.070 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "32076bb8-5392-4f02-9649-3549dce1e9dd"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20145") (unit 1))))
 	)
@@ -13167,7 +13356,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 220.98 30.48 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13321,7 +13510,7 @@
 				)
 			)
 		)
-		(property "Value" "49.9k 0.1%"
+		(property "Value" "52.3k 0.1%"
 			(at 154.44 189.394615 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13364,6 +13553,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "TPSM63604 feedback equation, 6.23 V" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "RT0603BRE0752K3L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "753740d6-8e72-4b32-8ed5-05c3b892599a")
 		)
@@ -14179,7 +14371,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 243.84 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14334,7 +14526,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 346.71 179.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14485,7 +14677,7 @@
 				)
 			)
 		)
-		(property "Value" "750"
+		(property "Value" "1.50k 0.1%"
 			(at 389.983846 65.111538 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14528,6 +14720,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "LT3045-1 programmable limit, 100 mA" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "RT0603BRE071K5L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "0579cab5-4cb9-43f7-aea8-ae25c4718d5b")
 		)
@@ -14878,7 +15073,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 287.02 173.482 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14934,7 +15129,7 @@
 		)
 	)
 	(symbol
-		(lib_id "accubot:MGJ2D151515SC")
+		(lib_id "accubot:TMR_6-2423WI")
 		(at 86.36 93.98 0)
 		(unit 1)
 		(body_style 1)
@@ -14954,7 +15149,7 @@
 				)
 			)
 		)
-		(property "Value" "MGJ2D151515SC"
+		(property "Value" "TMR 6-2423WI"
 			(at 86.36 87.63 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14964,7 +15159,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Converter_DCDC:Converter_DCDC_Murata_MGJ2DxxxxxxSC_THT"
+		(property "Footprint" "Converter_DCDC:Converter_DCDC_TRACO_TMR8-xxxxWI_THT"
 			(at -219.71 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -14975,7 +15170,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.mouser.com/datasheet/2/281/1/kdc_mgj2-2941063.pdf"
+		(property "Datasheet" "https://www.tracopower.com/products/tmr6wi.pdf"
 			(at -219.71 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -14986,7 +15181,7 @@
 				)
 			)
 		)
-		(property "Description" "Murata 2 W isolated DC/DC converter, 15 V nominal input, dual +/-15 V output, SIP-7"
+		(property "Description" "9-36 V to regulated +/-15 V, 200 mA per output"
 			(at -219.71 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -14997,25 +15192,25 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Murata" (at 86.36 93.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Selection guide and absolute maximum ratings" (at 86.36 93.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "MGJ2D151515SC" (at 86.36 93.98 0) (hide yes) (effects (font (size 1 1))))
-		(pin "7"
+		(property "Manufacturer" "TRACO Power" (at 86.36 93.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "TMR 6WI dual pinout, CTRL open = on" (at 86.36 93.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "TMR 6-2423WI" (at 86.36 93.98 0) (hide yes) (effects (font (size 1 1))))
+		(pin "6"
 			(uuid "d50f1e8d-14ba-4ff9-ac8a-644d3eee1153")
 		)
-		(pin "1"
+		(pin "2"
 			(uuid "9129bff2-0a85-4c35-a8ae-4a0990fd8ec4")
 		)
-		(pin "2"
+		(pin "1"
 			(uuid "50bc5311-9b93-4d27-99f8-6893fa994314")
 		)
-		(pin "5"
+		(pin "8"
 			(uuid "33af3553-59c8-4098-bb72-2bfad05d5a18")
 		)
-		(pin "6"
+		(pin "7"
 			(uuid "a609acc2-0386-4d99-9500-517a9b9f3223")
 		)
-		(instances
+		(pin "3" (uuid "843d2efc-7cf8-4612-9765-51aac36fc0d6")) (pin "5" (uuid "91545f6a-ec6d-4214-9b82-6b2db30d234b")) (instances
 			(project "brd-01"
 				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191"
 					(reference "U203")
@@ -17160,7 +17355,7 @@
 	)
 	(symbol
 		(lib_id "power:+15V")
-		(at 71.12 91.44 0)
+		(at 53.34 91.44 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -17170,7 +17365,7 @@
 		(dnp no)
 		(uuid "52f0ce74-4315-4239-af42-539ff2f610f0")
 		(property "Reference" "#PWR01010"
-			(at 74.93 91.44 0)
+			(at 57.15 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17181,7 +17376,7 @@
 			)
 		)
 		(property "Value" "+15V_FUSED"
-			(at 70.104 87.122 0)
+			(at 52.324 87.122 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -17191,7 +17386,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 71.12 91.44 0)
+			(at 53.34 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17202,7 +17397,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 71.12 91.44 0)
+			(at 53.34 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17213,7 +17408,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 71.12 91.44 0)
+			(at 53.34 91.44 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18228,7 +18423,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 218.44 71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20119,7 +20314,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 391.414 173.482 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23362,7 +23557,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 208.28 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23757,7 +23952,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 147.32 215.9 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24150,7 +24345,7 @@
 				)
 			)
 		)
-		(property "Value" "+6V"
+		(property "Value" "+6V23"
 			(at 441.452 172.466 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25941,7 +26136,7 @@
 				)
 			)
 		)
-		(property "Value" "7.5k"
+		(property "Value" "19.6k 0.1%"
 			(at 394.781538 113.316923 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -25984,6 +26179,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "LT3093 programmable limit, 99.5 mA" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "RT0603BRE0719K6L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "e68eb256-7be1-4d4c-a216-55d092f76572")
 		)
@@ -26388,4 +26586,24 @@
 			)
 		)
 	)
+
+(no_connect (at 76.2 93.98) (uuid "d6c4ca79-74dc-4183-b07f-1d4129020194"))
+(no_connect (at 86.36 101.6) (uuid "8d6f6546-c556-49a1-aa81-92a57fff5d47"))
+(wire (pts (xy 53.34 91.44) (xy 59.69 91.44)) (stroke (width 0) (type default)) (uuid "9ceb6c0b-bd38-47cc-862b-432c92f8e3d7"))
+(symbol (lib_id "Device:Fuse") (at 63.5 91.44 90) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+ (uuid "dd4c86ca-bd80-46fc-bfc7-f85dbe7da98d") (property "Reference" "F202" (at 63.5 85.09 90)  (effects (font (size 1 1)))) (property "Value" "T1.6A" (at 63.5 87.63 90)  (effects (font (size 1 1))))
+ (property "Footprint" "Fuse:Fuse_1206_3216Metric" (at 63.5 91.44 0) (hide yes) (effects (font (size 1 1))))
+		(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/sf-1206sa-w.pdf" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "Bourns" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "TMR 6WI recommended input fuse" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SF-1206SA160W-2" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+ (pin "1" (uuid "0105e95f-a734-4be2-b911-861df96ca2e1"))
+ (pin "2" (uuid "72bef6d2-44ab-4f23-92cf-6700fd57d1da"))
+ (instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "F202") (unit 1)))))
+(symbol (lib_id "power:PWR_FLAG") (at 69.85 91.44 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+ (uuid "6a2a3f0e-4c67-44cb-a0ff-b52b016da954") (property "Reference" "#FLG0440" (at 69.85 81.28 0) (hide yes) (effects (font (size 1 1)))) (property "Value" "PWR_FLAG" (at 69.85 83.82 0) (hide yes) (effects (font (size 1 1))))
+ (property "Footprint" "" (at 69.85 91.44 0) (hide yes) (effects (font (size 1 1))))
+ (pin "1" (uuid "1eb477f0-e2f4-4fd4-9979-d896e31fb940"))
+ (instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#FLG0440") (unit 1)))))
+(junction (at 69.85 91.44) (diameter 0) (color 0 0 0 0) (uuid "7d7494ab-fd5d-41cf-86a5-03c2e59e254c"))
 )

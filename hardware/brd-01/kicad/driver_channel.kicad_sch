@@ -7027,7 +7027,7 @@
 				)
 			)
 		)
-		(property "Value" "1.40k"
+		(property "Value" "1.58k 0.1%"
 			(at 226.06 99.06 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7068,6 +7068,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "150 mA RMS command attenuation with 10k input" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "RT0603BRE071K58L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "b6124e5b-8b81-4019-9db5-0c0c1ea76b36")
 		)

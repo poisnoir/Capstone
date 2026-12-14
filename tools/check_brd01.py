@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check BRD-01 by physical pin identity. Run with --baseline original.xml for the b7e2428 migration."""
+"""Check BRD-01 by physical pin identity. Run with --baseline original.xml for the b7e2428 or 2276f53 migration."""
 import argparse
 import csv
 from pathlib import Path
@@ -69,23 +69,63 @@ def check(path, baseline):
     assert nets['C403','1'] == nets['U403','6'] == nets['U403','43'] == nets['D401','2']
     assert nets['C304','1'] == nets['U303','1']
     assert nets['C403','2'] == nets['C304','2'] == 'GND'
+    # The supply order is different on the dual-output TRACO SIP.
+    branch = {
+        'U203': ['GND','Net-(U203-+VIN)',None,'unconnected-(U203-NC-Pad5)','+15V','GND','-15V'],
+        'F202': ['+15V_FUSED','Net-(U203-+VIN)'],
+        'U409': ['GND','/receiver/REF_VALID','+5VA'],
+        'U410': ['/receiver/REF_BUF','GND','Net-(U410-NC)','Net-(U410-COM)','+5VA','/receiver/REF_VALID'],
+        'R402': ['Net-(U410-COM)','/receiver/ADC_REF'],
+        'R444': ['Net-(U410-NC)','GND'],
+        **{f'C{i}': ['+5VA','GND'] for i in range(451,455)},
+    }
+    desired = {}
+    for ref, names in branch.items():
+        numbers = '1235678' if ref == 'U203' else '123456'[:len(names)]
+        for pin, name in zip(numbers,names):
+            desired[ref,pin] = name or 'unconnected-(U203-CTRL-Pad3)'
+    desired.update({('C401','1'):'+5VA', ('U401','2'):'+5VA', ('U402','5'):'+5VA',
+                    ('U402','1'):'/receiver/REF_BUF', ('U402','4'):'/receiver/REF_BUF'})
+    for pin in '13578':
+        kind = 'DNC' if pin == '8' else 'NIC'
+        desired['U401',pin] = f'unconnected-(U401-{kind}-Pad{pin})'
+    for key, name in desired.items():
+        assert nets[key] == name, (key,nets[key],name)
+    assert nets['U401','6'] == nets['U402','3'] == nets['C402','1']
+    assert nets['U403','6'] == '/receiver/ADC_REF'
+    assert nets['R209','1'] == '+6V23' and '+6V' not in nets.values()
+    assert nets['R209','2'] == nets['R216','1'] == nets['U207','10']
+    with (PROJECT.parents[1]/'bom/BRD-01_revision_stock.csv').open() as f:
+        for item in csv.DictReader(f):
+            refs = item['References'].split()
+            assert len(refs) == int(item['Required']) <= int(item['Listed units (snapshot)'])
+            for ref in refs:
+                assert parts[ref].findtext('fields/field[@name="MPN"]') == item['MPN'], ref
     if baseline:
         old, pins = read(baseline)
-        assert set(pins) == set(n) and set(old) == set(rename)
-        expected = dict(pins)
-        expected['D750','2'] = '/USB_DM'
-        for key in [('U104','4'),('C114','2'),('R104','1')]:
-            expected[key] = 'Net-(U104-IN-)'
+        legacy = 'U144' in old
+        mapping = {r:rename[r] if legacy else r for r in old}
+        assert set(mapping.values()) == {r for k,r in rename.items() if not k.startswith('new-')}
+        expected = {(mapping[ref],pin):name for (ref,pin),name in pins.items()}
+        if legacy:
+            expected['D601','2'] = '/USB_DM'
+            for key in [('U404','4'),('C425','2'),('R413','1')]:
+                expected[key] = 'Net-(U104-IN-)'
+        for key in [('C403','1'),('C404','1'),('U403','6'),('U403','43'),('D401','2')]:
+            expected[key] = '/receiver/ADC_REF'
+        expected = {p: '+6V23' if v == '+6V' else v for p,v in expected.items()}
+        expected.update(desired)
+        assert set(expected) == set(nets)
         def groups(netmap):
             bynet = {}
             for pin,name in netmap.items():
                 bynet.setdefault(name,set()).add(pin)
             return {frozenset(a) for a in bynet.values()}
-        assert groups(expected) == groups(n), 'unexpected split or merge'
+        assert groups(expected) == groups(nets), 'unexpected split or merge'
         for key,name in expected.items():
             if not name.startswith(('Net-','unconnected-','/driver/Net-')) and not 'Net-(' in name:
-                assert n[key] == ('/fpga/'+name if name in ('HOST_RX','HOST_TX') else name), (key,name,n[key])
-        values = dict(zip('R190 R191 R193 R194 R806 R807'.split(), '4.99 20 24.9 20 61.9 20'.split()))
+                assert nets[key] == ('/fpga/'+name if name in ('HOST_RX','HOST_TX') else name), (key,name,nets[key])
+        values = dict(zip('R190 R191 R193 R194 R806 R807'.split(), '4.99 20 24.9 20 61.9 20'.split())) if legacy else {}
         passives = {
             'C203':'22u / 25V X7R', 'C212':'22u / 25V X7R',
             'C204':'100u / 10V X5R', 'C213':'100u / 10V X5R',
@@ -95,11 +135,17 @@ def check(path, baseline):
         }
         packages = dict.fromkeys(('C203','C212','C204','C213'), 'Capacitor_SMD:C_1210_3225Metric')
         packages['R328'] = 'Resistor_SMD:R_1206_3216Metric'
+        passives.update({'R209':'52.3k 0.1%', 'R204':'1.50k 0.1%', 'R207':'19.6k 0.1%',
+                         'U203':'TMR 6-2423WI', 'U401':'ADR4540BRZ', 'C401':'1u','C402':'1u','C404':'1u','R402':'22',
+                         **{f'R{i}11':'1.58k 0.1%' for i in range(7,15)}})
+        packages.update({**dict.fromkeys(['C401','C402','C403','C404'], 'Capacitor_SMD:C_0805_2012Metric'),
+                         'R402':'Resistor_SMD:R_1206_3216Metric',
+                         'U203':'Converter_DCDC:Converter_DCDC_TRACO_TMR8-xxxxWI_THT'})
         for ref,c in old.items():
-            result = parts[rename[ref]]
-            assert packages.get(rename[ref], c.findtext('footprint')) == result.findtext('footprint')
+            result = parts[mapping[ref]]
+            assert packages.get(mapping[ref], c.findtext('footprint')) == result.findtext('footprint')
             target = values[ref]+'k 0.1%' if ref in values else c.findtext('value')
-            assert passives.get(rename[ref],target) == result.findtext('value'), ref
+            assert passives.get(mapping[ref],target) == result.findtext('value'), ref
     print(f'PASS {len(parts)} parts, {len(nets)} pins, {len(set(nets.values()))} nets')
 
 
