@@ -1,5 +1,7 @@
 # BRD-01 power tree v2: requirements and component values
 
+> **150 mA RMS revision, 2026-12-14.** The [current electrical design](brd01_150mA.md) supersedes earlier midpoint, SET, bypass, filter and operating-point values below. Critical changes remain proposals.
+
 > **Review update.** See the [current schematic review](brd01_review.md) for revised feedback values, renumbering and release holds. The tables below retain earlier references.
 
 **Status: LOCKED (2026-11-25, decision #31). Adopted as the BRD-01 power tree;

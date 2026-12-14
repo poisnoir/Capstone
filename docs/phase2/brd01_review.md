@@ -1,5 +1,7 @@
 # BRD-01 schematic review
 
+> **150 mA RMS revision, 2026-12-14.** The [current electrical design](brd01_150mA.md) supersedes earlier midpoint, SET, bypass, filter and operating-point values below. Critical changes remain proposals.
+
 **Engineering draft. Hold fabrication and unrestricted power-up.** Use the [pin register](../../hardware/brd-01/kicad/pin-register.csv) for connectivity. The [annotation map](../../hardware/brd-01/kicad/reference-map.csv) translates the original numbers in the power and analog reviews, earlier reports and interface contract. The hundreds portion identifies the KiCad hierarchy page, including pages 7–14 for the eight instances of the same driver channel. PDF print order can differ.
 
 ## What changed
@@ -21,7 +23,7 @@
 
 **Capture and demodulation.** The eight fields share the receiver in frequency. Each 512-sample block at 256 kSPS spans 2 ms. FPGA Goertzel processing extracts the eight tone components directly from those time samples. Spatial position comes from fitting the measured components to the field model afterward. See [SC-03 and SC-08](../../contract/system_contract.md).
 
-**Current limits.** The photograph's apparent 1 A coil note is ambiguous. The [current workbook](../../hardware/bom/BRD-01_Power_and_Current_Budget.xlsx) estimates 27 W or 1.8 A at 15 V for eight channels at 150 mA RMS each. Treat this as a planning case. The higher cases exceed driver limits. The 750 Ω ILIM setting and the negative regulator limit both exceed U203's 67 mA per rail. Verify startup, rail draw and thermal margin. The analog audit also flags a loaded VMID_7V5 estimate of 1.50 V, output capacitor discrepancy and ADC clamp checks. Resolve these before layout release.
+**Current limits.** The project uses 150 mA RMS per coil, 212 mA peak. The [current workbook](../../hardware/bom/BRD-01_Power_and_Current_Budget.xlsx) estimates 27 W or 1.8 A at 15 V. U203 and the ADC reference sequence remain open. The revised loaded return simulates at 7.496 V. See the [150 mA calculations and critical change proposals](brd01_150mA.md).
 
 ## Reproduction and open items
 
@@ -34,6 +36,6 @@ kicad-cli sch erc --exit-code-violations -o /tmp/brd01.erc hardware/brd-01/kicad
 kicad-cli pcb drc --schematic-parity -o /tmp/brd01.drc hardware/brd-01/kicad/brd-01.kicad_pcb
 ```
 
-Use the optional `--baseline` argument with an XML netlist exported from b7e2428 to check the migration. See the [wiring tool guide](../../tools/kicad_wire.md). The [source index](../reference/brd01-sources.csv) lists local-only documents by checksum and pending downloads by URL. Generic passive selection and full visual clearance review remain open.
+Use the optional `--baseline` argument with an XML netlist exported from b7e2428 to check the migration. See the [wiring tool guide](../../tools/kicad_wire.md). The [source index](../reference/brd01-sources.csv) lists local-only documents by checksum and includes two candidate devices. Generic passive selection and full visual clearance review remain open.
 
-The [PCB mapping](../../hardware/brd-01/kicad/pcb-reference-review.csv) identifies 285 linked footprints, 266 legacy paths and 71 unmatched footprints. Only verified links received value or metadata updates. Review legacy associations individually before synchronizing the PCB. The draft still has 433 DRC findings, 499 unconnected items and 513 schematic parity findings, including 46 missing manufacturer fields on legacy paths. Do not order from this board file.
+The [PCB mapping](../../hardware/brd-01/kicad/pcb-reference-review.csv) records a prior review. This electrical phase excludes PCB updates.

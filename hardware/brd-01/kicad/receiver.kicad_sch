@@ -13782,7 +13782,7 @@
 				)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "1u"
 			(at 250.19 54.578 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13823,6 +13823,7 @@
 				)
 			)
 		)
+		(property "Design reference" "Table 10, REF1+ local bypass https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf" (at 256.54 53.34 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "0cc21d4f-a9db-4e23-8359-1c5db99642dd")
 		)

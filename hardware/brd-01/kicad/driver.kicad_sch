@@ -3640,6 +3640,9 @@
 			(embedded_fonts no)
 		)
 	)
+	(text "8 channels    150 mA RMS per coil    212 mA peak\nVMID_7V5    R328 1.10k above / R327 9.09k below    All sense stages populated"
+        (exclude_from_sim no) (at 40 58 0) (effects (font (size 1.4 1.4)) (justify left))
+        (uuid "9da16cfd-2371-4538-80bb-47b136a2d943"))
 	(text "Driver\n"
 		(exclude_from_sim no)
 		(at 53.34 46.482 0)
@@ -8548,7 +8551,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "9.09k 0.1%"
 			(at 124.46 337.82 0)
 			(hide yes)
 			(show_name no)
@@ -8591,6 +8594,7 @@
 				)
 			)
 		)
+		(property "Design reference" "Eight loaded channels, docs/phase2/brd01_150mA.md" (at 104.14 336.55 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "f3277b40-9011-4327-a19f-6bb6904f6c89")
 		)
@@ -11118,7 +11122,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "1.10k 0.1% 0.25W"
 			(at 130.81 327.66 0)
 			(hide yes)
 			(show_name no)
@@ -11130,7 +11134,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 107.78 90.94 180)
 			(hide yes)
 			(show_name no)
@@ -11161,6 +11165,7 @@
 				)
 			)
 		)
+		(property "Design reference" "Eight loaded channels, docs/phase2/brd01_150mA.md" (at 110.49 326.39 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "6f407ef2-6d82-452b-9e2f-deee75d45b40")
 		)
@@ -14831,7 +14836,7 @@
 				(justify left bottom)
 			)
 		)
-		(property "Value" "150n"
+		(property "Value" "330n"
 			(at 44.196 218.186 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14873,6 +14878,7 @@
 				)
 			)
 		)
+		(property "Design reference" "Section 8.3.2, effective minimum 150 nF https://www.ti.com/lit/ds/symlink/dac80508.pdf" (at 40.64 215.9 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "0dceb81d-dc82-4e12-91db-c8f8b4ef66f3")
 		)

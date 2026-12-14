@@ -1,5 +1,7 @@
 # BRD-01 analog design review
 
+> **150 mA RMS revision, 2026-12-14.** The [current electrical design](brd01_150mA.md) supersedes earlier midpoint, SET, bypass, filter and operating-point values below. Critical changes remain proposals.
+
 [Translate the original identifiers to the current schematic](../../hardware/brd-01/kicad/reference-map.csv).
 
 This review uses the **original schematic references before reannotation**. Pin numbers are physical package pins. The checks compare KiCad XML connectivity with the manufacturer documents below. Calculations use ideal components and nominal rails. They do not certify assembled performance.

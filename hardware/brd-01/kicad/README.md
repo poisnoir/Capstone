@@ -1,5 +1,7 @@
 # BRD-01 KiCad project
 
+**150 mA RMS revision.** See the [updated electrical design and outstanding approvals](../../../docs/phase2/brd01_150mA.md).
+
 **Engineering review.** Read the [electrical findings and release holds](../../../docs/phase2/brd01_review.md) before ordering or using the board. The [annotation map](reference-map.csv) translates earlier references.
 
 Open [brd-01.kicad_pro](brd-01.kicad_pro) in KiCad **10.0.8** with the

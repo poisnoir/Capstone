@@ -62,6 +62,13 @@ def check(path, baseline):
 
     assert all(not name.startswith('/power/PG_') for (ref,_),name in n.items() if ref=='U4')
     assert n['U4','R3'] == n['C809','1'] == '/BUCK_SYNC'
+    for reg, rset in [('U202','R203'), ('U205','R206')]:
+        assert nets[reg,'8'] == nets[rset,'1' if reg=='U202' else '2']
+        assert parts[rset].findtext('value') == '120k 0.1%'
+        assert nets[reg,'13'] == ('GND' if reg=='U202' else '-15V')
+    assert nets['C403','1'] == nets['U403','6'] == nets['U403','43'] == nets['D401','2']
+    assert nets['C304','1'] == nets['U303','1']
+    assert nets['C403','2'] == nets['C304','2'] == 'GND'
     if baseline:
         old, pins = read(baseline)
         assert set(pins) == set(n) and set(old) == set(rename)
@@ -79,11 +86,20 @@ def check(path, baseline):
             if not name.startswith(('Net-','unconnected-','/driver/Net-')) and not 'Net-(' in name:
                 assert n[key] == ('/fpga/'+name if name in ('HOST_RX','HOST_TX') else name), (key,name,n[key])
         values = dict(zip('R190 R191 R193 R194 R806 R807'.split(), '4.99 20 24.9 20 61.9 20'.split()))
+        passives = {
+            'C203':'22u / 25V X7R', 'C212':'22u / 25V X7R',
+            'C204':'100u / 10V X5R', 'C213':'100u / 10V X5R',
+            'R201':'0.22', 'R205':'0.22', 'C304':'330n', 'C403':'1u',
+            'R203':'120k 0.1%', 'R206':'120k 0.1%',
+            'R327':'9.09k 0.1%', 'R328':'1.10k 0.1% 0.25W',
+        }
+        packages = dict.fromkeys(('C203','C212','C204','C213'), 'Capacitor_SMD:C_1210_3225Metric')
+        packages['R328'] = 'Resistor_SMD:R_1206_3216Metric'
         for ref,c in old.items():
             result = parts[rename[ref]]
-            assert c.findtext('footprint') == result.findtext('footprint')
+            assert packages.get(rename[ref], c.findtext('footprint')) == result.findtext('footprint')
             target = values[ref]+'k 0.1%' if ref in values else c.findtext('value')
-            assert target == result.findtext('value'), ref
+            assert passives.get(rename[ref],target) == result.findtext('value'), ref
     print(f'PASS {len(parts)} parts, {len(nets)} pins, {len(set(nets.values()))} nets')
 
 
