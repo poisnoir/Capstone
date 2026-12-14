@@ -57,6 +57,7 @@ with (OUT / "BRD-01_revision_stock.csv").open() as inventory:
 MAKERS = [
     ("TMR 6-", "TRACO Power"), ("TLV809", "Texas Instruments"), ("TS5A3159", "Texas Instruments"),
     ("ADR4540", "Analog Devices"), ("SF-1206SA", "Bourns"), ("RT0603", "YAGEO"),
+    ("RT1206", "YAGEO"), ("C1210C", "KEMET"),
     ("GRM", "Murata"), ("ERJ-P", "Panasonic"),
     ("C1608X7R", "TDK"), ("C2012X7R", "TDK"), ("C3225X5R", "TDK"),
     ("TNPW", "Vishay Dale"), ("EEU", "Panasonic"), ("CAA572", "TDK"),
@@ -64,7 +65,7 @@ MAKERS = [
     ("TPD2EUSB30", "Texas Instruments"), ("SN74LVC", "Texas Instruments"),
     ("DMP6023", "Diodes Inc."), ("0031.8201", "Schurter"), ("0001.2509", "Schurter"),
     ("PJ-079BH", "CUI Devices (Same Sky)"), ("39-30-1020", "Molex"), ("87831", "Molex"),
-    ("IO-TXLR3", "Amphenol"), ("B2B-PH", "JST"), ("BM02B-GHS", "JST"), ("JST PHR", "JST"),
+    ("IO-TXLR3", "IO Audio Technologies"), ("B2B-PH", "JST"), ("BM02B-GHS", "JST"), ("JST PHR", "JST"),
     ("USB4110", "GCT"), ("7448225007", "Würth Elektronik"), ("7447714047", "Würth Elektronik"),
     ("XFL4020", "Coilcraft"), ("XC7A", "AMD"), ("AD7768", "Analog Devices"),
 ]
@@ -119,7 +120,7 @@ def compress(refs):
 
 def package(fp):
     name = fp.split(":")[-1]
-    if "TMR8-xxxxWI" in name:
+    if "TRACO_TMR_6-2423WI" in name:
         return "SIP-8"
     if name == "Fuse_1206_3216Metric":
         return "1206"
@@ -144,7 +145,7 @@ def mount(fp):
     name = fp.split(":")[-1]
     if name.startswith("TestPoint"):
         return "PCB pad"
-    if any(k in name for k in ("Radial", "THT", "Vertical", "Horizontal", "Fuseholder",
+    if any(k in name for k in ("Radial", "THT", "TRACO_TMR_", "Vertical", "Horizontal", "Fuseholder",
                                "BarrelJack", "Mini-Fit", "MGJ2", "B2B-PH")):
         return "thru-hole"
     return "SMD" if name else "off-board"

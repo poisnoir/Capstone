@@ -5,6 +5,8 @@ import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {Workbook, SpreadsheetFile} from '@oai/artifact-tool'
 const base = 'hardware/bom/BRD-01_Power_and_Current_Budget'
+const tones = (await fs.readFile('hardware/brd-01/kicad/dds-operating-points.csv', 'utf8')).trim().split('\n').slice(1).map(row=>Number(row.split(',')[3]))
+assert(tones.length===8 && tones.every(x=>x>0 && x<2.15))
 const w = Workbook.create()
 const tabs = ['Summary','Rails','Loads','Drivers','Regulators','Verification']
 const [s,r,l,d,g,v] = tabs.map(n=>w.worksheets.add(n))
@@ -51,7 +53,7 @@ function table(sheet,title,widths,rows,headers=[5]){
   })
 }
 table(l,'Component currents by supply',[18,33,11,14,14,15,15,44],[
- ['Supply','Consumer','Count','Typ mA/ea','High mA/ea','Typ mA','High mA','Basis in Power tree v2 §3'],
+ ['Supply','Consumer','Count','Typ mA/ea','High mA/ea','Typ mA','High mA','Basis in design estimates'],
  ...[
  ['+5VA','U403 AVDD1',1,18.2,20.3,'Input precharge, fast mode'],
  ['+5VA','U403 AVDD2',1,18.8,20.3,'Fast mode'],
@@ -70,20 +72,21 @@ table(l,'Component currents by supply',[18,33,11,14,14,15,15,44],[
  ['+3.3V','U503 startup VCCO',1,null,164,'Replaces running VCCO at startup'],
  ['+1V0_FPGA','U503 core and BRAM',1,370,800,'Design allowance before synthesis'],
  ['+1V8_FPGA','U503 auxiliary',1,100,200,'Design allowance before synthesis'],
- ['+15 V raw','Amplifiers on +12VA',1,47,56.4,'U402 moved to +5VA, other paths populated'],
+ ['+15 V raw','Amplifiers on +12VA',1,39,46.8,'Excludes eight U702–U1402 positive supplies'],
  ['−15 V raw','Amplifiers on −12VA',1,47,56.4,'BOM ledger, fully populated'],
  ['+15 V raw','U202 LT3045-1',1,2.3,null,'BOM ledger, nominal operating current'],
  ['−15 V raw','U205 LT3093',1,2.35,null,'BOM ledger, nominal operating current'],
  ['+5VA','U401 ADR4540',1,0.7,0.95,'ADR4540 Table 5'],
  ['+5VA','U402 OPA192',1,1,1.2,'OPA192 quiescent current'],
- ['+5VA','Reference supply reserve',1,0.1,3,'U409, U410 and steady reference drive allowance']
+ ['+5VA','Reference supply reserve',1,0.1,3,'U409, U410 and steady reference drive allowance'],
+ ['+15 V raw','U702 to U1402, step 100',8,1,1.2,'PI amplifiers on U203 positive output']
  ].map(([rail,name,n,a,b,note],i)=>[rail,name,n,a,b,a===null?null:'=D'+(i+6)+'*E'+(i+6),b===null?null:'=D'+(i+6)+'*F'+(i+6),note]),
  [],['Blank current cells indicate unavailable figures. Ch3 U408 stays unpopulated on the first build.'],
  ['The isolated supply screen retains all three INA163 loads and excludes signal drive.']
 ])
 l.freezePanes.freezeRows(5)
 table(r,'Rail demand and conversion losses',[24,14,15,15,16,17,17,48],[
- ['Output','V','Typical mA','Budget mA','Typical W','Budget W','Capacity mA','Basis in Power tree v2 §3'],
+ ['Output','V','Typical mA','Budget mA','Typical W','Budget W','Capacity mA','Basis in design estimates'],
  ...[
  ['+1V0_FPGA',1,'=Loads!G21','=Loads!H21',3000,'U208 core and BRAM'],
  ['+1V8_FPGA',1.8,'=Loads!G22','=Loads!H22',3000,'U209 auxiliary'],
@@ -99,7 +102,7 @@ table(r,'Rail demand and conversion losses',[24,14,15,15,16,17,17,48],[
  ['Digital running','mA',null,'=SUM(Loads!H15:H19)','=E8','=F19-E19'],
  ['Digital startup','mA',null,'=E19-Loads!H16+Loads!H20','=E8','=F20-E20'],
  [],['U203 raw output','Unit','Typical','Screen','Rating','Residual',null,'BOM ledger, ±12VA load check'],
- ['Positive','mA','=Loads!G23+Loads!G25','=Loads!H23+Loads!G25',200,'=F23-E23',null,'Excludes dynamic loads'],
+ ['Positive','mA','=Loads!G23+Loads!G25+Loads!G30','=Loads!H23+Loads!G25+Loads!H30',200,'=F23-E23',null,'Excludes dynamic loads'],
  ['Negative','mA','=Loads!G24+Loads!G26','=Loads!H24+Loads!G26','=F23','=F24-E24',null,'Both LDO currents are nominal'],
  [],['Excitation LDO loss','W',null,'=(C14-C9)*E9/1000'],['Receiver LDO loss','W',null,'=(C14-C10)*E10/1000'],
  ['U207 input estimate','mA',150,350,null,null,null,'15 V source current for U207 only, §3']
@@ -114,9 +117,9 @@ table(d,'Eight-channel sine drive and adapter estimate',[23,16,18,20,21,16,16,17
  ['Other circuits',6,'W','System schematic §2, approximate aggregate'],
  ['Loss allowance',3,'W','System schematic §2, estimated'],
  ['Coil resistance',2.9,'Ω','System schematic, one-channel load test'],
- ['Shunt resistance',1,'Ω','BOM ledger, R703 and seven counterparts'],
+ ['Shunt resistance',1,'Ω','Two parallel 2 Ω parts per channel'],
  ['Trip note',252.665,'mA peak','Nominal positive crossing with sense offset network'],
- ['Clamp note',280.374,'mA peak','Power tree §9, nominal only'],
+ ['Clamp note',254.237,'mA peak','11.8 kΩ, 7.5 V nominal programming voltage'],
  [],['Comparison','RMS mA','Peak mA','Driver W','Board W','Input A','Spare W','Coil W/ea','Shunt W/ea'],
  ...[['Operating target',150,'=C17*SQRT(2)'],['Half drive','=C17/2','=C18*SQRT(2)'],['Drive off',0,0]].map(([name,rms,peak],i)=>{
  const y=i+17
@@ -132,9 +135,9 @@ table(d,'Eight-channel sine drive and adapter estimate',[23,16,18,20,21,16,16,17
  ,[],['Tone kHz','R Ω','L µH','Series µF','Path Ω','Path Vpk','DAC Vpk','Margin V','Shunt Ω'],
  ...Array.from({length:8},(_,i)=>{
  const y=i+34
- return [20+2*i,'=$C$11',79,22,'=SQRT((C'+y+'+J'+y+')^2+(2*PI()*B'+y+'*D'+y+'/1000-1000/(2*PI()*B'+y+'*E'+y+'))^2)','=F'+y+'*$D$17/1000','=$C$17/150*'+[1.717823, 1.737662, 1.759593, 1.783714, 1.810183, 1.839239, 1.871237, 1.906679][i],'=2.15-H'+y,'=$C$12']
+ return [20+2*i,'=$C$11',79,22,'=SQRT((C'+y+'+J'+y+')^2+(2*PI()*B'+y+'*D'+y+'/1000-1000/(2*PI()*B'+y+'*E'+y+'))^2)','=F'+y+'*$D$17/1000','=$C$17/150*'+tones[i],'=2.15-H'+y,'=$C$12']
  }),
- [],['DAC includes sample hold and scales the model from tools/check_brd01_analog.py. R, L and C edits affect only path columns.']
+ [],['Ideal DAC estimate includes sample hold and scales the model from tools/check_brd01_analog.py. R, L and C edits affect only path columns.']
 ],[5,16,26,33])
 d.getRange('D27:F29').conditionalFormats.add('cellIs',{operator:'lessThan',formula:0,format:{fill:'#FFDADA'}})
 table(g,'Regulator setpoints, startup and ripple',[25,17,17,17,17,18,56],[
@@ -160,7 +163,7 @@ table(v,'Open measurements and rejected alternatives',[26,89,38],[
  ['Topic','Review item','Design record'],
  ['Input protection','F201 holds a separate 3.15 A time-delay 0001.2509 insert. Verify inrush and derating.','BOM ledger, PROT'],
  ['Surge','Test D201 clamp and F202 branch fuse coordination at 15 V.','BOM ledger, PROT'],
- ['Current protection','Measure the divider, comparator trip and LMH6321 clamp before changing values.','Power tree §9'],
+ ['Current protection','Verify LMH6321 clamp and comparator. Calibrate each tone from zero.','Power tree §9'],
  ['ADC reference','Check U409 and U410. Measure REF minus AVDD1 on every power edge. Maximum +0.3 V.','Power tree §7 C7'],
  ['Isolated converter','Measure both outputs at idle, startup and eight-tone drive. Check converter spurs.','Power tree §7 C5'],
  ['Thermal','Measure each LMH6321 and board temperature. Verify capacitor ripple and heating.','Driver requirements §6'],
@@ -170,7 +173,7 @@ table(v,'Open measurements and rejected alternatives',[26,89,38],[
  ['5.3 V excitation','Rejected for DAC headroom. Retain 5 V and the 0.3–4.6 V tone limits.','Power tree §7 D2'],
  ['TPS62132','Fixed 3.3 V option. Keeping TPS62130A avoids another part number.','Power tree §4'],
  [],['Design record','Repository source'],
- ['Power tree','docs/phase2/power_tree_v2.md'],
+ ['Electrical revision','docs/phase2/brd01_150mA.md'],
  ['BOM ledger','hardware/brd-01/kicad/bom-to-cad.md'],
  ['System schematic','docs/phase2/system_schematic.md'],
  ['Driver requirements','docs/phase2/driver_power_requirements.md'],
