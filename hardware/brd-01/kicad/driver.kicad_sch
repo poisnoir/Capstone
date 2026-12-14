@@ -10,7 +10,7 @@
 		(rev "0.1")
 		(company "Team 25 | ELEC/COEN 490 | Concordia University")
 		(comment 1 "Eight-channel excitation and current feedback.")
-		(comment 2 "Hierarchy: DAC and bias on the left, eight CHk instances in the centre, sense and fault on the right.")
+		(comment 2 "DAC and bias at left, CH0–CH7 in centre, sense and faults at right.")
 	)
 	(lib_symbols
 		(symbol "74xGxx:74LVC2G07"
@@ -6932,16 +6932,6 @@
 		)
 		(uuid "63520ef1-3a28-4f39-a1ea-2194505f0bdd")
 	)
-	(label "FAULT3"
-		(at 355.6 276.86 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c7b29ba-03cd-4408-9576-c9cfe8a39191")
-	)
 	(label "I_SENSE7"
 		(at 654.05 320.04 180)
 		(effects
@@ -7123,12 +7113,12 @@
 		(uuid "a571b43d-7f03-40e2-a6c2-570e86e3e23e")
 	)
 	(label "FAULT4"
-		(at 355.6 340.36 0)
+		(at 355.6 340.36 180)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
 		(uuid "a8eede5c-d69b-41b0-bdde-46b07c0dda7f")
 	)
@@ -7864,7 +7854,7 @@
 		(uuid "f1139e07-cccb-4f80-83e0-f454cd3df8b9")
 	)
 	(label "DRIVER_FAULT_N"
-		(at 762 127 0)
+		(at 762 129.54 0)
 		(effects
 			(font
 				(size 1 1)
@@ -7935,7 +7925,7 @@
 			(at 1052.66 556.07 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7945,7 +7935,7 @@
 			(at 1052.66 556.07 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8011,7 +8001,7 @@
 			(at 562.81 149.72 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8021,7 +8011,7 @@
 			(at 562.81 149.72 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8168,7 +8158,7 @@
 			(at 517.96 104.45 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8178,7 +8168,7 @@
 			(at 517.96 104.45 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8247,7 +8237,7 @@
 			(at 555.75 288.35 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8257,7 +8247,7 @@
 			(at 555.75 288.35 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8427,7 +8417,7 @@
 			(at 349.18 367.17 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8437,7 +8427,7 @@
 			(at 349.18 367.17 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8585,7 +8575,7 @@
 			(at 103.97 85.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8595,7 +8585,7 @@
 			(at 103.97 85.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8742,7 +8732,7 @@
 			(at 716.75 414.24 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8752,7 +8742,7 @@
 			(at 716.75 414.24 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8821,7 +8811,7 @@
 			(at 565.35 212.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8831,7 +8821,7 @@
 			(at 565.35 212.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8979,7 +8969,7 @@
 			(at 576.07 407.53 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8989,7 +8979,7 @@
 			(at 576.07 407.53 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9058,7 +9048,7 @@
 			(at 123.58 92.21 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9068,7 +9058,7 @@
 			(at 123.58 92.21 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9149,7 +9139,7 @@
 			(at 501.2 509.1 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9159,7 +9149,7 @@
 			(at 501.2 509.1 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9228,7 +9218,7 @@
 			(at 368.92 244.05 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9238,7 +9228,7 @@
 			(at 368.92 244.05 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9385,7 +9375,7 @@
 			(at 403.79 122.23 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9395,7 +9385,7 @@
 			(at 403.79 122.23 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9621,7 +9611,7 @@
 			(at 744.47 182.53 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9631,7 +9621,7 @@
 			(at 744.47 182.53 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9697,7 +9687,7 @@
 			(at 516.69 215.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9707,7 +9697,7 @@
 			(at 516.69 215.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9776,7 +9766,7 @@
 			(at 387.25 291.04 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9786,7 +9776,7 @@
 			(at 387.25 291.04 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9855,7 +9845,7 @@
 			(at 553.21 414.17 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9865,7 +9855,7 @@
 			(at 553.21 414.17 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10113,7 +10103,7 @@
 			(at 573.53 531.37 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10123,7 +10113,7 @@
 			(at 573.53 531.37 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10271,7 +10261,7 @@
 			(at 550.67 480.54 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10281,7 +10271,7 @@
 			(at 550.67 480.54 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10605,7 +10595,7 @@
 			(at 550.67 348.37 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10615,7 +10605,7 @@
 			(at 550.67 348.37 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10705,7 +10695,7 @@
 			(at 372.21 86.67 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10715,7 +10705,7 @@
 			(at 372.21 86.67 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10799,7 +10789,7 @@
 			(at 519.23 136.75 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10809,7 +10799,7 @@
 			(at 519.23 136.75 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10880,7 +10870,7 @@
 			(at 406.33 240.89 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10890,7 +10880,7 @@
 			(at 406.33 240.89 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10959,7 +10949,7 @@
 			(at 548.13 94.19 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10969,7 +10959,7 @@
 			(at 548.13 94.19 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11059,7 +11049,7 @@
 			(at 375.54 369.71 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11069,7 +11059,7 @@
 			(at 375.54 369.71 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11155,7 +11145,7 @@
 			(at 110.32 90.94 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11165,7 +11155,7 @@
 			(at 110.32 90.94 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11313,7 +11303,7 @@
 			(at 482.15 506.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11323,7 +11313,7 @@
 			(at 482.15 506.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11392,7 +11382,7 @@
 			(at 70.32 71.49 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11402,7 +11392,7 @@
 			(at 70.32 71.49 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11628,7 +11618,7 @@
 			(at 483.42 255.41 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11638,7 +11628,7 @@
 			(at 483.42 255.41 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11941,7 +11931,7 @@
 			(at 493.58 374.96 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11951,7 +11941,7 @@
 			(at 493.58 374.96 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12020,7 +12010,7 @@
 			(at 520.5 293.34 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12030,7 +12020,7 @@
 			(at 520.5 293.34 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12099,7 +12089,7 @@
 			(at 552.23 504.67 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12109,7 +12099,7 @@
 			(at 552.23 504.67 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12356,7 +12346,7 @@
 			(at 406.54 275.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12366,7 +12356,7 @@
 			(at 406.54 275.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12435,7 +12425,7 @@
 			(at 406.23 211.03 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12445,7 +12435,7 @@
 			(at 406.23 211.03 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12671,7 +12661,7 @@
 			(at 514.86 542.26 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12681,7 +12671,7 @@
 			(at 514.86 542.26 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12750,7 +12740,7 @@
 			(at 70.32 63.63 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12760,7 +12750,7 @@
 			(at 70.32 63.63 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12829,7 +12819,7 @@
 			(at 519.94 420.99 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12839,7 +12829,7 @@
 			(at 519.94 420.99 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13066,7 +13056,7 @@
 			(at 517.96 83.1 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13076,7 +13066,7 @@
 			(at 517.96 83.1 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13301,7 +13291,7 @@
 			(at 540.8 250.49 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13311,7 +13301,7 @@
 			(at 540.8 250.49 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13401,7 +13391,7 @@
 			(at 562.41 135 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13411,7 +13401,7 @@
 			(at 562.41 135 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13480,7 +13470,7 @@
 			(at 1622.04 377.32 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13490,7 +13480,7 @@
 			(at 1622.04 377.32 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13634,7 +13624,7 @@
 			(at 516.69 230.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13644,7 +13634,7 @@
 			(at 516.69 230.8 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13949,7 +13939,7 @@
 			(at 557.33 72.46 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13959,7 +13949,7 @@
 			(at 557.33 72.46 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14028,7 +14018,7 @@
 			(at 742.15 -63.52 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14038,7 +14028,7 @@
 			(at 742.15 -63.52 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14107,7 +14097,7 @@
 			(at 370.94 531.31 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14117,7 +14107,7 @@
 			(at 370.94 531.31 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14201,7 +14191,7 @@
 			(at 520.5 280.88 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14211,7 +14201,7 @@
 			(at 520.5 280.88 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14280,7 +14270,7 @@
 			(at 349.63 260.56 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14290,7 +14280,7 @@
 			(at 349.63 260.56 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14437,7 +14427,7 @@
 			(at 545.59 156.18 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14447,7 +14437,7 @@
 			(at 545.59 156.18 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14616,7 +14606,7 @@
 			(at 747.82 16.82 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14626,7 +14616,7 @@
 			(at 747.82 16.82 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14709,7 +14699,7 @@
 			(at 116.67 134.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14719,7 +14709,7 @@
 			(at 116.67 134.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14788,7 +14778,7 @@
 			(at 483.42 240.41 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14798,7 +14788,7 @@
 			(at 483.42 240.41 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14867,7 +14857,7 @@
 			(at 48.73 -42.72 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14877,7 +14867,7 @@
 			(at 48.73 -42.72 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14946,7 +14936,7 @@
 			(at 98.26 31.64 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14956,7 +14946,7 @@
 			(at 98.26 31.64 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15025,7 +15015,7 @@
 			(at 372.21 403.76 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15035,7 +15025,7 @@
 			(at 372.21 403.76 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15119,7 +15109,7 @@
 			(at 519.94 340.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15129,7 +15119,7 @@
 			(at 519.94 340.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15198,7 +15188,7 @@
 			(at 81.29 225.12 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15208,7 +15198,7 @@
 			(at 81.29 225.12 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15274,7 +15264,7 @@
 			(at 574.8 468.18 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15284,7 +15274,7 @@
 			(at 574.8 468.18 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15353,7 +15343,7 @@
 			(at 474.53 375.2 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15363,7 +15353,7 @@
 			(at 474.53 375.2 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15432,7 +15422,7 @@
 			(at 543.34 115.78 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15442,7 +15432,7 @@
 			(at 543.34 115.78 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15532,7 +15522,7 @@
 			(at 375.54 498.53 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15542,7 +15532,7 @@
 			(at 375.54 498.53 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15626,7 +15616,7 @@
 			(at 122.31 222.56 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15636,7 +15626,7 @@
 			(at 122.31 222.56 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15753,7 +15743,7 @@
 			(at 517.4 467.26 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15763,7 +15753,7 @@
 			(at 517.4 467.26 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16066,7 +16056,7 @@
 			(at 517.4 491.15 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16076,7 +16066,7 @@
 			(at 517.4 491.15 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16145,7 +16135,7 @@
 			(at 566.93 341.46 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16155,7 +16145,7 @@
 			(at 566.93 341.46 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16224,7 +16214,7 @@
 			(at 478.34 112.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16234,7 +16224,7 @@
 			(at 478.34 112.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16382,7 +16372,7 @@
 			(at 549.4 536.18 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16392,7 +16382,7 @@
 			(at 549.4 536.18 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16482,7 +16472,7 @@
 			(at 370.94 466.78 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16492,7 +16482,7 @@
 			(at 370.94 466.78 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16653,7 +16643,7 @@
 			(at 478.34 127.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16663,7 +16653,7 @@
 			(at 478.34 127.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16732,7 +16722,7 @@
 			(at 552.23 375.04 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16742,7 +16732,7 @@
 			(at 552.23 375.04 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16832,7 +16822,7 @@
 			(at 370.94 277.48 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16842,7 +16832,7 @@
 			(at 370.94 277.48 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16926,7 +16916,7 @@
 			(at 110.5 286.56 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16936,7 +16926,7 @@
 			(at 110.5 286.56 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17157,7 +17147,7 @@
 			(at 519.94 352.1 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17167,7 +17157,7 @@
 			(at 519.94 352.1 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17236,7 +17226,7 @@
 			(at 566.93 331.54 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17246,7 +17236,7 @@
 			(at 566.93 331.54 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17394,7 +17384,7 @@
 			(at 66.05 194.4 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17404,7 +17394,7 @@
 			(at 66.05 194.4 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17627,7 +17617,7 @@
 			(at 77.94 149.53 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17637,7 +17627,7 @@
 			(at 77.94 149.53 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17861,7 +17851,7 @@
 			(at 564.95 198.81 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17871,7 +17861,7 @@
 			(at 564.95 198.81 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17940,7 +17930,7 @@
 			(at 69.05 178.98 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17950,7 +17940,7 @@
 			(at 69.05 178.98 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18019,7 +18009,7 @@
 			(at 372.21 149.93 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18029,7 +18019,7 @@
 			(at 372.21 149.93 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18191,7 +18181,7 @@
 			(at 375.54 242.16 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18201,7 +18191,7 @@
 			(at 375.54 242.16 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18677,7 +18667,7 @@
 			(at 134.45 401.36 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18687,7 +18677,7 @@
 			(at 134.45 401.36 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18756,7 +18746,7 @@
 			(at 370.94 340.5 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18766,7 +18756,7 @@
 			(at 370.94 340.5 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18928,7 +18918,7 @@
 			(at 370.94 212.95 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18938,7 +18928,7 @@
 			(at 370.94 212.95 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19022,7 +19012,7 @@
 			(at 94.45 122.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19032,7 +19022,7 @@
 			(at 94.45 122.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19101,7 +19091,7 @@
 			(at 577.09 392.81 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19111,7 +19101,7 @@
 			(at 577.09 392.81 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19337,7 +19327,7 @@
 			(at 519.94 405.99 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19347,7 +19337,7 @@
 			(at 519.94 405.99 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19494,7 +19484,7 @@
 			(at 406.85 332.95 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19504,7 +19494,7 @@
 			(at 406.85 332.95 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19573,7 +19563,7 @@
 			(at 574.55 515.35 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19583,7 +19573,7 @@
 			(at 574.55 515.35 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19729,7 +19719,7 @@
 			(at 551.94 225.09 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19739,7 +19729,7 @@
 			(at 551.94 225.09 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19829,7 +19819,7 @@
 			(at 575.82 454.08 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19839,7 +19829,7 @@
 			(at 575.82 454.08 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19910,7 +19900,7 @@
 			(at 341.56 498.53 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19920,7 +19910,7 @@
 			(at 341.56 498.53 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20067,7 +20057,7 @@
 			(at 557.33 84.92 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20077,7 +20067,7 @@
 			(at 557.33 84.92 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20225,7 +20215,7 @@
 			(at 125.56 394.22 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20235,7 +20225,7 @@
 			(at 125.56 394.22 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20304,7 +20294,7 @@
 			(at 98.26 -35.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20314,7 +20304,7 @@
 			(at 98.26 -35.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20383,7 +20373,7 @@
 			(at 386.94 227.54 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20393,7 +20383,7 @@
 			(at 386.94 227.54 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20540,7 +20530,7 @@
 			(at 115.4 401.6 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20550,7 +20540,7 @@
 			(at 115.4 401.6 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20853,7 +20843,7 @@
 			(at 514.86 527.26 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20863,7 +20853,7 @@
 			(at 514.86 527.26 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21010,7 +21000,7 @@
 			(at 571.7 278.64 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21020,7 +21010,7 @@
 			(at 571.7 278.64 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21089,7 +21079,7 @@
 			(at 744.47 167.53 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21099,7 +21089,7 @@
 			(at 744.47 167.53 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21321,7 +21311,7 @@
 			(at 762.1 123.16 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21331,7 +21321,7 @@
 			(at 762.1 123.16 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21402,7 +21392,7 @@
 			(at 126.83 124.51 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21412,7 +21402,7 @@
 			(at 126.83 124.51 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21481,7 +21471,7 @@
 			(at 96.53 255.84 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21491,7 +21481,7 @@
 			(at 96.53 255.84 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21791,7 +21781,7 @@
 			(at 367.92 118.42 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21801,7 +21791,7 @@
 			(at 367.92 118.42 270)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21885,7 +21875,7 @@
 			(at 519.23 161.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21895,7 +21885,7 @@
 			(at 519.23 161.91 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21964,7 +21954,7 @@
 			(at 348.67 331.68 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21974,7 +21964,7 @@
 			(at 348.67 331.68 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22200,7 +22190,7 @@
 			(at 367.96 307.55 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22210,7 +22200,7 @@
 			(at 367.96 307.55 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22279,7 +22269,7 @@
 			(at 571.3 262.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22289,7 +22279,7 @@
 			(at 571.3 262.62 180)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -23477,5 +23467,15 @@
 				)
 			)
 		)
+	)
+	(wire
+		(pts
+			(xy 762 127) (xy 762 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7afec37a-a3d3-4e4d-a55a-34b17f4fee2d")
 	)
 )

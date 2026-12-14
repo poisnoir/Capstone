@@ -8737,28 +8737,16 @@
 		)
 		(uuid "f351fdc1-78d8-48ed-bacd-94078c3e48f2")
 	)
-	(text "+/-12V"
+	(text "Bipolar analog rails   /   ±12 V"
 		(exclude_from_sim no)
-		(at 375.412 30.226 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
-				(bold yes)
-			)
-		)
+		(at 366.680769 26.73 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "1ef6c4e2-c94c-4cfb-850a-9a29ecdf4b45")
 	)
-	(text "+/- 15V and IN\n\n"
+	(text "15 V input and ±15 V rails"
 		(exclude_from_sim no)
-		(at 62.23 45.974 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
-				(bold yes)
-			)
-		)
+		(at 135.934615 27.186923 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "23907f73-f8f1-4883-8711-b476c5a5f073")
 	)
 	(text "C202 is the input reservoir. Confirm its ESR and add damping if cable and filter measurements require it."
@@ -8772,14 +8760,10 @@
 		)
 		(uuid "2720f007-1c12-4fdd-8d1f-37f382bb3f8c")
 	)
-	(text "3.3v\n"
+	(text "1.0 V   /   FPGA core and block RAM"
 		(exclude_from_sim no)
-		(at 234.442 157.988 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
+		(at 224.577692 156.953077 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "2f61c3bb-2cf0-4599-99ed-1a2d6b7bf91c")
 	)
 	(text "Check input inrush and fuse coordination, hot-plug ringing, CMC and inductor current ratings, and TVS clamp levels."
@@ -8793,67 +8777,28 @@
 		)
 		(uuid "38c65480-796e-4c32-b428-5244b1f07cf8")
 	)
-	(text "1.0V\n"
+	(text "3.3 V   /   digital I/O"
 		(exclude_from_sim no)
-		(at 446.024 156.972 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
+		(at 440.245385 156.953077 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "402f5608-4105-41ef-8df9-ed298415ffa6")
 	)
-	(text "1.8V\n"
+	(text "1.8 V   /   FPGA auxiliary"
 		(exclude_from_sim no)
-		(at 345.44 159.512 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
+		(at 333.553846 156.953077 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "54ad3e65-e970-4c7e-b247-d59ff06fd3bb")
 	)
-	(text "power sequence (for FPGA)"
+	(text "6 V   /   Intermediate rail and FPGA sequencing"
 		(exclude_from_sim no)
-		(at 77.978 159.766 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
+		(at 42.722308 156.953077 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "7551eea8-0ffb-4e41-9dfd-d7dd8826a6c0")
 	)
-	(text "6v\n"
+	(text "Receiver and excitation   /   5 V"
 		(exclude_from_sim no)
-		(at 202.438 157.48 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-		)
-		(uuid "7dca9517-0a88-4b25-85d3-58ee3701cc21")
-	)
-	(text "+/-15V\n"
-		(exclude_from_sim no)
-		(at 149.352 107.696 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "dc5b1bf1-9ce1-4fe2-b726-baae032a2118")
-	)
-	(text "5V\n"
-		(exclude_from_sim no)
-		(at 223.266 110.49 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-				(thickness 0.508)
-				(bold yes)
-			)
-		)
+		(at 209.727692 26.73 0)
+		(effects (font (size 2.54 2.54) (bold yes)) (justify left))
 		(uuid "fc592adc-c428-41f4-b4cf-7c1afee9a7f8")
 	)
 	(junction
@@ -12183,7 +12128,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "ffbcff5d-aac3-4cce-8c15-2a2a1af91432")
 		(property "Reference" "#PWR20165" (at 118.11 118.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 118.110 121.920 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 118.110 121.920 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "08fc9214-466f-4c0d-871e-9d4198479524"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20165") (unit 1))))
 	)
@@ -12194,7 +12139,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "48cf5ddc-5619-4923-a572-318d742f3efd")
 		(property "Reference" "#PWR20164" (at 273.05 58.42 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 268.100 58.420 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 268.100 58.420 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "3b4ec311-2f9b-4c04-a6a0-a4698251d1a1"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20164") (unit 1))))
 	)
@@ -12216,7 +12161,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "5a3dcb89-c99a-49a2-afc8-90355d5ace8f")
 		(property "Reference" "#PWR20162" (at 308.61 53.34 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 303.660 53.340 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 303.660 53.340 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "4755935c-1b95-46e9-ad33-21e87d2f3e02"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20162") (unit 1))))
 	)
@@ -12227,7 +12172,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "99c94f89-d98a-48d7-9c7c-6c6b137c4ff5")
 		(property "Reference" "#PWR20161" (at 139.7 106.68 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 139.700 110.490 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 139.700 110.490 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "45fbf4fd-59ec-4e4a-b5de-8da940097f74"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20161") (unit 1))))
 	)
@@ -12238,7 +12183,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1ce5ed0a-429e-43b6-ba4b-509d34953eef")
 		(property "Reference" "#PWR20160" (at 273.05 50.8 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 268.100 50.800 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 268.100 50.800 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "49c3830a-e9e6-419d-8265-b4191ffd86f3"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20160") (unit 1))))
 	)
@@ -12249,7 +12194,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f3f9b037-2c55-464c-ac7b-2b042f6c3997")
 		(property "Reference" "#PWR20159" (at 373.38 218.44 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 373.380 222.250 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 373.380 222.250 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "1ef1f07e-a264-43be-83a8-16dc04151607"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20159") (unit 1))))
 	)
@@ -12260,7 +12205,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "3d21c7c2-536e-4952-b850-a244fa47bac3")
 		(property "Reference" "#PWR20158" (at 300.99 45.72 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 305.940 45.720 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 305.940 45.720 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "e85a1055-b77f-4bc9-aa27-c28bd6be4224"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20158") (unit 1))))
 	)
@@ -12271,7 +12216,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "cb789e40-b964-4256-8681-26967a51e7a7")
 		(property "Reference" "#PWR20157" (at 300.99 40.64 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 306.320 40.640 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 306.320 40.640 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "3b4b6687-208f-472f-9564-52e283fa6605"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20157") (unit 1))))
 	)
@@ -12282,7 +12227,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "186fee4c-be69-4ab3-bb31-2351a1f72c8c")
 		(property "Reference" "#PWR20156" (at 148.59 34.29 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+15V_FUSED" (at 140.980 34.290 0) (effects (font (size 1 1))))
+		(property "Value" "+15V_FUSED" (at 140.980 34.290 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "c8899e53-0835-459d-a7d9-48830258af2f"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20156") (unit 1))))
 	)
@@ -12304,7 +12249,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "8a50f109-9e37-4c2a-8e76-b2b332e9dc72")
 		(property "Reference" "#PWR20154" (at 300.99 43.18 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 305.940 43.180 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 305.940 43.180 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "2cc980af-a1c7-4c5d-910f-a7c3661ee538"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20154") (unit 1))))
 	)
@@ -12315,7 +12260,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "a8841cf9-3537-4415-be3c-0ac9760670cf")
 		(property "Reference" "#PWR20153" (at 406.4 189.23 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+1V8_FPGA" (at 413.630 189.230 0) (effects (font (size 1 1))))
+		(property "Value" "+1V8_FPGA" (at 413.630 189.230 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "fbb364c5-a55a-42c1-abbe-8dd5abe31a9f"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20153") (unit 1))))
 	)
@@ -12326,7 +12271,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "b0f9964f-550a-412c-9948-83675a39fdc9")
 		(property "Reference" "#PWR20152" (at 264.16 67.31 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 264.160 71.120 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 264.160 71.120 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "b4d2476b-656b-4110-8363-7de49f438c44"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20152") (unit 1))))
 	)
@@ -12337,7 +12282,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "e56330c0-dcbb-48bb-bd76-097a97599b60")
 		(property "Reference" "#PWR20151" (at 389.89 218.44 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 389.890 222.250 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 389.890 222.250 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "4e82c244-2aa7-4105-9ec5-5fadae58fd14"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20151") (unit 1))))
 	)
@@ -12348,7 +12293,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "e8affebb-cff6-4b3c-8c60-bd3dea73b57b")
 		(property "Reference" "#PWR20150" (at 300.99 38.1 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 306.320 38.100 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 306.320 38.100 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "7d2d8d5f-2ddb-40ab-b638-11082b67feba"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20150") (unit 1))))
 	)
@@ -12359,7 +12304,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "72bec292-8654-4830-a8d6-68c7e499375e")
 		(property "Reference" "#PWR20149" (at 304.8 195.58 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+1V0_FPGA" (at 312.030 195.580 0) (effects (font (size 1 1))))
+		(property "Value" "+1V0_FPGA" (at 312.030 195.580 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "e30310e3-9552-45fa-bda5-378f53023479"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20149") (unit 1))))
 	)
@@ -12381,7 +12326,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "8246d69f-9a2f-4b4c-a068-f0095391db87")
 		(property "Reference" "#PWR20147" (at 309.88 200.66 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+1V0_FPGA" (at 317.110 200.660 0) (effects (font (size 1 1))))
+		(property "Value" "+1V0_FPGA" (at 317.110 200.660 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "41174d48-dde4-4463-9517-8db9699ffe74"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20147") (unit 1))))
 	)
@@ -12392,7 +12337,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "72382adb-4167-4c8c-818c-964fe430dc14")
 		(property "Reference" "#PWR20146" (at 106.68 24.13 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+15V_FUSED" (at 114.290 24.130 0) (effects (font (size 1 1))))
+		(property "Value" "+15V_FUSED" (at 114.290 24.130 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "679eb4a3-43c3-4c90-b95f-5c37daa28aca"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20146") (unit 1))))
 	)
@@ -12414,7 +12359,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "6f98435c-b869-40c0-95c2-5216b77cf997")
 		(property "Reference" "#PWR20144" (at 358.14 200.66 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 353.190 200.660 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 353.190 200.660 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "417d5eac-1f46-41a3-8f4e-41f7114d5059"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20144") (unit 1))))
 	)
@@ -12425,7 +12370,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "c33318dd-fc6d-441e-a156-947f8c0056fd")
 		(property "Reference" "#PWR20143" (at 120.65 102.87 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "-15V" (at 125.980 102.870 0) (effects (font (size 1 1))))
+		(property "Value" "-15V" (at 125.980 102.870 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "f979df3f-245f-4867-92e1-a557f10a68b1"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20143") (unit 1))))
 	)
@@ -12436,7 +12381,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f4b8ae4d-06d3-4d4d-b122-b2bbaacc9aa5")
 		(property "Reference" "#PWR20142" (at 256.54 200.66 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 251.590 200.660 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 251.590 200.660 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "787ac950-1b16-4fe4-896a-56480f281649"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20142") (unit 1))))
 	)
@@ -12458,7 +12403,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "ea8d37bc-9ba9-40ce-906f-97e5ccb0b7e1")
 		(property "Reference" "#PWR20140" (at 398.78 205.74 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+1V8_FPGA" (at 406.010 205.740 0) (effects (font (size 1 1))))
+		(property "Value" "+1V8_FPGA" (at 406.010 205.740 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "4992bac4-1f30-43d7-afa3-685722a3ebcc"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20140") (unit 1))))
 	)
@@ -12469,7 +12414,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "17c217f2-f869-4144-9034-2aa37dadff86")
 		(property "Reference" "#PWR20139" (at 358.14 203.2 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 353.190 203.200 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 353.190 203.200 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "55b3feb9-c3b2-4651-8bbf-a60fbc67814a"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20139") (unit 1))))
 	)
@@ -12480,7 +12425,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "5166a773-13e1-481a-afe6-783dfd22c6e8")
 		(property "Reference" "#PWR20138" (at 312.42 35.56 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 317.750 35.560 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 317.750 35.560 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "76f33802-8ad0-45c5-a473-4112ed5181c0"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/37c7b2d0-10ea-4407-950d-ab058ee3e191" (reference "#PWR20138") (unit 1))))
 	)
@@ -12507,22 +12452,22 @@
 		(dnp no)
 		(uuid "00e040ba-21ba-4f2d-bead-44cf31e706cf")
 		(property "Reference" "L201"
-			(at 82.55 28.956 0)
+			(at 82.474615 24.902308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "7448225007"
-			(at 82.55 37.084 0)
+			(at 82.474615 27.186923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -12541,7 +12486,7 @@
 			(at 82.55 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12551,7 +12496,7 @@
 			(at 82.55 33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12826,25 +12771,23 @@
 		(dnp no)
 		(uuid "08b7fe6e-17fd-43d6-ac05-5e0b783e45cf")
 		(property "Reference" "R210"
-			(at 281.686 184.404 0)
+			(at 279.865385 183.911538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "100k"
-			(at 281.686 186.944 0)
+			(at 279.865385 186.196154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -12862,7 +12805,7 @@
 			(at 342.9 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12872,7 +12815,7 @@
 			(at 342.9 243.84 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12905,25 +12848,23 @@
 		(dnp no)
 		(uuid "093045c1-449f-4930-869b-78e6eafb62c8")
 		(property "Reference" "C232"
-			(at 362.966 185.42 0)
+			(at 359.37 176.143846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 362.966 187.96 0)
+			(at 359.37 178.428462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -12941,7 +12882,7 @@
 			(at 363.22 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12951,7 +12892,7 @@
 			(at 363.22 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13018,7 +12959,7 @@
 			(at 341.63 556.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13028,7 +12969,7 @@
 			(at 341.63 556.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13064,25 +13005,23 @@
 		(dnp no)
 		(uuid "0c734efb-8ce7-44e6-ae10-30e59d4c29c1")
 		(property "Reference" "C201"
-			(at 101.854 53.848 0)
+			(at 102.122308 53.231538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.05 1.05)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1u / 50V"
-			(at 100.33 51.308 0)
+			(at 102.122308 55.287692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.05 1.05)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
@@ -13100,7 +13039,7 @@
 			(at -13.97 -455.93 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13110,7 +13049,7 @@
 			(at -13.97 -455.93 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13177,7 +13116,7 @@
 			(at -172.72 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13187,7 +13126,7 @@
 			(at -172.72 241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13373,22 +13312,22 @@
 		(dnp no)
 		(uuid "145bcc35-a858-428d-8dd0-721c08a8c64a")
 		(property "Reference" "R209"
-			(at 154.94 191.392 0)
+			(at 154.44 187.11 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.16 1.16)
 				)
 			)
 		)
 		(property "Value" "49.9k 0.1%"
-			(at 154.94 189.992 0)
+			(at 154.44 189.394615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.16 1.16)
 				)
 			)
 		)
@@ -13685,22 +13624,22 @@
 		(dnp no)
 		(uuid "1947cd73-2575-4037-80c3-9f5a6a94ce8e")
 		(property "Reference" "C214"
-			(at 262.636 87.122 0)
+			(at 260.217692 86.586923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.93 0.93)
 				)
 			)
 		)
 		(property "Value" "1u / 16V X7R"
-			(at 263.652 90.424 0)
+			(at 260.217692 88.643077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 0.93 0.93)
 				)
 			)
 		)
@@ -13919,22 +13858,22 @@
 		(dnp no)
 		(uuid "1e09c9b3-a066-492e-86ba-c15c6a7192c7")
 		(property "Reference" "C236"
-			(at 457.454 195.202 0)
+			(at 454.638462 193.963846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.16 1.16)
 				)
 			)
 		)
 		(property "Value" "3.3n"
-			(at 457.454 193.802 0)
+			(at 454.638462 196.248462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.16 1.16)
 				)
 			)
 		)
@@ -14076,7 +14015,7 @@
 		(dnp no)
 		(uuid "220ba963-340c-4ef3-b96f-1d8be7f4aa3c")
 		(property "Reference" "C238"
-			(at 93.98 198.46 90)
+			(at 91.841538 204.701538 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14086,7 +14025,7 @@
 			)
 		)
 		(property "Value" "1n"
-			(at 93.98 203.26 90)
+			(at 91.841538 206.986154 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -14110,7 +14049,7 @@
 			(at 93.98 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14120,7 +14059,7 @@
 			(at 93.98 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14153,25 +14092,23 @@
 		(dnp no)
 		(uuid "2216329a-b123-4cfc-8430-581b40f59e66")
 		(property "Reference" "C246"
-			(at 494.03 213.36 0)
+			(at 496.446923 214.068462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 494.03 215.9 0)
+			(at 496.446923 216.124615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -14189,7 +14126,7 @@
 			(at 514.35 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14199,7 +14136,7 @@
 			(at 514.35 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14498,7 +14435,7 @@
 			(at 497.84 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14508,7 +14445,7 @@
 			(at 497.84 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14539,25 +14476,23 @@
 		(fields_autoplaced yes)
 		(uuid "2abc967a-be5d-4cd0-b287-1a44858f1cad")
 		(property "Reference" "R204"
-			(at 388.62 62.2299 0)
+			(at 389.983846 63.055385 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.05 1.05)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "750"
-			(at 388.62 64.7699 0)
+			(at 389.983846 65.111538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.05 1.05)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -14656,7 +14591,7 @@
 			(at 273.05 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14666,7 +14601,7 @@
 			(at 273.05 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14730,7 +14665,7 @@
 			(at 261.62 553.72 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14740,7 +14675,7 @@
 			(at 261.62 553.72 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14887,7 +14822,7 @@
 			(at 227.33 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14897,7 +14832,7 @@
 			(at 227.33 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15101,25 +15036,23 @@
 		(dnp no)
 		(uuid "32fe1f59-651c-4b59-b09c-47e6f479f527")
 		(property "Reference" "C244"
-			(at 473.71 213.36 0)
+			(at 476.113846 214.068462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 473.71 215.9 0)
+			(at 476.113846 216.124615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -15137,7 +15070,7 @@
 			(at 556.26 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15147,7 +15080,7 @@
 			(at 556.26 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15216,7 +15149,7 @@
 			(at 515.62 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15226,7 +15159,7 @@
 			(at 515.62 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15292,7 +15225,7 @@
 			(at -118.11 -431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15302,7 +15235,7 @@
 			(at -118.11 -431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15347,6 +15280,7 @@
 		)
 		(property "Value" "GND"
 			(at 248.92 190.246 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -15527,7 +15461,7 @@
 			(at 273.05 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15537,7 +15471,7 @@
 			(at 273.05 76.2 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15801,25 +15735,23 @@
 		(dnp no)
 		(uuid "3bc8f1dd-2855-4ad4-a7d6-f3be0b47021d")
 		(property "Reference" "C240"
-			(at 309.88 203.708 0)
+			(at 316.876154 204.701538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "22u / 25V X7R"
-			(at 309.88 206.248 0)
+			(at 316.876154 206.986154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
@@ -15837,7 +15769,7 @@
 			(at 289.56 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15847,7 +15779,7 @@
 			(at 289.56 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15958,22 +15890,22 @@
 		(dnp no)
 		(uuid "3e395bab-8e9f-4b13-9919-3fdb10efce8e")
 		(property "Reference" "U208"
-			(at 271.78 200.66 90)
+			(at 269.584615 169.518462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.4 1.4)
 				)
 			)
 		)
 		(property "Value" "TPS62130ARGTR"
-			(at 274.066 200.152 90)
+			(at 269.584615 172.031538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.4 1.4)
 				)
 			)
 		)
@@ -15992,7 +15924,7 @@
 			(at 271.78 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16002,7 +15934,7 @@
 			(at 271.78 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16119,7 +16051,7 @@
 			(at 149.86 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16129,7 +16061,7 @@
 			(at 149.86 34.29 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16159,22 +16091,22 @@
 		(dnp no)
 		(uuid "3f57ba88-ce69-4da3-896f-14b9e1edc286")
 		(property "Reference" "R216"
-			(at 162.814 207.772 0)
+			(at 148.271538 206.986154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.05 1.05)
 				)
 			)
 		)
 		(property "Value" "10.0k 0.1%"
-			(at 162.814 206.372 0)
+			(at 148.271538 209.270769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.05 1.05)
 				)
 			)
 		)
@@ -16315,22 +16247,22 @@
 		(dnp no)
 		(uuid "464bacc1-4ab0-4610-9e42-e3bee20dbc57")
 		(property "Reference" "C225"
-			(at 172.974 191.646 0)
+			(at 172.945385 187.338462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
 		(property "Value" "22u / 25V X7R"
-			(at 172.974 189.23 0)
+			(at 172.945385 189.623077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
@@ -16394,25 +16326,23 @@
 		(dnp no)
 		(uuid "4883ad27-e74e-4b05-8af8-4ab5622a8379")
 		(property "Reference" "C242"
-			(at 453.39 213.36 0)
+			(at 455.780769 214.068462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 453.39 215.9 0)
+			(at 455.780769 216.124615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -16430,7 +16360,7 @@
 			(at 473.71 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16440,7 +16370,7 @@
 			(at 473.71 236.22 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16507,7 +16437,7 @@
 			(at 287.02 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16517,7 +16447,7 @@
 			(at 287.02 49.53 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16610,22 +16540,22 @@
 		(dnp no)
 		(uuid "4c4db8cb-65b8-4c79-afba-69834d683909")
 		(property "Reference" "R208"
-			(at 104.14 197.234 0)
+			(at 104.178462 177.057692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.12 1.12)
 				)
 			)
 		)
 		(property "Value" "1.00M"
-			(at 104.14 195.834 0)
+			(at 104.178462 179.342308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.12 1.12)
 				)
 			)
 		)
@@ -16780,6 +16710,7 @@
 		)
 		(property "Value" "GND"
 			(at 298.45 91.44 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16845,25 +16776,23 @@
 		(dnp no)
 		(uuid "50e22b1c-11c4-4027-9824-92a4ce6b346c")
 		(property "Reference" "D201"
-			(at 112.014 32.766 90)
+			(at 113.773846 30.613846 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "SMBJ18A"
-			(at 115.316 34.29 90)
+			(at 113.773846 32.898462 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "accubot:ST_SMBJ_DO-214AA_DS1283"
@@ -16963,7 +16892,7 @@
 			(at 118.11 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16973,7 +16902,7 @@
 			(at 118.11 109.22 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17197,7 +17126,7 @@
 			(at 328.93 389.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17207,7 +17136,7 @@
 			(at 328.93 389.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17351,7 +17280,7 @@
 			(at 173.99 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17361,7 +17290,7 @@
 			(at 173.99 233.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17663,25 +17592,23 @@
 		(dnp no)
 		(uuid "5d9f83ff-dac5-4696-9db0-ecf18cc2809a")
 		(property "Reference" "C233"
-			(at 413.512 199.136 0)
+			(at 419.912308 199.446923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "22u / 25V X7R"
-			(at 413.512 201.676 0)
+			(at 419.912308 201.731538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
@@ -17699,7 +17626,7 @@
 			(at 320.04 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17709,7 +17636,7 @@
 			(at 320.04 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17819,22 +17746,22 @@
 		(dnp no)
 		(uuid "6012837a-b2a3-4d49-8c83-9b1fe5a37ca4")
 		(property "Reference" "C228"
-			(at 208.28 196.342 0)
+			(at 209.270769 196.705385 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.07 1.07)
 				)
 			)
 		)
 		(property "Value" "1u / 16V"
-			(at 210.058 198.12 0)
+			(at 209.270769 198.99 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.07 1.07)
 				)
 			)
 		)
@@ -17934,7 +17861,7 @@
 			(at 176.53 562.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17944,7 +17871,7 @@
 			(at 176.53 562.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18055,22 +17982,22 @@
 		(dnp no)
 		(uuid "60b1cdaa-eab1-4a7b-bad9-931d83855aad")
 		(property "Reference" "L205"
-			(at 295.91 190.246 90)
+			(at 296.086154 188.480769 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "XFL4020-222MEC"
-			(at 295.91 192.246 90)
+			(at 296.086154 190.765385 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -18089,7 +18016,7 @@
 			(at 295.91 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18099,7 +18026,7 @@
 			(at 295.91 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18169,7 +18096,7 @@
 			(at 407.67 -90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18179,7 +18106,7 @@
 			(at 407.67 -90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18209,22 +18136,22 @@
 		(dnp no)
 		(uuid "64275caf-70db-46a8-8c59-b741ae327105")
 		(property "Reference" "L207"
-			(at 496.57 185.76 90)
+			(at 496.675385 181.398462 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "XFL4020-222MEC"
-			(at 496.57 190.56 90)
+			(at 496.675385 183.683077 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -18243,7 +18170,7 @@
 			(at 496.57 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18253,7 +18180,7 @@
 			(at 496.57 187.96 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18367,22 +18294,22 @@
 		(dnp no)
 		(uuid "65e4c391-f77d-431f-beb7-445f21d90efb")
 		(property "Reference" "R219"
-			(at 385.318 212.852 0)
+			(at 383.13 215.439231 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.07 1.07)
 				)
 			)
 		)
 		(property "Value" "20k 0.1%"
-			(at 385.318 210.852 0)
+			(at 383.13 217.723846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.07 1.07)
 				)
 			)
 		)
@@ -18401,7 +18328,7 @@
 			(at 389.89 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18411,7 +18338,7 @@
 			(at 389.89 212.09 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18444,25 +18371,23 @@
 		(dnp no)
 		(uuid "681e55b1-c781-4b2d-931d-483b86cbf53d")
 		(property "Reference" "R211"
-			(at 395.224 181.864 0)
+			(at 393.867692 181.398462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "100k"
-			(at 394.97 183.642 0)
+			(at 393.867692 183.683077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -18480,7 +18405,7 @@
 			(at 462.28 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18490,7 +18415,7 @@
 			(at 462.28 95.25 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18600,7 +18525,7 @@
 		(dnp no)
 		(uuid "6b7bf9fa-f055-455a-8590-471d86a79456")
 		(property "Reference" "C219"
-			(at 59.182 189.484 0)
+			(at 50.718462 185.510769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18610,7 +18535,7 @@
 			)
 		)
 		(property "Value" "EEU-FR1V680 68u / 35V"
-			(at 51.562 186.182 0)
+			(at 50.718462 187.795385 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18634,7 +18559,7 @@
 			(at 66.04 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18644,7 +18569,7 @@
 			(at 66.04 186.69 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18754,22 +18679,22 @@
 		(dnp no)
 		(uuid "6e3cd133-2819-438d-b86f-d788a8922fee")
 		(property "Reference" "C222"
-			(at 88.9 180.34 0)
+			(at 89.328462 176.143846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "100n / 50V"
-			(at 88.9 181.74 0)
+			(at 89.328462 178.428462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -18869,7 +18794,7 @@
 			(at 382.27 389.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18879,7 +18804,7 @@
 			(at 382.27 389.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19228,25 +19153,23 @@
 		(fields_autoplaced yes)
 		(uuid "73be3159-7d45-4564-8105-fe1f93536ace")
 		(property "Reference" "U206"
-			(at 482.2033 177.8 0)
+			(at 479.997692 169.518462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.4 1.4)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "TPS62130ARGTR"
-			(at 482.2033 180.34 0)
+			(at 479.997692 172.031538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.4 1.4)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm_ThermalVias"
@@ -19261,7 +19184,7 @@
 				(justify left)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 480.06 193.04 0)
 			(hide yes)
 			(show_name no)
@@ -19449,6 +19372,7 @@
 		)
 		(property "Value" "GND"
 			(at 480.06 210.82 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19548,7 +19472,7 @@
 			(at 237.49 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19558,7 +19482,7 @@
 			(at 237.49 46.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19669,25 +19593,23 @@
 		(dnp no)
 		(uuid "770522e5-791e-4c37-b7c1-3184ba07a0cf")
 		(property "Reference" "C239"
-			(at 238.76 206.01 0)
+			(at 234.858462 202.873846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.16 1.16)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "3.3n"
-			(at 238.76 208.55 0)
+			(at 234.858462 205.158462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.16 1.16)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -19705,7 +19627,7 @@
 			(at 232.41 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19715,7 +19637,7 @@
 			(at 232.41 247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19838,6 +19760,7 @@
 		)
 		(property "Value" "GND"
 			(at 137.16 209.55 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19903,22 +19826,22 @@
 		(dnp no)
 		(uuid "7a1b1fc7-aa42-4785-99d0-0781cbd5b4e2")
 		(property "Reference" "R215"
-			(at 143.51 218.78 90)
+			(at 143.930769 224.349231 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.06 1.06)
 				)
 			)
 		)
 		(property "Value" "100k"
-			(at 143.51 223.58 90)
+			(at 143.930769 226.633846 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.06 1.06)
 				)
 			)
 		)
@@ -19937,7 +19860,7 @@
 			(at 143.51 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19947,7 +19870,7 @@
 			(at 143.51 220.98 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19980,22 +19903,22 @@
 		(dnp no)
 		(uuid "7b8dfec7-8706-4f57-90b2-5a642a01fc85")
 		(property "Reference" "U209"
-			(at 378.46 191.77 0)
+			(at 371.478462 169.518462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.4 1.4)
 				)
 			)
 		)
 		(property "Value" "TPS62130ARGTR"
-			(at 369.062 205.994 0)
+			(at 371.478462 172.031538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.4 1.4)
 				)
 			)
 		)
@@ -20014,7 +19937,7 @@
 			(at 373.38 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20024,7 +19947,7 @@
 			(at 373.38 200.66 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20105,22 +20028,22 @@
 		(dnp no)
 		(uuid "7d7e9edd-5a5c-4564-930d-2f0690cbe09a")
 		(property "Reference" "C224"
-			(at 165.1 203.454 0)
+			(at 161.750769 181.398462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
 		(property "Value" "18p C0G"
-			(at 165.354 201.546 0)
+			(at 161.750769 183.683077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
@@ -20261,25 +20184,23 @@
 		(dnp no)
 		(uuid "7dba7153-8dee-49ff-b35d-11c43afa78b9")
 		(property "Reference" "C229"
-			(at 245.872 186.69 0)
+			(at 241.255385 186.653077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.14 1.14)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "10u / 25V"
-			(at 246.38 193.04 0)
+			(at 241.255385 188.937692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.14 1.14)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
@@ -20297,7 +20218,7 @@
 			(at 344.17 387.35 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20307,7 +20228,7 @@
 			(at 344.17 387.35 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20417,22 +20338,22 @@
 		(dnp no)
 		(uuid "80bbe7c0-2445-41ce-aff2-c31a20b54038")
 		(property "Reference" "U207"
-			(at 124.46 184.23 0)
+			(at 124.968462 183.683077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.4 1.4)
 				)
 			)
 		)
 		(property "Value" "TPSM63604RDLR"
-			(at 124.46 186.23 0)
+			(at 124.968462 186.196154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.4 1.4)
 				)
 			)
 		)
@@ -20643,6 +20564,7 @@
 		)
 		(property "Value" "GND"
 			(at 352.044 190.754 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20708,22 +20630,22 @@
 		(dnp no)
 		(uuid "83439919-e7ad-4b89-9ce9-90f0c15d9f16")
 		(property "Reference" "C204"
-			(at 249.936 46.098 0)
+			(at 248.109231 45.463846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "10u / 16V X7R"
-			(at 248.92 48.26 0)
+			(at 248.109231 47.748462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -20787,22 +20709,22 @@
 		(dnp no)
 		(uuid "867b9d00-def9-4a35-b72c-7428d45be958")
 		(property "Reference" "C234"
-			(at 452.628 172.466 0)
+			(at 449.612308 166.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "10u / 25V X7R"
-			(at 453.39 170.434 0)
+			(at 449.612308 168.604615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -20866,25 +20788,23 @@
 		(dnp no)
 		(uuid "8e93e868-6f4a-426b-8a0e-19c47695bda9")
 		(property "Reference" "C245"
-			(at 483.87 213.36 0)
+			(at 486.280385 214.068462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 483.87 215.9 0)
+			(at 486.280385 216.124615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -20902,7 +20822,7 @@
 			(at 453.39 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20912,7 +20832,7 @@
 			(at 453.39 360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21022,22 +20942,22 @@
 		(dnp no)
 		(uuid "8ffbc158-4bcd-49f8-8d08-593acdfc2ef0")
 		(property "Reference" "C223"
-			(at 96.52 191.008 0)
+			(at 95.725385 170.432308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "100n / 50V"
-			(at 96.52 188.976 0)
+			(at 95.725385 172.716923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -21179,25 +21099,23 @@
 		(dnp no)
 		(uuid "943b25cf-689e-4ebf-817b-75ecf31f9813")
 		(property "Reference" "R217"
-			(at 294.894 207.772 0)
+			(at 290.831538 206.072308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.06 1.06)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "4.99k 0.1%"
-			(at 295.148 205.994 0)
+			(at 290.831538 208.128462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.06 1.06)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -21215,7 +21133,7 @@
 			(at 262.89 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21225,7 +21143,7 @@
 			(at 262.89 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21336,25 +21254,23 @@
 		(dnp no)
 		(uuid "9455ccc6-8e68-4565-8b37-d90e50733321")
 		(property "Reference" "C241"
-			(at 342.9 200.66 0)
+			(at 339.493846 202.873846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.16 1.16)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "3.3n"
-			(at 342.9 203.2 0)
+			(at 339.493846 205.158462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.16 1.16)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -21372,7 +21288,7 @@
 			(at 276.86 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21382,7 +21298,7 @@
 			(at 276.86 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21665,7 +21581,7 @@
 			(at 228.6 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21675,7 +21591,7 @@
 			(at 228.6 35.56 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21711,24 +21627,23 @@
 		(dnp no)
 		(uuid "9934033c-f0d3-4a08-a348-dcc9252513af")
 		(property "Reference" "Q201"
-			(at 95.25 44.45 270)
+			(at 98.695385 43.407692 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.05 1.05)
 				)
 			)
 		)
 		(property "Value" "DMP6023LE-13"
-			(at 78.486 51.562 270)
+			(at 98.695385 45.463846 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.05 1.05)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Package_TO_SOT_SMD:SOT-223-3_TabPin2"
@@ -21746,7 +21661,7 @@
 			(at 210.82 537.21 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21756,7 +21671,7 @@
 			(at 210.82 537.21 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21796,25 +21711,23 @@
 		(dnp no)
 		(uuid "9a3e9619-5872-4e09-9ad2-21730e3ab0c8")
 		(property "Reference" "R206"
-			(at 369.57 107.9499 0)
+			(at 367.137692 108.290769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "121k"
-			(at 369.57 110.4899 0)
+			(at 367.137692 110.575385 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -21966,22 +21879,22 @@
 		(dnp no)
 		(uuid "9cf7f85c-ba6b-4bd1-ad94-9064ed034900")
 		(property "Reference" "C213"
-			(at 246.634 97.79 0)
+			(at 243.311538 99.609231 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.07 1.07)
 				)
 			)
 		)
 		(property "Value" "10u / 16V X7R"
-			(at 250.952 100.076 0)
+			(at 243.311538 101.665385 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.07 1.07)
 				)
 			)
 		)
@@ -22134,6 +22047,7 @@
 		)
 		(property "Value" "GND"
 			(at 411.734 207.264 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -22200,25 +22114,23 @@
 		(fields_autoplaced yes)
 		(uuid "a5507c34-286a-430a-ad2e-ff8eb67b0e43")
 		(property "Reference" "C207"
-			(at 381 59.6899 0)
+			(at 381.987692 60.770769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.0 1.0)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "4.7u"
-			(at 381 62.2299 0)
+			(at 381.987692 62.826923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.0 1.0)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
@@ -22281,25 +22193,23 @@
 		(dnp no)
 		(uuid "a9371404-bb04-4f15-8bfa-60bd59155dc3")
 		(property "Reference" "R218"
-			(at 294.894 214.63 0)
+			(at 290.831538 214.296923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.06 1.06)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "20k 0.1%"
-			(at 294.894 217.17 0)
+			(at 290.831538 216.353077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.06 1.06)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -22317,7 +22227,7 @@
 			(at 293.37 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22327,7 +22237,7 @@
 			(at 293.37 229.87 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22361,25 +22271,23 @@
 		(dnp no)
 		(uuid "aa8b5927-1466-4df5-b550-8d1d7f86c673")
 		(property "Reference" "C216"
-			(at 378.714 105.918 0)
+			(at 376.961538 107.376923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "4.7u"
-			(at 378.714 108.458 0)
+			(at 376.961538 109.661538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric"
@@ -22519,22 +22427,22 @@
 		(dnp no)
 		(uuid "abffd2a9-1449-47bc-933c-1e0309d9a616")
 		(property "Reference" "R221"
-			(at 511.81 206.502 0)
+			(at 501.244615 204.244615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "20k 0.1%"
-			(at 511.81 205.102 0)
+			(at 501.244615 206.529231 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -22791,25 +22699,23 @@
 		(dnp no)
 		(uuid "ad6bc5b2-ab4f-4719-afcc-1d917af98a9e")
 		(property "Reference" "C243"
-			(at 463.55 213.36 0)
+			(at 465.947308 214.068462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 463.55 215.9 0)
+			(at 465.947308 216.124615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -22827,7 +22733,7 @@
 			(at 515.62 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22837,7 +22743,7 @@
 			(at 515.62 237.49 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22870,22 +22776,22 @@
 		(dnp no)
 		(uuid "af720cc6-703f-41c1-92f7-9a4a04d7ed93")
 		(property "Reference" "F201"
-			(at 69.85 24.13 0)
+			(at 69.909231 24.216923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "0031.8201"
-			(at 72.39 28.4 0)
+			(at 69.909231 26.501538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -22973,22 +22879,22 @@
 		(dnp no)
 		(uuid "b2c6ae6c-7674-4f32-8104-28398fb59f86")
 		(property "Reference" "C221"
-			(at 81.534 194.694 0)
+			(at 81.103846 193.963846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.05 1.05)
 				)
 			)
 		)
 		(property "Value" "10u / 50V X7R"
-			(at 81.534 193.294 0)
+			(at 81.103846 196.248462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.05 1.05)
 				)
 			)
 		)
@@ -23206,25 +23112,23 @@
 		(dnp no)
 		(uuid "ba8b9ecb-8a2e-45d1-ad3e-a5ba93bc403a")
 		(property "Reference" "C231"
-			(at 348.234 185.674 0)
+			(at 342.692308 186.196154 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.14 1.14)
 				)
-				(justify right)
 			)
 		)
 		(property "Value" "10u / 25V"
-			(at 348.234 188.214 0)
+			(at 342.692308 188.480769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.14 1.14)
 				)
-				(justify right)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
@@ -23242,7 +23146,7 @@
 			(at 234.95 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -23252,7 +23156,7 @@
 			(at 234.95 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -23285,22 +23189,22 @@
 		(dnp no)
 		(uuid "bbbf0064-d179-4200-a71e-e47e0925cbc7")
 		(property "Reference" "C237"
-			(at 521.462 192.532 0)
+			(at 526.146923 190.993846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "22u / 25V X7R"
-			(at 526.796 190.246 0)
+			(at 526.146923 193.278462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -23599,22 +23503,22 @@
 		(dnp no)
 		(uuid "bedbe278-062a-4580-9b10-27a873d82662")
 		(property "Reference" "R212"
-			(at 504.952 196.98 0)
+			(at 508.326923 176.829231 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "61.9k 0.1%"
-			(at 504.952 195.58 0)
+			(at 508.326923 179.113846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -23913,22 +23817,22 @@
 		(dnp no)
 		(uuid "c754b7c7-6256-4be4-b20f-b6120c0d2af9")
 		(property "Reference" "L206"
-			(at 397.764 190.786 90)
+			(at 397.523077 188.480769 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "XFL4020-222MEC"
-			(at 397.764 192.786 90)
+			(at 397.523077 190.765385 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -23947,7 +23851,7 @@
 			(at 397.51 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -23957,7 +23861,7 @@
 			(at 397.51 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -23993,22 +23897,22 @@
 		(dnp no)
 		(uuid "c7ab3bfc-b9d7-4f7f-a610-1091d8a4ff43")
 		(property "Reference" "C205"
-			(at 257.556 62.738 0)
+			(at 253.592308 60.313846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
 		(property "Value" "1u / 16V X7R"
-			(at 257.556 60.738 0)
+			(at 253.592308 62.598462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.1 1.1)
+					(size 1.25 1.25)
 				)
 			)
 		)
@@ -24027,7 +23931,7 @@
 			(at 264.16 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -24037,7 +23941,7 @@
 			(at 264.16 58.42 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -24149,25 +24053,23 @@
 		(fields_autoplaced yes)
 		(uuid "cb276da4-c72c-4fe1-9340-a698db887894")
 		(property "Reference" "R203"
-			(at 370.84 62.2299 0)
+			(at 372.620769 62.826923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "121k"
-			(at 370.84 64.7699 0)
+			(at 372.620769 65.111538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.12 1.12)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -24307,7 +24209,7 @@
 		(dnp no)
 		(uuid "d1a8bb68-ee2f-4116-8d7a-f1c804c133d6")
 		(property "Reference" "R220"
-			(at 394.97 213.28 90)
+			(at 397.98 209.727692 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24317,7 +24219,7 @@
 			)
 		)
 		(property "Value" "24.9k 0.1%"
-			(at 394.97 211.28 90)
+			(at 397.98 212.012308 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24341,7 +24243,7 @@
 			(at 394.97 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -24351,7 +24253,7 @@
 			(at 394.97 205.74 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -24396,6 +24298,7 @@
 		)
 		(property "Value" "GND"
 			(at 256.794 190.246 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -24462,22 +24365,22 @@
 		(fields_autoplaced yes)
 		(uuid "d4365996-701f-4399-9d96-b79e0e7973a9")
 		(property "Reference" "R214"
-			(at 107.62 207.01 90)
+			(at 108.976154 218.409231 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
 		(property "Value" "13.0k 1%"
-			(at 106.22 207.01 90)
+			(at 108.976154 220.693846 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
@@ -24808,7 +24711,7 @@
 			(at 509.27 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -24818,7 +24721,7 @@
 			(at 509.27 63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -24848,22 +24751,22 @@
 		(dnp no)
 		(uuid "d96014b8-de34-474d-aebc-11995789e707")
 		(property "Reference" "C227"
-			(at 193.294 191.9 0)
+			(at 193.278462 187.338462 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
 		(property "Value" "22u / 25V X7R"
-			(at 193.294 188.976 0)
+			(at 193.278462 189.623077 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
@@ -25117,7 +25020,7 @@
 			(at 308.61 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -25127,7 +25030,7 @@
 			(at 308.61 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -25194,7 +25097,7 @@
 			(at 374.65 336.55 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -25204,7 +25107,7 @@
 			(at 374.65 336.55 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -25234,22 +25137,22 @@
 		(dnp no)
 		(uuid "dd92aec6-849e-47c0-b498-8ee310d00ac0")
 		(property "Reference" "R213"
-			(at 99.314 205.486 0)
+			(at 99.152308 210.641538 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.02 1.02)
 				)
 			)
 		)
 		(property "Value" "118k"
-			(at 99.314 204.086 0)
+			(at 99.152308 212.697692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.02 1.02)
 				)
 			)
 		)
@@ -25563,6 +25466,7 @@
 		)
 		(property "Value" "GND"
 			(at 359.156 190.5 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -25784,22 +25688,22 @@
 		(dnp no)
 		(uuid "eb817a62-2d5b-40c0-8827-88d7c7b75855")
 		(property "Reference" "C235"
-			(at 468.63 179.578 0)
+			(at 465.833077 166.32 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "100n / 25V X7R"
-			(at 468.63 178.178 0)
+			(at 465.833077 168.604615 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -25863,25 +25767,23 @@
 		(dnp no)
 		(uuid "ee2c68e3-ce07-4edf-9435-aa41a6385a76")
 		(property "Reference" "C230"
-			(at 259.334 186.436 0)
+			(at 256.562308 176.372308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "100n"
-			(at 259.08 193.04 0)
+			(at 256.562308 178.656923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
@@ -25899,7 +25801,7 @@
 			(at 330.2 331.47 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -25909,7 +25811,7 @@
 			(at 330.2 331.47 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -25942,22 +25844,22 @@
 		(dnp no)
 		(uuid "f0909b65-9ddf-49d1-b07b-309d71394e5a")
 		(property "Reference" "C220"
-			(at 73.914 181.74 0)
+			(at 73.336154 173.630769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
 		(property "Value" "10u / 50V X7R"
-			(at 73.914 180.34 0)
+			(at 73.336154 175.915385 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.1 1.1)
 				)
 			)
 		)
@@ -26022,25 +25924,23 @@
 		(dnp no)
 		(uuid "f3dd39b3-7d43-4600-b4ed-aa82a7427338")
 		(property "Reference" "R207"
-			(at 388.62 107.9499 0)
+			(at 394.781538 111.260769 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.02 1.02)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "7.5k"
-			(at 388.62 110.4899 0)
+			(at 394.781538 113.316923 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.02 1.02)
 				)
-				(justify left)
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -26103,22 +26003,22 @@
 		(dnp no)
 		(uuid "f48c12de-da75-4be0-baad-ee978597202a")
 		(property "Reference" "C226"
-			(at 184.404 204.216 0)
+			(at 182.997692 203.787692 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
 		(property "Value" "22u / 25V X7R"
-			(at 184.404 202.562 0)
+			(at 182.997692 206.072308 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
-					(size 1.27 1.27)
+					(size 1.15 1.15)
 				)
 			)
 		)
@@ -26216,7 +26116,7 @@
 			(at 139.7 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -26226,7 +26126,7 @@
 			(at 139.7 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)

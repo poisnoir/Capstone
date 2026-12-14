@@ -1120,7 +1120,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -1154,6 +1154,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5be8a08c-d131-4fcb-9d31-06823f50aefb") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPS7A4701RGWR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "503c5113-cc2f-46ca-9cca-7903bcc44674") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Table 4-1, Sections 6.5.1 and 7.2.2" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b826eb50-75d4-4ea6-b07c-c96c9cc9ce8d") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/4bb3432e-6e6e-41b9-9b5d-6d9b6e702bc8")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -2901,7 +2904,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/878/87831/878311420_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -2923,6 +2926,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "07a73f4c-001a-4209-93af-32272965748d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "87831-1420" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9be23ff7-73e4-4ea4-aeb0-e5e0d9ef7a1a") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "e90f93b1-26ed-4ab5-b8e9-742131c59388") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/614162cc-0cd7-4442-a94b-a0cb48a1e83e/86af88d2-9f8d-42bb-bd6e-968ce05118f7")
 		(sheetname "/fpga/")
 		(sheetfile "fpga.kicad_sch")
@@ -3745,7 +3751,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -3780,6 +3786,9 @@
 			)
 		)
 		(property ki_fp_filters "VQFN*1EP*3x3mm*P0.5mm*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "df15c18a-32cc-4af1-8e03-28a047faa019") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPS62130ARGTR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "8a5a0614-b629-4860-bef2-7e169e5d26fb") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Sections 8.3 and 9.2, Table 9-2" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "cbac43ed-cbbc-4210-a3c7-faede75eb3b9") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/3e395bab-8e9f-4b13-9919-3fdb10efce8e")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -4712,7 +4721,7 @@
 				)
 			)
 		)
-		(property "Value" "249k"
+		(property "Value" "24.9k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "878f5e16-ead8-4a9c-b924-39f3c1981c80")
@@ -7325,7 +7334,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -7360,6 +7369,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a5f1ae6e-bc9a-4a57-b77a-64b7a85ee330") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b3c29860-1dc5-44e1-9c43-33b12481eb92") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1520dc0f-3bea-441d-ac05-4c83e88f6de8") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/aade23ad-741f-4f65-8893-60dbd9cb404c")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -8079,7 +8091,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -8106,6 +8118,9 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "Manufacturer" "Nexperia" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7c70e899-bb82-4299-ba0c-4219fd5068fb") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BAS70H,115" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7bf8b4b0-a82b-4c75-940c-dc12beac1389") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "cac163e5-bec8-4cff-b46b-3ffb19b9fe7a") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/6cf4de18-70da-4a5d-930e-d40e521aa338")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -10291,7 +10306,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/pdfs/xfl4020.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10318,6 +10333,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
+		(property "Manufacturer" "Coilcraft" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "21ef354f-4548-4e71-928a-fa8d7c9bbc17") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "XFL4020-102MEC" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1afe6652-a9e9-4be9-b9bd-5862c05ba6dc") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1c8b8f4c-da85-41df-a4fb-dfa68a03736d") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/2e9f52d8-3d32-4301-a8c7-860e44eb8896")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -10657,7 +10675,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -10684,6 +10702,9 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "Manufacturer" "Nexperia" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f13390b6-7b2f-4c79-a4ac-b0312e00681e") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BAS70H,115" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "0ea4371b-0234-430d-9625-a61e25866aa8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "077a34e1-8d2f-4337-8ea4-69373aa7191c") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/1ee878b1-99a2-4d42-a03c-824bc2238142")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -11906,7 +11927,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "Local flash supply bypass at U502.8 and U502.4"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12369,7 +12390,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12403,6 +12424,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f04374b7-2d06-4833-b0d2-849e92260a7d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA2192IDR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "855c71bb-09f6-4694-8800-9cda92079872") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9c596821-e990-4df4-b5da-4b8cd9347623") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/a6086639-85bc-4956-81a1-e42de52fd573")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -14872,7 +14896,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/7448225007.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -14894,6 +14918,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Wurth" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "8c6e53db-6f41-47c6-8acb-419216e8a47d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "7448225007" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "dc49e762-8959-42a6-92d9-c699dfff20bc") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c4076039-de08-4205-ae06-c8c58c6c3eee") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/00e040ba-21ba-4f2d-bead-44cf31e706cf")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -20570,7 +20597,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -20605,6 +20632,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1a810433-7227-4869-884c-e9a0951b6036") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2006cfc5-3afc-4225-ba0f-a6b1ac2c64ed") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c356fe0c-d148-4eec-bc59-6f93a0f1d36c") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/e5325257-b41c-4022-8b0c-f9cfa6d8a850")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -22989,7 +23019,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -23024,6 +23054,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "JST" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "12c35005-a719-4df6-981c-c627b6bd3b88") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "B2B-PH-K-S" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f3410e2e-c081-421d-b43c-bd00f45bf259") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "fcf5f72e-0c9d-4899-b82a-16098e972a35") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/0558bf0d-4c26-4630-a1fa-afd31ee5f801")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -23741,6 +23774,8 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Schurter" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a172e342-1a87-4c78-a55e-31369c1291a8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5272ce35-dee8-4f72-a195-54e0bfe1d9c7") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/af720cc6-703f-41c1-92f7-9a4a04d7ed93")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -27918,6 +27953,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4e6ffe58-65d3-4f15-b877-c8d6f311f719") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPSM63604RDLR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a9e47601-ab24-4213-8a18-30b48377249a") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Section 8.3.7 and Fig. 8-1" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "ea6941f9-940c-45e6-b5e4-f1d9e650e0b2") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/80bbe7c0-2445-41ce-aff2-c31a20b54038")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -28272,7 +28310,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -28306,6 +28344,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d24e8caf-5e02-4893-acad-21ab12e5661d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA192IDBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9e00cb81-66a2-4018-9eae-e2cde5e816e8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4f9b1532-24ef-4bc6-b43d-89e10b19aff8") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/0f325dde-b038-49d6-a2cc-e70bd65ba9e1")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -29890,7 +29931,7 @@
 				)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "20k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "00095dcf-c4c9-40f2-875a-c070fc0e6203")
@@ -30505,7 +30546,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -30540,6 +30581,9 @@
 			)
 		)
 		(property ki_fp_filters "VQFN*1EP*3x3mm*P0.5mm*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "eccd39b3-a04a-4daa-9c42-e72121872760") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPS62130ARGTR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d81d0392-bb05-4593-bebc-d60464b609a7") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Sections 8.3 and 9.2, Table 9-2" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "96fe81c2-7fa1-4be4-b3bc-6c8d1ef7f095") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/7b8dfec7-8706-4f57-90b2-5a642a01fc85")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -31483,7 +31527,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac80508.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -31517,6 +31561,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "ffc814b4-c280-4f55-8d8b-0685322596fd") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "DAC80508MRTET" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "e53af471-1e71-49f4-a610-f69eac01de93") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "632c5eeb-9362-47e3-9b65-e52780a19c1d") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/93340f12-4589-4a51-ae6c-00bd5d1b942f")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -32243,7 +32290,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -32277,6 +32324,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c92530ae-8d21-44cf-8864-f8973971121d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA2192IDR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b5692c1d-2532-4f44-9d03-7386196f038b") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d2953a82-fb4c-4a2d-917c-9e5ca144f784") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/a1f11171-7d35-4f87-a55d-7b382167f86d")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -35002,7 +35052,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -35037,6 +35087,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c669e9e2-1fc1-4b74-9790-983568b82e1d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "0fa5b65e-a20c-48f3-935b-81f1b3fd601d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "591b34ce-8132-42b4-a804-a23c5385bbc2") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/55fe10e0-e0a5-4e6a-9c8e-bbbe20a1d8b6")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -36863,7 +36916,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -36898,6 +36951,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "e2abd561-7b32-46eb-ba08-e574db5a2eb9") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "86cc3457-f45e-4220-a039-eaa54c746a16") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7026b19b-5336-43dc-8268-eb68247f92b7") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/f36c2c62-beb2-4165-b5b8-53ee6565789a")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -38725,7 +38781,7 @@
 				)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "20k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "a88f2650-70b5-4ffb-b338-166e927e690e")
@@ -39052,7 +39108,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -39087,6 +39143,9 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "863c7ea9-456a-466d-acf4-e226b9a69507") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9e75187e-ac2f-49fa-a4b7-3f1caed94e54") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d4a6a78a-942c-4c76-9690-5f6f19c75e61") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/b871734d-0e5f-408f-9844-4e3b72205324")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -42939,7 +42998,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -42974,6 +43033,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b6df34e4-5ef1-4873-a57b-ce3179372c8d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d0347f4c-b98e-442b-adb8-1d1e963ec90c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1286371c-f92d-44e0-a101-05cde91aca36") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/ae3f6e33-04fc-4dde-87fb-37c8b0b8acb1")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -49931,7 +49993,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.we-online.com/components/products/datasheet/7447714047.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -49954,6 +50016,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
+		(property "Manufacturer" "Wurth" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "79494b24-4a68-441f-a107-10c870069cef") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "7447714047" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "92b51d12-6733-4312-8301-ca9b826e9fc3") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f27a88b0-f122-45d4-aaff-4f74cd6dab1c") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/09b7bcb8-c7f4-43da-85e8-1f220e14b765")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -53283,7 +53348,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -53317,6 +53382,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "3af42c31-4dba-4674-947c-26c48dc1edce") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "ADA4940-2ACPZ" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "e3240faa-bfed-42b1-a61e-68bb8ba8e4e7") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "e616d4b5-0768-453f-baa9-3dbffebf948e") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/6d90adb8-d745-4897-9379-d7089320237f")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -55187,7 +55255,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/pdfs/xfl4020.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -55214,6 +55282,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
+		(property "Manufacturer" "Coilcraft" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "357a6beb-8bfa-4ba4-b968-acd244c138de") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "XFL4020-222MEC" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4aa670d8-1c2a-4c04-a25e-d1eb365b59d3") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c2d8011a-1fe6-4725-8bd4-6c24ac7019c7") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/c754b7c7-6256-4be4-b20f-b6120c0d2af9")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -55553,7 +55624,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -55588,6 +55659,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a2d526f0-5582-47c6-9737-81b0c388a1aa") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7a7e3454-f068-49f3-81a6-4533721728d8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9db661d9-3161-4d05-8011-80a7ce9b5818") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/51c90242-0cb3-40a1-80f9-fdc7f8cc9d54")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -56112,7 +56186,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/pdfs/xfl4020.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -56139,6 +56213,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
+		(property "Manufacturer" "Coilcraft" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "56a4a437-5716-4fa9-b12e-038bbdfad96b") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "XFL4020-222MEC" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "129c0792-4442-4688-96a6-0f74a54931e6") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "aa826a4e-6f57-459c-8f51-1df2cc8db476") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/64275caf-70db-46a8-8c59-b741ae327105")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -56480,7 +56557,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.sameskydevices.com/product/resource/pj-079bh.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -56507,6 +56584,9 @@
 			)
 		)
 		(property ki_fp_filters "BarrelJack*")
+		(property "Manufacturer" "SameSky" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "8245e89e-7ea6-4713-bcec-1f032610be53") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "PJ-079BH" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5a67dc2c-d74d-4ebd-9e63-a7b807124eac") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "907b35a3-4ee1-45e8-a3ec-8caab6292b11") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/9a773e2f-d3f4-4f0d-9ae7-9de99b854b49")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -57876,7 +57956,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -57910,6 +57990,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "47409dcd-a4b0-471b-8e7f-298030d9cdf8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA192IDBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "50c99c0e-8480-4596-8d7c-0a7309d4432a") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "bfeeec7e-4c1b-4018-af79-d1c7cb4d2b5b") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/7d2b633e-f96b-42c2-8f50-364ab72173d8")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -62585,7 +62668,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "VCCO bulk (C550 bank 0, C551 shared HR)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -63483,7 +63566,7 @@
 				)
 			)
 		)
-		(property "Value" "49.9k"
+		(property "Value" "4.99k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "81208507-3463-4105-97f9-90902884b113")
@@ -64260,7 +64343,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://gct.co/files/drawings/usb4110.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -64287,6 +64370,9 @@
 			)
 		)
 		(property ki_fp_filters "USB*C*Receptacle*")
+		(property "Manufacturer" "GCT" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "408639c7-9149-4eff-b234-a56ba4d45d94") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "USB4110-GF-A" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "536e5330-a188-4e3f-9bb1-c192c62bbc72") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "66a15005-ce81-40c0-82fd-bbb5d7fda05a") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/cd90386d-3d3c-4218-87d8-6392ee0e1a21")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -66766,7 +66852,7 @@
 				)
 			)
 		)
-		(property "Value" "619k"
+		(property "Value" "61.9k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "76232ba3-e8ba-4cd0-a753-2094b5561248")
@@ -67265,7 +67351,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.diodes.com/datasheet/download/DMP6023LE.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -67291,6 +67377,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "DiodesInc" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d70de6e9-1d9c-4f6b-b6fb-861ef974671d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "DMP6023LE-13" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "93519a2c-e4b0-4489-bf9f-ae2c4de4bb88") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f2e22b36-13b7-4930-baae-a5e19bbf2277") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/9934033c-f0d3-4a08-a348-dcc9252513af")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -67694,7 +67783,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/tps62130.pdf"
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps62130a.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -67729,6 +67818,9 @@
 			)
 		)
 		(property ki_fp_filters "VQFN*1EP*3x3mm*P0.5mm*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4dc693f8-3775-43d2-b02a-34ca0baed85c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPS62130ARGTR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7cc4ca0a-0fe3-48b8-9613-b6e7096786e3") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Sections 8.3 and 9.2, Table 9-2" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "11f41e9a-86cd-4112-bd2e-74be5aa9872c") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/73be3159-7d45-4564-8105-fe1f93536ace")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -69983,6 +70075,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "6314f779-2584-43c1-bc7d-7fe59199d60c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "LT3045EDD-1#TRPBF" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "891399d1-627c-49d3-a2ea-a86461d7cb32") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions p. 13, ILIM p. 28" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "727f1040-0751-4e29-8ad5-c63a536146a3") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/560b207b-47ad-4b81-bf1c-67a843ce45b4")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -72291,7 +72386,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -72318,6 +72413,9 @@
 			)
 		)
 		(property ki_fp_filters "Texas*DRT*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9403bdd0-0ae2-4c11-9253-989179ad34ab") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPD2EUSB30DRTR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2732ee84-a243-4a39-b099-6449fb82f863") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4bd414bf-a6b2-416b-8238-60dea191ddce") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/6e82363c-48d7-4b80-b367-b4f1a197b9fc")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -73027,7 +73125,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -73062,6 +73160,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "JST" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "8b89e114-3063-4b8c-a746-bea5249d3e5e") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BM02B-GHS-TBT" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4e60e035-1171-48fb-a46c-ebc62777647c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "254373e7-fdb0-4df8-bd81-eccfdd743517") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/616dd511-4dc5-44be-b4e5-cb59507c0cce")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -74443,6 +74544,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ST" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "ca02210d-f6d8-40b8-ac43-1071a6da8e81") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "SMBJ18A" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2f4ff960-3eb4-4299-9709-a9678bd19b88") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Electrical characteristics p. 3" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5e3043a0-1080-4e39-8738-865d4b540a7f") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/50e22b1c-11c4-4027-9824-92a4ce6b346c")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -75671,7 +75775,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.winbond.com/resource-files/w25q64jv%20revj%2003272018%20plus.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -75705,6 +75809,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Winbond" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c11b147a-8648-45ff-a5da-094ed56287c8") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "W25Q64JVSSIQ" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "638ddddd-f1d5-4767-844a-1e13fad5090c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "0d0d0250-6107-4d43-8f85-850e1ef7518a") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/614162cc-0cd7-4442-a94b-a0cb48a1e83e/21087134-100c-468f-9068-e8873a77a5e2")
 		(sheetname "/fpga/")
 		(sheetfile "fpga.kicad_sch")
@@ -76052,7 +76159,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -76086,6 +76193,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f7ec6099-6cac-43bd-9de1-ef8337b4923a") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPS7A4701RGWR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2ddd0d9a-fdc5-4296-8a98-386e5b4fb977") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Table 4-1, Sections 6.5.1 and 7.2.2" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "19ef7ce8-3508-48cd-9f15-c3c774bd9414") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/962b03e4-bb30-41f6-9bae-1072d499bb60")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -84603,7 +84713,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -84630,6 +84740,9 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "Manufacturer" "Nexperia" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a49384f9-3b90-4082-b61c-2146e6a8e1fe") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BAS70H,115" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f0b3d00a-5ef0-46e5-b62a-69097b32cf27") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1768609c-6d9a-4bb4-a62c-b8841dad6729") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/6821e355-76d4-4be9-83b3-8118f2efc62d")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -88006,7 +88119,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -88040,6 +88153,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9bf4546d-504e-4c67-b3dd-cb23007209c7") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA192IDBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5665a1ca-f9c5-48f0-bc99-59fbea56d423") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "da085c08-3f21-43cc-9012-d678ee8df06b") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/828bd905-06f8-413f-a563-fb1ca69c16ff")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -91823,7 +91939,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -91857,6 +91973,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5ac9b33d-0876-4561-8942-2d487ac1a0a0") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "ADR434BRZ" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "16c51f73-2802-49f9-ad73-1c1987943884") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "25d40293-dea0-4194-891c-475a90d018ab") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/62f1e889-9e64-4608-af88-2f682e0d3f1d")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -92204,7 +92323,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BZX38450_SER.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -92231,6 +92350,9 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "Manufacturer" "Nexperia" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "dbd44f16-8565-4316-a9c3-0b9d68e16fb1") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BZX38450-C12X" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "aed9ffd4-820a-4aa6-aa9e-ee5ce9b0f037") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "149e9769-db0b-47b0-a676-c93736b9a8b0") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/2cd666bd-72b3-4497-acbe-3122ad5f1d22")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -95278,7 +95400,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.jst-mfg.com/product/pdf/eng/ePH.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -95313,6 +95435,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "JST" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "34a061ca-d87d-4429-9f1f-aa0457c86db6") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "B2B-PH-K-S" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "6bac8cae-4389-43c3-86c9-0265afb41414") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "482e6201-c4d2-41c3-a2e8-da9799d6a6d2") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/63f824e8-9608-4636-94db-f7576b8d6c2b")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -97592,7 +97717,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/pdfs/xfl4020.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -97619,6 +97744,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
+		(property "Manufacturer" "Coilcraft" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "748ad6a5-2ef0-4391-8fae-0bcc1600c9d6") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "XFL4020-222MEC" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "6197f83e-d225-4d4b-b995-91a2aaa3959e") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2b553b51-2c7d-420b-8261-2fd15b26791e") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/60b1cdaa-eab1-4a7b-bad9-931d83855aad")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -100595,7 +100723,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -100629,6 +100757,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "bb566123-bee3-4540-b6d3-b6b423da8cc0") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA2192IDR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d9308503-dbfe-44f9-a800-2c46568fcb36") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c25cb9f7-87f7-4174-a111-39032b2720e7") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/d771a0bb-b553-49bf-acf9-abe9127a47a3")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -102505,7 +102636,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -102540,6 +102671,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "42e2e9cb-3fe4-4cc0-8970-c9d7b2575306") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a33a18c7-d588-4447-aa87-fc828bd25d63") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "be2ee723-6a02-4897-b38c-277152f80789") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/adb21dde-1acc-420d-814f-cba22cf198bc")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -104877,7 +105011,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.coilcraft.com/pdfs/xfl4020.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -104904,6 +105038,9 @@
 			)
 		)
 		(property ki_fp_filters "Choke_* *Coil* Inductor_* L_*")
+		(property "Manufacturer" "Coilcraft" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "ec29f298-ed6a-4e62-bf7e-c48d4f2b2db6") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "XFL4020-102MEC" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "d71ec5df-f7ba-4c42-9a1b-72f81491cdfc") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7fa05c52-dd29-48dd-b44a-372eaee6b56f") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/992d67f1-187d-4c7e-8ef1-565a4dee82e7")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -105717,7 +105854,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -105752,6 +105889,9 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a3854420-2ab8-46f0-aea0-f60e98000639") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "e3937471-611f-4cf1-97b4-8e330681c36d") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "4ca1c8ea-f8a6-4e15-9509-b782cf8ce858") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/833d02a3-1fe1-4f9d-9459-318b0142b8f6")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -110202,7 +110342,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -110236,6 +110376,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "179e7694-8eb0-4198-bd4f-eaa015e7c251") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "AD7768-4BSTZ-RL7" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "6389ad3d-6178-4d3f-bdd8-4a08c5e18256") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Tables 3 and 10" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7a3fb121-f118-45d4-a554-db5548a5a323") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/90677bac-dd59-4483-8d8d-d243c64d78bb")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -111831,7 +111974,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -111865,6 +112008,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "29a17944-f470-4a6c-a90b-2945b65d126b") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "OPA2192IDR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "0b2d4e48-256e-4019-976b-a44f3c75a23a") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "ba7fdb5c-3936-42aa-adf0-dbcae6ab5e89") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/90787da9-7255-48fb-8c7a-4b6b17703cf5")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -114808,7 +114954,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/393/3930/39301020_sd.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -114843,6 +114989,9 @@
 			)
 		)
 		(property ki_fp_filters "Connector*:*_1x??_*")
+		(property "Manufacturer" "Molex" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "a9154734-98d3-43db-b9a2-5b6069fabfe9") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "39-30-1020" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "03201fe9-090c-464d-bcdc-86e577dcf525") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "f27c9a0b-9af6-4b4c-ad3c-56580cf548db") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/7a1b499e-9b33-44fe-a68a-35ba483ebee3")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -116265,7 +116414,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -116300,6 +116449,9 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "631fe714-1dcd-40f6-8dbe-1003d07d87a9") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "1b1232cf-9ae2-420f-9edf-3e8b655494db") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "939f5f08-d726-477e-86d5-35d23b0ded73") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/92effc3c-e3db-42d1-a3b2-72e8c42f24ac")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -117311,6 +117463,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "0a22f648-92b7-4e9a-817f-897b6a427f45") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "LT3093EMSE#TRPBF" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b2c1eeef-6146-4a86-a0cf-037bb310ecf3") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions p. 15, ILIM p. 25" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "67c7d315-0ef7-47dc-bd66-20a813fb10c1") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/37c7b2d0-10ea-4407-950d-ab058ee3e191/ac64dc6d-cd42-422a-b20c-456e668b0fa7")
 		(sheetname "/power/")
 		(sheetfile "power.kicad_sch")
@@ -119804,7 +119959,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -119831,6 +119986,9 @@
 			)
 		)
 		(property ki_fp_filters "Texas*DRT*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b335512b-3d19-44cc-b0aa-61eb31aaecc3") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "TPD2EUSB30DRTR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "0bbdfb1d-20f9-47df-a02e-89ea3e1906ba") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2ba98626-5812-4a89-9168-444eca917600") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/1e7ea821-dced-4e77-a47d-753913008d55/e3cc35cd-9d94-4865-bbbe-76cda1d1ccd1")
 		(sheetname "/connectors/")
 		(sheetfile "connectors.kicad_sch")
@@ -121282,7 +121440,7 @@
 				)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "20k 0.1%"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(uuid "8cc1ae01-b277-4e8b-b755-98e4bd1d970a")
@@ -123517,7 +123675,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "VCCAUX and XADC (C548 at G8/G7)"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -123835,7 +123993,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina163.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -123869,6 +124027,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "05a5982d-1f52-4f19-a3a8-584122480306") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "INA163UA" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "584be80b-b639-4362-aad5-7e9f1f260b9c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pinout and gain equation, pp. 1-2, 6, 8" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "b1de659f-1592-4c5d-9263-d1d8e749b365") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/3b20c97f-c5be-4ffc-99f0-eaa1c4aa5253")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -124287,7 +124448,7 @@
 				)
 			)
 		)
-		(property "Description" ""
+		(property "Description" "VCCINT and shared 1.0 V reserve"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -124592,7 +124753,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -124619,6 +124780,9 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "Manufacturer" "Nexperia" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9a40740b-73d0-48ef-af7e-981c58f9534a") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BAS70H,115" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "736da20b-8cf6-42d6-8702-66adcb2bbcf2") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "7efec623-91a5-4990-b9af-303044e1b326") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/8906393b-b55a-43ae-a2aa-03b9be102b84")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")
@@ -125198,7 +125362,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -125233,6 +125397,9 @@
 			)
 		)
 		(property ki_fp_filters "SG-* SOT*")
+		(property "Manufacturer" "TI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9d3c571f-01dc-40f5-a09a-604694c51025") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "5f73b879-45bb-4827-8497-4b0ee5d26d91") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "9e79a90c-a5d6-465c-af93-9d4f76f2d595") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/963d0b44-04aa-4871-9468-a88682a422be/c682e7b6-5451-49d3-84ef-3da0abc2ffa2")
 		(sheetname "/driver/")
 		(sheetfile "driver.kicad_sch")
@@ -127121,7 +127288,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://ftdichip.com/wp-content/uploads/2021/10/DS_FT231X.pdf"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -127156,6 +127323,9 @@
 			)
 		)
 		(property ki_fp_filters "QFN*4x4mm*P0.5mm*")
+		(property "Manufacturer" "FTDI" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "dac2cb99-78e5-4865-9dcf-67f03473aa0c") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "FT231XQ" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2f7226ac-5a52-4ff3-94e3-c8af6a545130") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Pin functions and application circuit" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c26a0072-1621-42cd-97fc-9b8e336748a0") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/614162cc-0cd7-4442-a94b-a0cb48a1e83e/b4dea303-fe72-420c-b95b-c37ae2c32dd2")
 		(sheetname "/fpga/")
 		(sheetfile "fpga.kicad_sch")
@@ -128080,7 +128250,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 0 0 0)
 			(unlocked yes)
 			(layer "F.Fab")
@@ -128107,6 +128277,9 @@
 			)
 		)
 		(property ki_fp_filters "TO-???* *_Diode_* *SingleDiode* D_*")
+		(property "Manufacturer" "Nexperia" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "c8cdc60e-b8ad-488f-a86d-925426c5e444") (effects (font (size 1 1) (thickness 0.15))))
+		(property "MPN" "BAS70H,115" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "2b0d2f51-e36d-43f8-bd8e-cea92a7216e4") (effects (font (size 1 1) (thickness 0.15))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid "df883ebd-0aa7-40b4-b201-14ddb8a0eb18") (effects (font (size 1 1) (thickness 0.15))))
 		(path "/0fb3cf57-3d6d-4e45-b58e-c90ee5551265/8ff8bab9-3dc8-44ed-b0a5-fbaabaa076d6")
 		(sheetname "/receiver/")
 		(sheetfile "receiver.kicad_sch")

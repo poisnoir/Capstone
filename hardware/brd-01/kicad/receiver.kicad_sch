@@ -8073,7 +8073,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f2b3e451-0dc5-4a60-9a21-fb6aa779b5fd")
 		(property "Reference" "#PWR20255" (at 406.4 58.42 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 411.730 58.420 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 411.730 58.420 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "4ef62d55-36d0-4e86-8a7e-e19f810486da"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20255") (unit 1))))
 	)
@@ -8095,7 +8095,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "6092bdd0-9f05-4e17-90d7-c89d28075840")
 		(property "Reference" "#PWR20254" (at 434.34 349.25 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 429.390 349.250 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 429.390 349.250 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "9468c16e-80ce-4816-bd72-ad129a862e3c"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20254") (unit 1))))
 	)
@@ -8106,7 +8106,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "d4036a8b-0b6f-4b00-a793-d97738219989")
 		(property "Reference" "#PWR20253" (at 259.08 162.56 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 253.750 162.560 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 253.750 162.560 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "f5ec8be6-8469-47ac-96c8-05dfea4279b9"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20253") (unit 1))))
 	)
@@ -8128,7 +8128,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "47ca72dd-3b5c-4ff2-bb5a-3c7dc32262da")
 		(property "Reference" "#PWR20252" (at 364.49 76.2 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 76.200 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 76.200 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "3b771690-b0b2-4aa6-ba5d-f0cc2d1cfb38"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20252") (unit 1))))
 	)
@@ -8139,7 +8139,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "280a50e4-15fa-48ff-afcf-6f0d06231ffe")
 		(property "Reference" "#PWR20251" (at 518.16 62.23 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 518.160 66.040 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 518.160 66.040 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "9dca864c-523c-4871-95c7-b2b7f527b849"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20251") (unit 1))))
 	)
@@ -8150,7 +8150,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "c106a47d-525f-4fa0-997b-546f34359e9f")
 		(property "Reference" "#PWR20250" (at 401.32 173.99 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 401.320 177.800 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 401.320 177.800 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "6fc6ca83-243b-4234-aea4-9cf19b3c4837"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20250") (unit 1))))
 	)
@@ -8161,7 +8161,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1ba0e7df-f892-4d09-8150-9ca55f43f54d")
 		(property "Reference" "#PWR20249" (at 364.49 101.6 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 101.600 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 101.600 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "1cc825fd-441b-4b4e-b20c-2543a113b0f6"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20249") (unit 1))))
 	)
@@ -8172,7 +8172,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "169a41a9-5e3c-4ac5-bac0-6d3c60536127")
 		(property "Reference" "#PWR20248" (at 364.49 68.58 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 68.580 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 68.580 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "96a8ca79-7526-44fc-ad7c-0b82d16fc00d"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20248") (unit 1))))
 	)
@@ -8194,7 +8194,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "37e82ab1-7a35-44f9-9e96-efccfc9547c1")
 		(property "Reference" "#PWR20247" (at 364.49 93.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 93.980 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 93.980 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "26d9af56-5a25-4027-8746-29f8cce4f931"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20247") (unit 1))))
 	)
@@ -8205,7 +8205,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "fdc5e566-fc99-4449-bc36-fbd973c3dce2")
 		(property "Reference" "#PWR20246" (at 434.34 344.17 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 429.010 344.170 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 429.010 344.170 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "c8bfb430-d666-4a97-9789-2afc221d09f3"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20246") (unit 1))))
 	)
@@ -8216,7 +8216,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "2b26e226-e4ca-4060-a756-a9dafb5c58ba")
 		(property "Reference" "#PWR20245" (at 386.08 210.82 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 386.080 214.630 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 386.080 214.630 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "163eea9d-38ac-4c13-ac1e-524e117169e8"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20245") (unit 1))))
 	)
@@ -8227,7 +8227,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "bcf69e60-f230-4b40-8f79-0f4b3233d4cb")
 		(property "Reference" "#PWR20244" (at 260.35 250.19 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 255.020 250.190 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 255.020 250.190 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "47cfbbb1-843e-4030-9afa-9234182b8b3a"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20244") (unit 1))))
 	)
@@ -8238,7 +8238,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "fc14f35a-94f7-4631-855d-bb47f1741559")
 		(property "Reference" "#PWR20243" (at 331.47 71.12 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 326.520 71.120 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 326.520 71.120 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "cd66e126-ceba-49bd-be80-17e20005ed95"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20243") (unit 1))))
 	)
@@ -8249,7 +8249,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "7fd002c6-20fa-4adf-a8a6-2c02c3478819")
 		(property "Reference" "#PWR20242" (at 394.97 60.96 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 400.300 60.960 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 400.300 60.960 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "c88c8ea8-4f28-472b-a30b-a98c9133afbf"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20242") (unit 1))))
 	)
@@ -8260,7 +8260,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "09286041-8af6-4275-85bd-1d9794fca9c7")
 		(property "Reference" "#PWR20241" (at 257.81 356.87 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 252.480 356.870 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 252.480 356.870 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "f885b99c-8fab-49d0-94b4-b6b6b56e5524"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20241") (unit 1))))
 	)
@@ -8271,7 +8271,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "4c1e31b5-bd8d-44de-b6af-18c76e33b1d1")
 		(property "Reference" "#PWR20240" (at 331.47 53.34 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 326.520 53.340 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 326.520 53.340 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "d63d443e-dc3c-4bdb-9db3-840d46811798"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20240") (unit 1))))
 	)
@@ -8282,7 +8282,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "a63d336a-6d40-47b1-8db7-db2e5c185318")
 		(property "Reference" "#PWR20239" (at 383.54 245.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 383.540 248.920 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 383.540 248.920 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "cf0c79f5-542e-4b74-8eed-7f6b6f447ad3"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20239") (unit 1))))
 	)
@@ -8304,7 +8304,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "e514dfd5-7d0f-4f07-94c2-920160330840")
 		(property "Reference" "#PWR20237" (at 401.32 245.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 401.320 248.920 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 401.320 248.920 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "f1fffb64-19fe-4e16-ae0e-21bc5a314265"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20237") (unit 1))))
 	)
@@ -8326,7 +8326,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1086c5a4-0167-4865-8152-05e60f47282d")
 		(property "Reference" "#PWR20236" (at 412.75 55.88 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 418.080 55.880 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 418.080 55.880 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "59a2db36-7a2c-4059-948c-deb513f5f8c8"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20236") (unit 1))))
 	)
@@ -8337,7 +8337,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "afd3bd60-f596-4959-b131-55a427cce066")
 		(property "Reference" "#PWR20235" (at 260.35 247.65 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 255.020 247.650 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 255.020 247.650 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "e93677b4-da5e-4d16-90e7-80088a5bd0e8"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20235") (unit 1))))
 	)
@@ -8348,7 +8348,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "9568ec72-58d3-47d7-8d35-af296a07ecec")
 		(property "Reference" "#PWR20234" (at 259.08 160.02 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 253.750 160.020 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 253.750 160.020 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "c1d2c53b-90e5-4d39-bfae-3dac0aa80041"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20234") (unit 1))))
 	)
@@ -8359,7 +8359,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "dfcdfae0-5554-48bf-8bda-9f0eb1f630eb")
 		(property "Reference" "#PWR20233" (at 364.49 71.12 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 71.120 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 71.120 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "44a12b4c-5cb9-4cc5-a22d-e3f18c19dd47"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20233") (unit 1))))
 	)
@@ -8370,7 +8370,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "794c29a8-fba4-4d37-bd11-d876c42c6bb3")
 		(property "Reference" "#PWR20232" (at 179.07 165.1 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "-12VA" (at 173.360 165.100 0) (effects (font (size 1 1))))
+		(property "Value" "-12VA" (at 173.360 165.100 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "dcb3b0a9-dbe6-4c17-bf16-734ef69f7716"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20232") (unit 1))))
 	)
@@ -8381,7 +8381,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "6a077606-0546-4960-8501-4b451c511a0a")
 		(property "Reference" "#PWR20231" (at 364.49 96.52 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 96.520 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 96.520 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "5170a6ab-21bd-4846-a9a0-e9091cfdf0fb"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20231") (unit 1))))
 	)
@@ -8392,7 +8392,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "468ed009-5646-44fb-be33-04eeb9b30d03")
 		(property "Reference" "#PWR20230" (at 331.47 119.38 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 331.470 123.190 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 331.470 123.190 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "3c66deb5-f2a8-40f3-aa0d-bfbb8ad22804"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20230") (unit 1))))
 	)
@@ -8436,7 +8436,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "3a5ac4da-d399-4587-a7ef-e5cb2482c2b5")
 		(property "Reference" "#PWR20227" (at 331.47 55.88 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 326.520 55.880 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 326.520 55.880 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "9318226d-72d7-49e3-ba56-c30c180b0cf9"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20227") (unit 1))))
 	)
@@ -8469,7 +8469,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "c9e2c244-3305-4bf0-9ba8-321c892e7585")
 		(property "Reference" "#PWR20224" (at 256.54 22.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 261.870 22.860 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 261.870 22.860 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "145e65e5-937d-4a8e-806d-bd4e5b2f2af4"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20224") (unit 1))))
 	)
@@ -8480,7 +8480,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "c92cf80b-937b-4783-9e53-e823ca01ee39")
 		(property "Reference" "#PWR20223" (at 105.41 367.03 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 105.410 370.840 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 105.410 370.840 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "64d11024-010c-4345-b3d8-a6a8ec1c4c0b"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20223") (unit 1))))
 	)
@@ -8491,7 +8491,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f8d2cfaf-3de4-4c14-931c-6cf395abc06f")
 		(property "Reference" "#PWR20222" (at 331.47 48.26 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 326.520 48.260 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 326.520 48.260 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "eb2d88e0-1b03-4f38-b07b-4df6af15fb1e"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20222") (unit 1))))
 	)
@@ -8502,7 +8502,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1c2393ce-2f3e-41fa-8b3c-940e7e95f1b0")
 		(property "Reference" "#PWR20221" (at 364.49 91.44 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 91.440 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 91.440 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "548dbbdf-aa51-46e4-9380-7565addf0ee7"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20221") (unit 1))))
 	)
@@ -8524,7 +8524,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "9d9f636a-3f23-409c-9cd1-cf966d34975e")
 		(property "Reference" "#PWR20219" (at 364.49 66.04 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 66.040 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 66.040 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "b28668c3-bba0-4d58-bc9b-efb0b0c55ca6"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20219") (unit 1))))
 	)
@@ -8568,7 +8568,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "827264b7-ec6e-4c7a-a6c2-f0779b632123")
 		(property "Reference" "#PWR20215" (at 259.08 157.48 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 253.750 157.480 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 253.750 157.480 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "d0266706-d222-4d18-b781-ac6890b3ef65"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20215") (unit 1))))
 	)
@@ -8590,7 +8590,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "30f4b34c-b2fa-444b-9cc1-9bd783694d16")
 		(property "Reference" "#PWR20214" (at 485.14 62.23 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 485.140 66.040 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 485.140 66.040 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "a97e1eee-aaa7-47e1-9b54-1bf997ad1ecd"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20214") (unit 1))))
 	)
@@ -8601,7 +8601,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "cacaff7d-3ddd-496c-9bfc-2bddccd80fa8")
 		(property "Reference" "#PWR20213" (at 257.81 364.49 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 252.860 364.490 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 252.860 364.490 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "4a0124b4-7f0a-4cea-8430-6729656d836b"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20213") (unit 1))))
 	)
@@ -8612,7 +8612,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "eb2bf5c0-702d-4fdc-b3ae-266445151261")
 		(property "Reference" "#PWR20212" (at 176.53 252.73 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "-12VA" (at 170.820 252.730 0) (effects (font (size 1 1))))
+		(property "Value" "-12VA" (at 170.820 252.730 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "1c0190eb-8a1a-4709-b291-7d1eb33c405d"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20212") (unit 1))))
 	)
@@ -8623,7 +8623,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "b7e1321f-e92a-4a27-b286-f11f25cee963")
 		(property "Reference" "#PWR20211" (at 138.43 175.26 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 143.380 175.260 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 143.380 175.260 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "7bed909e-1f53-4bbf-a3a7-3ad89f0a97d9"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20211") (unit 1))))
 	)
@@ -8634,7 +8634,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "a847f466-c4b1-4970-b028-f720ecab92d5")
 		(property "Reference" "#PWR20210" (at 130.81 175.26 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+12VA" (at 125.100 175.260 0) (effects (font (size 1 1))))
+		(property "Value" "+12VA" (at 125.100 175.260 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "318e08c5-9bd1-4910-8822-5f358a3d93aa"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20210") (unit 1))))
 	)
@@ -8678,7 +8678,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "b3c65164-c7b9-4120-81d5-cc17f0840917")
 		(property "Reference" "#PWR20208" (at 137.16 359.41 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+12VA" (at 131.450 359.410 0) (effects (font (size 1 1))))
+		(property "Value" "+12VA" (at 131.450 359.410 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "b3faf453-e6f1-498e-a672-4e3aecd1fce7"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20208") (unit 1))))
 	)
@@ -8689,7 +8689,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "7bbbbd90-ca3f-444b-9148-0ee697331272")
 		(property "Reference" "#PWR20207" (at 364.49 88.9 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 88.900 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 88.900 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "350a9aa2-c741-4383-8c94-1e065a4499e0"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20207") (unit 1))))
 	)
@@ -8700,7 +8700,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "3a784e8c-91a0-4a20-b4a5-03a3ea417c91")
 		(property "Reference" "#PWR20206" (at 398.78 210.82 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 398.780 214.630 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 398.780 214.630 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "d9107e43-c46a-4c34-8b2e-25f029f360a8"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20206") (unit 1))))
 	)
@@ -8722,7 +8722,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "84de5178-e0f1-41e7-8c94-b1d2468cf423")
 		(property "Reference" "#PWR20205" (at 167.64 361.95 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "-12VA" (at 161.930 361.950 0) (effects (font (size 1 1))))
+		(property "Value" "-12VA" (at 161.930 361.950 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "18857904-b8a4-4fbb-9fe5-e2b08ad943ba"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20205") (unit 1))))
 	)
@@ -8744,7 +8744,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "4483a9dc-9dc8-4639-9004-2686b9d9083f")
 		(property "Reference" "#PWR20204" (at 533.4 62.23 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 533.400 66.040 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 533.400 66.040 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "e90e100f-d6f5-4f95-a66e-99a1fbeeecf7"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20204") (unit 1))))
 	)
@@ -8755,7 +8755,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "e7876a7d-0568-4a22-a667-1a7a641e1af6")
 		(property "Reference" "#PWR20203" (at 364.49 86.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 86.360 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 86.360 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "22b6d851-55bc-4e44-a2c6-64122d31e3a4"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20203") (unit 1))))
 	)
@@ -8766,7 +8766,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "04775e65-749c-47fe-a2c7-cc213d30d9b4")
 		(property "Reference" "#PWR20202" (at 434.34 341.63 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 429.010 341.630 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 429.010 341.630 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "69b2e143-b5e4-4e7c-8cbd-e18e578446b9"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20202") (unit 1))))
 	)
@@ -8799,7 +8799,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "0ceeb909-2c6c-4e8c-b6d2-4d4d461e98f5")
 		(property "Reference" "#PWR20201" (at 133.35 257.81 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 133.350 261.620 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 133.350 261.620 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "acefe2d2-9da2-4aa3-bd59-a4c1ae8c1892"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20201") (unit 1))))
 	)
@@ -8821,7 +8821,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "79ece7a8-8346-4cc8-8b5e-151fb2c0047e")
 		(property "Reference" "#PWR20199" (at 548.64 62.23 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 548.640 66.040 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 548.640 66.040 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "d0bc9ee5-13d0-4ac2-b69b-cf49b3c5b89c"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20199") (unit 1))))
 	)
@@ -8832,7 +8832,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "95b71786-102c-4378-874d-b6f193483fc0")
 		(property "Reference" "#PWR20198" (at 201.93 22.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+12VA" (at 196.220 22.860 0) (effects (font (size 1 1))))
+		(property "Value" "+12VA" (at 196.220 22.860 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "c6df6eca-8e31-4e2a-9dbe-a4157cf9ff6c"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20198") (unit 1))))
 	)
@@ -8854,7 +8854,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "ca85428e-71f5-40aa-ba38-8c42534f017a")
 		(property "Reference" "#PWR20197" (at 364.49 83.82 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 83.820 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 83.820 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "629b78b9-7d66-4abf-a02e-66082d64729d"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20197") (unit 1))))
 	)
@@ -8876,7 +8876,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "5f058a0f-00e8-4e8b-9e86-a74313237598")
 		(property "Reference" "#PWR20196" (at 331.47 73.66 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+3.3V" (at 325.760 73.660 0) (effects (font (size 1 1))))
+		(property "Value" "+3.3V" (at 325.760 73.660 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "8f7abd1a-f048-4f7e-8361-a4c6f4bab3ac"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20196") (unit 1))))
 	)
@@ -8887,7 +8887,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "f105f096-b551-49e5-be35-a7c881ba3e5a")
 		(property "Reference" "#PWR20195" (at 364.49 73.66 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 73.660 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 73.660 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "cb2c5bde-acba-44a5-bf3a-7c4fdb572e75"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20195") (unit 1))))
 	)
@@ -8898,7 +8898,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "db4180c4-8f6d-4fde-82e6-f11e8a7e0726")
 		(property "Reference" "#PWR20194" (at 257.81 359.41 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 252.480 359.410 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 252.480 359.410 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "60b21e48-268f-4574-a589-f5848c2c2d44"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20194") (unit 1))))
 	)
@@ -8920,7 +8920,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "4cad88d5-3587-4357-a78b-1bf9fe8e4124")
 		(property "Reference" "#PWR20193" (at 383.54 173.99 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 383.540 177.800 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 383.540 177.800 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "5fe44339-67fd-423d-a2ed-ec3c1904dd22"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20193") (unit 1))))
 	)
@@ -8931,7 +8931,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "2d9b47f4-d1aa-4976-931a-6cd188563575")
 		(property "Reference" "#PWR20192" (at 260.35 252.73 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 255.400 252.730 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 255.400 252.730 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "331cd31c-1b35-401b-8df4-9d3f10763418"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20192") (unit 1))))
 	)
@@ -8964,7 +8964,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "2bb221b2-ad0f-4098-a75f-f408954509b5")
 		(property "Reference" "#PWR20189" (at 260.35 245.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 255.020 245.110 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 255.020 245.110 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "123df6e0-3629-47cf-a64a-95c129939b50"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20189") (unit 1))))
 	)
@@ -8975,7 +8975,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1fbcf606-5586-441c-85a5-4bb822017ccb")
 		(property "Reference" "#PWR20188" (at 149.86 162.56 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 154.810 162.560 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 154.810 162.560 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "27379222-fbb2-4a4a-9090-538abee06b21"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20188") (unit 1))))
 	)
@@ -8986,7 +8986,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "34f2f2e3-a8dd-476e-9c5a-1fe395f5f4c2")
 		(property "Reference" "#PWR20187" (at 257.81 354.33 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 252.480 354.330 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 252.480 354.330 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "d911a855-c90a-47b3-a9dc-86550d7bc4de"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20187") (unit 1))))
 	)
@@ -8997,7 +8997,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "7d110569-fbd5-4231-ab18-d3410c7ac4e8")
 		(property "Reference" "#PWR20186" (at 289.56 22.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+3.3V" (at 295.270 22.860 0) (effects (font (size 1 1))))
+		(property "Value" "+3.3V" (at 295.270 22.860 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "2bf07413-c50b-4b75-b2a6-0475459dfc24"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20186") (unit 1))))
 	)
@@ -9008,7 +9008,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "537f8f94-335b-469d-a99d-b978c4ba6a77")
 		(property "Reference" "#PWR20185" (at 163.83 250.19 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+12VA" (at 158.120 250.190 0) (effects (font (size 1 1))))
+		(property "Value" "+12VA" (at 158.120 250.190 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "afe8d25e-4695-4732-93ef-2092220f9690"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20185") (unit 1))))
 	)
@@ -9019,7 +9019,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "fc7c016c-646b-470a-b38c-9b86d570f4de")
 		(property "Reference" "#PWR20184" (at 501.65 64.77 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 501.650 68.580 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 501.650 68.580 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "4424f2b1-69a8-45f5-b172-6923a378980a"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20184") (unit 1))))
 	)
@@ -9041,7 +9041,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "1f2d74aa-ed8f-459d-aeba-20ac8fc6a629")
 		(property "Reference" "#PWR20183" (at 331.47 60.96 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 326.520 60.960 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 326.520 60.960 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "560134fa-d8fc-4a7e-a313-3b9ad6516239"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20183") (unit 1))))
 	)
@@ -9052,7 +9052,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "0682b989-0f70-4ca2-95ce-489d9784dd1a")
 		(property "Reference" "#PWR20182" (at 123.19 45.72 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+12VA" (at 117.480 45.720 0) (effects (font (size 1 1))))
+		(property "Value" "+12VA" (at 117.480 45.720 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "e005c7a2-a55b-48a1-b8a3-857262311855"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20182") (unit 1))))
 	)
@@ -9074,7 +9074,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "237987ef-16c2-45d2-94de-1c811e29a0db")
 		(property "Reference" "#PWR20180" (at 177.8 270.51 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 177.800 274.320 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 177.800 274.320 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "bbca612c-b0f4-4e04-8d56-f515a6f0067e"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20180") (unit 1))))
 	)
@@ -9085,7 +9085,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "fecf3694-44f6-421f-9679-52e86fa76d8f")
 		(property "Reference" "#PWR20179" (at 434.34 339.09 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 429.010 339.090 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 429.010 339.090 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "149aeeaa-0b09-49cf-825e-38d8620dace7"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20179") (unit 1))))
 	)
@@ -9107,7 +9107,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "4af1a706-0dcd-47e9-9876-83c4d064a324")
 		(property "Reference" "#PWR20177" (at 257.81 361.95 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 252.860 361.950 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 252.860 361.950 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "e757efd0-4261-4c02-ac35-692b60180d9b"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20177") (unit 1))))
 	)
@@ -9118,7 +9118,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "3eab269b-e09e-4b95-b209-8cc5a150f211")
 		(property "Reference" "#PWR20176" (at 420.37 53.34 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+5VA" (at 425.700 53.340 0) (effects (font (size 1 1))))
+		(property "Value" "+5VA" (at 425.700 53.340 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "4d286139-1961-4cc2-8e08-3fe2f674e80d"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20176") (unit 1))))
 	)
@@ -9129,7 +9129,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "7588aebd-0db0-4394-9e9f-f6fe2ec9dfe8")
 		(property "Reference" "#PWR20175" (at 364.49 78.74 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 78.740 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 78.740 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "85f59626-1d1d-4dfe-9d24-3976098f1a5e"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20175") (unit 1))))
 	)
@@ -9217,7 +9217,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "3125c9a4-70ee-4632-965b-2bfc959c8bb9")
 		(property "Reference" "#PWR20172" (at 165.1 162.56 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+12VA" (at 159.390 162.560 0) (effects (font (size 1 1))))
+		(property "Value" "+12VA" (at 159.390 162.560 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "19f97507-2de2-47a0-a517-3231efb11d4d"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20172") (unit 1))))
 	)
@@ -9228,7 +9228,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "ef4ea9f4-3158-4fb1-8b4b-2da4abcb615f")
 		(property "Reference" "#PWR20171" (at 364.49 81.28 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 81.280 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 81.280 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "f0822310-3dca-4563-8275-4687c6521824"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20171") (unit 1))))
 	)
@@ -9239,7 +9239,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "70f6b459-65ee-45d3-a7d7-01d7b0f2207b")
 		(property "Reference" "#PWR20170" (at 387.35 63.5 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "+3.3V" (at 393.060 63.500 0) (effects (font (size 1 1))))
+		(property "Value" "+3.3V" (at 393.060 63.500 90) (effects (font (size 1 1))))
 		(pin "1" (uuid "c8586015-881e-49c5-9d7e-e678c00e8b2c"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20170") (unit 1))))
 	)
@@ -9250,7 +9250,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "15280eff-0626-4945-bb8a-82bad6a0aad6")
 		(property "Reference" "#PWR20169" (at 149.86 270.51 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 149.860 274.320 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 149.860 274.320 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "d2a184cf-4ef4-4324-bace-d5722306436d"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20169") (unit 1))))
 	)
@@ -9261,7 +9261,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "2d8e1b74-d91f-4af4-a335-63ffcd10647c")
 		(property "Reference" "#PWR20168" (at 364.49 99.06 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 369.440 99.060 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 369.440 99.060 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "19f93ac6-82b2-4811-9051-cfb396bffc0f"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20168") (unit 1))))
 	)
@@ -9272,7 +9272,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "edb99289-7150-44e1-89cd-62a56f3e9c54")
 		(property "Reference" "#PWR20167" (at 434.34 346.71 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 429.390 346.710 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 429.390 346.710 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "fceb6e27-79e0-4ed0-be20-40daea6a3a44"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20167") (unit 1))))
 	)
@@ -9294,7 +9294,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
 		(uuid "847be2e0-910c-44da-b4b3-54f40edbb956")
 		(property "Reference" "#PWR20166" (at 260.35 255.27 0) (hide yes) (effects (font (size 1 1))))
-		(property "Value" "GND" (at 255.400 255.270 0) (effects (font (size 1 1))))
+		(property "Value" "GND" (hide yes) (at 255.400 255.270 0) (effects (font (size 1 1))))
 		(pin "1" (uuid "499780f8-e216-4240-a97c-d381445e6a08"))
 		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "#PWR20166") (unit 1))))
 	)
@@ -9422,7 +9422,7 @@
 			(at 6.35 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9432,7 +9432,7 @@
 			(at 6.35 292.1 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9499,7 +9499,7 @@
 			(at -125.73 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9509,7 +9509,7 @@
 			(at -125.73 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9579,7 +9579,7 @@
 			(at 378.46 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9589,7 +9589,7 @@
 			(at 378.46 123.19 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9656,7 +9656,7 @@
 			(at -95.25 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9666,7 +9666,7 @@
 			(at -95.25 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9733,7 +9733,7 @@
 			(at 312.42 500.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9743,7 +9743,7 @@
 			(at 312.42 500.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9888,7 +9888,7 @@
 			(at 323.85 554.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9898,7 +9898,7 @@
 			(at 323.85 554.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10043,7 +10043,7 @@
 			(at 345.44 596.9 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10053,7 +10053,7 @@
 			(at 345.44 596.9 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10198,7 +10198,7 @@
 			(at 302.26 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10208,7 +10208,7 @@
 			(at 302.26 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10275,7 +10275,7 @@
 			(at 326.39 541.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10285,7 +10285,7 @@
 			(at 326.39 541.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10352,7 +10352,7 @@
 			(at 5.08 273.05 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10362,7 +10362,7 @@
 			(at 5.08 273.05 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10429,7 +10429,7 @@
 			(at 303.53 554.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10439,7 +10439,7 @@
 			(at 303.53 554.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10506,7 +10506,7 @@
 			(at -44.45 424.18 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10516,7 +10516,7 @@
 			(at -44.45 424.18 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10586,7 +10586,7 @@
 			(at 181.61 486.41 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10596,7 +10596,7 @@
 			(at 181.61 486.41 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10663,7 +10663,7 @@
 			(at 101.6 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10673,7 +10673,7 @@
 			(at 101.6 248.92 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10740,7 +10740,7 @@
 			(at 193.04 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10750,7 +10750,7 @@
 			(at 193.04 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10817,7 +10817,7 @@
 			(at 134.62 410.21 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10827,7 +10827,7 @@
 			(at 134.62 410.21 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11050,7 +11050,7 @@
 			(at 289.56 500.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11060,7 +11060,7 @@
 			(at 289.56 500.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11127,7 +11127,7 @@
 			(at 454.66 -166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11137,7 +11137,7 @@
 			(at 454.66 -166.37 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11204,7 +11204,7 @@
 			(at 179.07 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11214,7 +11214,7 @@
 			(at 179.07 257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11281,7 +11281,7 @@
 			(at 294.64 -499.11 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11291,7 +11291,7 @@
 			(at 294.64 -499.11 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11358,7 +11358,7 @@
 			(at 297.18 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11368,7 +11368,7 @@
 			(at 297.18 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11435,7 +11435,7 @@
 			(at 314.96 589.28 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11445,7 +11445,7 @@
 			(at 314.96 589.28 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11590,7 +11590,7 @@
 			(at -85.09 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11600,7 +11600,7 @@
 			(at -85.09 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11706,7 +11706,7 @@
 			(at 370.84 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11716,7 +11716,7 @@
 			(at 370.84 83.82 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11783,7 +11783,7 @@
 			(at 318.77 -33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11793,7 +11793,7 @@
 			(at 318.77 -33.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11860,7 +11860,7 @@
 			(at 267.97 547.37 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11870,7 +11870,7 @@
 			(at 267.97 547.37 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11937,7 +11937,7 @@
 			(at -74.93 285.75 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11947,7 +11947,7 @@
 			(at -74.93 285.75 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12017,7 +12017,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12027,7 +12027,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12096,7 +12096,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12106,7 +12106,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12173,7 +12173,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12183,7 +12183,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12250,7 +12250,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12260,7 +12260,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12329,7 +12329,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12339,7 +12339,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12406,7 +12406,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12416,7 +12416,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12485,7 +12485,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12495,7 +12495,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12562,7 +12562,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12572,7 +12572,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12641,7 +12641,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12651,7 +12651,7 @@
 			(at 224.79 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12874,7 +12874,7 @@
 			(at 332.74 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12884,7 +12884,7 @@
 			(at 332.74 78.74 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13029,7 +13029,7 @@
 			(at 17.78 411.48 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13039,7 +13039,7 @@
 			(at 17.78 411.48 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13184,7 +13184,7 @@
 			(at -129.54 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13194,7 +13194,7 @@
 			(at -129.54 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13264,7 +13264,7 @@
 			(at 41.91 -71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13274,7 +13274,7 @@
 			(at 41.91 -71.12 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13343,7 +13343,7 @@
 			(at 278.13 262.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13353,7 +13353,7 @@
 			(at 278.13 262.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13420,7 +13420,7 @@
 			(at 535.94 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13430,7 +13430,7 @@
 			(at 535.94 77.47 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13497,7 +13497,7 @@
 			(at 307.34 500.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13507,7 +13507,7 @@
 			(at 307.34 500.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13652,7 +13652,7 @@
 			(at 110.49 435.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13662,7 +13662,7 @@
 			(at 110.49 435.61 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13807,7 +13807,7 @@
 			(at 402.59 -257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13817,7 +13817,7 @@
 			(at 402.59 -257.81 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13884,7 +13884,7 @@
 			(at 140.97 397.51 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13894,7 +13894,7 @@
 			(at 140.97 397.51 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13963,7 +13963,7 @@
 			(at 193.04 472.44 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13973,7 +13973,7 @@
 			(at 193.04 472.44 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14040,7 +14040,7 @@
 			(at 143.51 553.72 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14050,7 +14050,7 @@
 			(at 143.51 553.72 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14267,7 +14267,7 @@
 			(at 300.99 -63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14277,7 +14277,7 @@
 			(at 300.99 -63.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14344,7 +14344,7 @@
 			(at -417.83 -69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14354,7 +14354,7 @@
 			(at -417.83 -69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14442,7 +14442,7 @@
 			(at -44.45 381 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14452,7 +14452,7 @@
 			(at -44.45 381 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14522,7 +14522,7 @@
 			(at 598.17 -360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14532,7 +14532,7 @@
 			(at 598.17 -360.68 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14599,7 +14599,7 @@
 			(at -189.23 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14609,7 +14609,7 @@
 			(at -189.23 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14679,7 +14679,7 @@
 			(at 546.1 -247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14689,7 +14689,7 @@
 			(at 546.1 -247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14756,7 +14756,7 @@
 			(at 293.37 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14766,7 +14766,7 @@
 			(at 293.37 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14905,7 +14905,7 @@
 			(at 341.63 -173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14915,7 +14915,7 @@
 			(at 341.63 -173.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15216,7 +15216,7 @@
 			(at 349.25 554.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15226,7 +15226,7 @@
 			(at 349.25 554.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15371,7 +15371,7 @@
 			(at 337.82 392.43 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15381,7 +15381,7 @@
 			(at 337.82 392.43 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15448,7 +15448,7 @@
 			(at 120.65 417.83 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15458,7 +15458,7 @@
 			(at 120.65 417.83 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15603,7 +15603,7 @@
 			(at 92.71 394.97 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15613,7 +15613,7 @@
 			(at 92.71 394.97 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15758,7 +15758,7 @@
 			(at -326.39 -68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15768,7 +15768,7 @@
 			(at -326.39 -68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15847,7 +15847,7 @@
 			(at -129.54 300.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15857,7 +15857,7 @@
 			(at -129.54 300.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15927,7 +15927,7 @@
 			(at -74.93 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15937,7 +15937,7 @@
 			(at -74.93 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16007,7 +16007,7 @@
 			(at 415.29 -241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16017,7 +16017,7 @@
 			(at 415.29 -241.3 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16162,7 +16162,7 @@
 			(at -69.85 350.52 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16172,7 +16172,7 @@
 			(at -69.85 350.52 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16398,7 +16398,7 @@
 			(at -76.2 386.08 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16408,7 +16408,7 @@
 			(at -76.2 386.08 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16514,7 +16514,7 @@
 			(at -69.85 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16524,7 +16524,7 @@
 			(at -69.85 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16594,7 +16594,7 @@
 			(at 115.57 -91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16604,7 +16604,7 @@
 			(at 115.57 -91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16860,7 +16860,7 @@
 			(at 821.69 -328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16870,7 +16870,7 @@
 			(at 821.69 -328.93 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16937,7 +16937,7 @@
 			(at 257.81 538.48 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16947,7 +16947,7 @@
 			(at 257.81 538.48 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17015,7 +17015,7 @@
 			(at 248.92 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17025,7 +17025,7 @@
 			(at 248.92 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17095,7 +17095,7 @@
 			(at 59.69 300.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17105,7 +17105,7 @@
 			(at 59.69 300.99 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17172,7 +17172,7 @@
 			(at 369.57 -104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17182,7 +17182,7 @@
 			(at 369.57 -104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17249,7 +17249,7 @@
 			(at 393.7 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17259,7 +17259,7 @@
 			(at 393.7 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17404,7 +17404,7 @@
 			(at -41.91 302.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17414,7 +17414,7 @@
 			(at -41.91 302.26 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17481,7 +17481,7 @@
 			(at 351.79 403.86 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17491,7 +17491,7 @@
 			(at 351.79 403.86 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17558,7 +17558,7 @@
 			(at -5.08 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17568,7 +17568,7 @@
 			(at -5.08 105.41 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17636,7 +17636,7 @@
 			(at 248.92 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17646,7 +17646,7 @@
 			(at 248.92 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17716,7 +17716,7 @@
 			(at 477.52 378.46 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17726,7 +17726,7 @@
 			(at 477.52 378.46 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17870,7 +17870,7 @@
 			(at 157.48 379.73 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17880,7 +17880,7 @@
 			(at 157.48 379.73 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17947,7 +17947,7 @@
 			(at 356.87 492.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17957,7 +17957,7 @@
 			(at 356.87 492.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18024,7 +18024,7 @@
 			(at 115.57 561.34 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18034,7 +18034,7 @@
 			(at 115.57 561.34 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18173,7 +18173,7 @@
 			(at -40.64 265.43 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18183,7 +18183,7 @@
 			(at -40.64 265.43 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18250,7 +18250,7 @@
 			(at 331.47 -119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18260,7 +18260,7 @@
 			(at 331.47 -119.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18327,7 +18327,7 @@
 			(at 232.41 530.86 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18337,7 +18337,7 @@
 			(at 232.41 530.86 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18404,7 +18404,7 @@
 			(at 135.89 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18414,7 +18414,7 @@
 			(at 135.89 170.18 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18481,7 +18481,7 @@
 			(at 711.2 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18491,7 +18491,7 @@
 			(at 711.2 158.75 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18636,7 +18636,7 @@
 			(at 55.88 425.45 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18646,7 +18646,7 @@
 			(at 55.88 425.45 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18714,7 +18714,7 @@
 			(at 86.36 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18724,7 +18724,7 @@
 			(at 86.36 31.75 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18791,7 +18791,7 @@
 			(at 107.95 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18801,7 +18801,7 @@
 			(at 107.95 90.17 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18868,7 +18868,7 @@
 			(at 480.06 332.74 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18878,7 +18878,7 @@
 			(at 480.06 332.74 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18945,7 +18945,7 @@
 			(at 419.1 -273.05 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18955,7 +18955,7 @@
 			(at 419.1 -273.05 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19178,7 +19178,7 @@
 			(at 346.71 373.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19188,7 +19188,7 @@
 			(at 346.71 373.38 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19411,7 +19411,7 @@
 			(at 140.97 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19421,7 +19421,7 @@
 			(at 140.97 431.8 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19488,7 +19488,7 @@
 			(at 129.54 391.16 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19498,7 +19498,7 @@
 			(at 129.54 391.16 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19565,7 +19565,7 @@
 			(at 289.56 387.35 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19575,7 +19575,7 @@
 			(at 289.56 387.35 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19714,7 +19714,7 @@
 			(at 279.4 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19724,7 +19724,7 @@
 			(at 279.4 445.77 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19869,7 +19869,7 @@
 			(at 41.91 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19879,7 +19879,7 @@
 			(at 41.91 182.88 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19946,7 +19946,7 @@
 			(at 355.6 375.92 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19956,7 +19956,7 @@
 			(at 355.6 375.92 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20023,7 +20023,7 @@
 			(at 11.43 397.51 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20033,7 +20033,7 @@
 			(at 11.43 397.51 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20100,7 +20100,7 @@
 			(at 387.35 -247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20110,7 +20110,7 @@
 			(at 387.35 -247.65 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20177,7 +20177,7 @@
 			(at -59.69 271.78 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20187,7 +20187,7 @@
 			(at -59.69 271.78 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20293,7 +20293,7 @@
 			(at -125.73 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20303,7 +20303,7 @@
 			(at -125.73 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20373,7 +20373,7 @@
 			(at 171.45 405.13 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20383,7 +20383,7 @@
 			(at 171.45 405.13 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20450,7 +20450,7 @@
 			(at -45.72 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20460,7 +20460,7 @@
 			(at -45.72 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20528,7 +20528,7 @@
 			(at 40.64 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20538,7 +20538,7 @@
 			(at 40.64 349.25 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20605,7 +20605,7 @@
 			(at -35.56 403.86 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20615,7 +20615,7 @@
 			(at -35.56 403.86 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20754,7 +20754,7 @@
 			(at 215.9 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20764,7 +20764,7 @@
 			(at 215.9 135.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20831,7 +20831,7 @@
 			(at 85.09 426.72 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20841,7 +20841,7 @@
 			(at 85.09 426.72 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20908,7 +20908,7 @@
 			(at 35.56 293.37 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20918,7 +20918,7 @@
 			(at 35.56 293.37 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21064,7 +21064,7 @@
 			(at -3.81 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21074,7 +21074,7 @@
 			(at -3.81 226.06 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21141,7 +21141,7 @@
 			(at 246.38 -516.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21151,7 +21151,7 @@
 			(at 246.38 -516.89 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21220,7 +21220,7 @@
 			(at 287.02 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21230,7 +21230,7 @@
 			(at 287.02 365.76 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21297,7 +21297,7 @@
 			(at 275.59 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21307,7 +21307,7 @@
 			(at 275.59 190.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21452,7 +21452,7 @@
 			(at 87.630 323.850 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21462,7 +21462,7 @@
 			(at 87.630 323.850 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21529,7 +21529,7 @@
 			(at -214.63 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21539,7 +21539,7 @@
 			(at -214.63 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21678,7 +21678,7 @@
 			(at 19.05 383.54 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21688,7 +21688,7 @@
 			(at 19.05 383.54 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21755,7 +21755,7 @@
 			(at 7.62 317.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21765,7 +21765,7 @@
 			(at 7.62 317.5 0)
 			(show_name no)
 			(do_not_autoplace no)
-			(effects
+			(hide yes) (effects
 				(font
 					(size 1.27 1.27)
 				)
