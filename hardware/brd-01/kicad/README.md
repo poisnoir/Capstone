@@ -1,5 +1,7 @@
 # BRD-01 KiCad project
 
+**Engineering review.** Read the [electrical findings and release holds](../../../docs/phase2/brd01_review.md) before ordering or using the board. The [annotation map](reference-map.csv) translates earlier references.
+
 Open [brd-01.kicad_pro](brd-01.kicad_pro) in KiCad **10.0.8** with the
 official 10.0.8 symbol and footprint libraries installed. The root schematic
 contains five populated sheets. Signals that cross sheets
@@ -12,9 +14,9 @@ following release holds.
 
 | Page | Sheet | Captured | Open |
 |---|---|---|---|
-| 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6 V via FL2, and the approved MGJ2D151515SC/LT3045EDD-1#TRPBF/LT3093EMSE#TRPBF ±12VA chain | Verify converter headroom and combined receiver and driver load against the 67 mA per-rail rating. Verify startup, rail load and dissipation against the 67 mA per-rail rating, clamp/release time, restart behavior and input protection; fault-bus capture at U4.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
-| 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 280 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U4.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. **TRIP_REF is open:** the `R710` 52.3 kΩ / `R711` 10 kΩ divider gives ≈0.53 V, which is unreconciled with the sheet's "~253 mA at 3.3 V" trip note and "~280 mA nominal clamp" note; do not pick resistors before measuring (power_tree_v2.md §9). |
-| 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR434 reference, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U104/U106/U107) and two dual ADA4940-2ACPZ (U105/U108), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
+| 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6 V via FL2, and the approved MGJ2D151515SC/LT3045EDD-1#TRPBF/LT3093EMSE#TRPBF ±12VA chain | Verify converter headroom and combined receiver and driver load against the 67 mA per-rail rating. Verify startup, rail load and dissipation against the 67 mA per-rail rating, clamp/release time, restart behavior and input protection; fault-bus capture at U503.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
+| 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 280 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U503.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. The loaded comparator network predicts 252.7 mA peak. Verify its tolerance and the separate buffer clamp on the bench. |
+| 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR434 reference, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U404/U406/U408) and two dual ADA4940-2ACPZ (U405/U407), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
 | 5 | FPGA | FTG256 ball assignments, QSPI and JTAG, shared clock, USB-UART (no Pico link, #37) | Verify timing, rail transients and [bypass placement](#artix-7-power-and-placement) on the target device. Program FT231X CBUS2 for VBUS sensing and verify USB ESD and power-off behavior. |
 | 6 | Connectors | Eight keyed FG headers, two pen panel connectors and JST harnesses, C2 (pen 1) and C4 (pen 2) as wired harness blocks, provisional JST GH header for the reference coil, plus USB-C with data and CC ESD clamps (Pico header deleted by #37) | Freeze pen and reference polarity and verify mating harnesses and shield termination. Approve USB shield bonding, enclosure fit and FG mating hardware. |
 
@@ -40,19 +42,18 @@ capacitors, 0805 for 1 µF, 1206 for 10 µF, and 1 mm exposed pads for
 driver probe points. Check resistor matching, capacitor dielectric and
 effective capacitance when selecting orderable parts. Driver shunts
 reserve provisional 2512 footprints pending part selection. The
-coil-coupling capacitors provisionally use TDK CAA572X7R1E107M670LJ
-and its series-specific footprint. C30 and
-C282 have provisional 1000 µF Panasonic parts and footprints.
+coil-coupling capacitors use the 22 µF 1210 population. Verify biased capacitance and phase margin. C202 and
+C315 have provisional 1000 µF Panasonic parts and footprints.
 
 The power sheet assigns 0603 through 1210 footprints to regulator and
 interlock passives. Qualify the two ±12VA output capacitor groups at
 their actual bias voltage. Each LDO requires at least 10 µF effective
-output capacitance. Place C5/C782 by U6 and C4/C783 by U2, with the
+output capacitance. Place C208/C209 by U202 and C217/C218 by U205, with the
 OUTS connection taken at the local capacitor pad.
 [LT3045-1 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf) ·
 [LT3093 datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf)
 
-L140 and L141 use Coilcraft XFL4020-222MEC with the KiCad
+L205 and L206 use Coilcraft XFL4020-222MEC with the KiCad
 `Inductor_SMD:L_Coilcraft_XxL4020` footprint. TI lists the 2.2 µH
 XFL4020-222 family for the TPS62130A and recommends the nominal
 2.2 µH / 22 µF output filter combination. Check peak current and
@@ -102,12 +103,12 @@ mkdir -p /tmp/opencode/brd01-symbol-svg
 kicad-cli sym export svg --output /tmp/opencode/brd01-symbol-svg hardware/kicad/lib/accubot.kicad_sym
 ```
 
-KiCad ERC reports zero violations on rev 0.1. F1 carries the Schurter `0001.2509`
+KiCad ERC reports zero violations on rev 0.1. F201 carries the Schurter `0001.2509`
 3.15 A time-delay cartridge as its MPN field; the 3.15 A rating is a recorded
 deviation from the 3.00 A spec that the power owner accepted. The active-low
-overcurrent bus `/DRIVER_FAULT_N` reaches the FPGA (`U4.R1`) and the U600–U603
+overcurrent bus `/DRIVER_FAULT_N` reaches the FPGA (`U503.R1`) and the U301, U304, U308 and U310
 comparators. The former power-sheet latch consumer (`U752`) and the whole arm
-STOP chain were deleted with the arm link (#37); `U4.P4` is a no-connect. The
+STOP chain were deleted with the arm link (#37); `U503.P4` is a no-connect. The
 field rail stays live. The board-local fault response still needs
 fault-injection validation. The prototype loop uses AC-coupled command scaling, a DC feedback path and provisional PI compensation. The summer uses a nominal gain of −2.000 from each input. Measure phase margin, tracking gain and polarity before operating the full array.
 A nominal small-signal check used the captured 10 kΩ/100 nF sense path,
@@ -154,13 +155,13 @@ capacitors. Each converter retains its own 22 µF output capacitor.
 
 | Rail | FPGA allocation | Placement |
 |---|---:|---|
-| +1V0_FPGA | 168.28 µF | C150–C155 and C170 at VCCINT. C156 and C900 at VCCBRAM (E10/F11). |
-| +1V8_FPGA | 67.91 µF | C157–C161, C171 and C901 at VCCAUX. Place C902 at the XADC supply and return (G8/G7). |
-| +3.3V | 149.12 µF | Assign C162–C169 in pairs and C903–C918 in groups of four to banks 14, 15, 34 and 35 in that order. C919 serves bank 0, C920 serves the HR banks and C172 is shared bulk. |
+| +1V0_FPGA | 168.28 µF | C515–C520 and C521 at VCCINT. C528 and C529 at VCCBRAM (E10/F11). |
+| +1V8_FPGA | 67.91 µF | C542–C546, C549 and C547 at VCCAUX. Place C548 at the XADC supply and return (G8/G7). |
+| +3.3V | 149.12 µF | Assign C509/C510 and C511–C514 to bank 14, C522/C523 and C524–C527 to bank 15, C530/C532 and C534/C536/C538/C540 to bank 34, C531/C533 and C535/C537/C539/C541 to bank 35. C550 serves bank 0, C551 serves the HR banks and C552 is shared bulk. |
 
-Keep C142 at the U141 flash supply. R791 connects the unused thermal
-diode pair U4.K7/K8 to ground through 0 Ω. Place TP793 (1.0 V), TP794
-(1.8 V), TP795 (3.3 V) and TP796 (ground) near U4 for rail measurements.
+Keep C504 at the U502 flash supply. R525 connects the unused thermal
+diode pair U503.K7/K8 to ground through 0 Ω. Place TP504 (1.0 V), TP505
+(1.8 V), TP506 (3.3 V) and TP507 (ground) near U503 for rail measurements.
 
 Update the PCB from the schematic before placement. Check the 26 new
 footprints and 15 package changes. Verify effective capacitance under

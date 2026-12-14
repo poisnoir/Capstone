@@ -1,5 +1,7 @@
 # BRD-01 power tree v2: requirements and component values
 
+> **Review update.** See the [current schematic review](brd01_review.md) for revised feedback values, renumbering and release holds. The tables below retain earlier references.
+
 **Status: LOCKED (2026-11-25, decision #31). Adopted as the BRD-01 power tree;
 supersedes the part list of decision #20.** The captured schematic (§9, ERC 0/0)
 and the committed netlist in

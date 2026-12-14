@@ -1,0 +1,23 @@
+"Drive case","RMS mA/ch","Peak mA/ch","Driver W","Board W","Input A","Adapter W","Spare W"
+"Prototype",150,212.13203,18,27,1.8,60,33
+"Unsupported",250,353.55339,30,39,2.6,60,21
+"Unsupported",353.55339,500,42.42641,51.42641,3.42843,60,8.57359
+,,,,,,,
+"The adapter figures are estimates. Verify trip current, clamp and temperatures before continuous operation.",,,,,,,
+"Ch3 is unpopulated on the first build. The isolated supply screen below assumes all receiver paths are fitted.",,,,,,,
+,,,,,,,
+"Rail","Nominal V","Typical mA","Budget mA","Typical W","Budget W","Capacity mA","Regulator"
+"+1V0_FPGA",1,370,800,0.37,0.8,3000,"U208"
+"+1V8_FPGA",1.8,100,200,0.18,0.36,3000,"U209"
+"+3.3V",3.3,130,400,0.429,1.32,3000,"U206"
+"+5V_EXC",5,95,155,0.475,0.775,,"U204"
+"+5VA",5,45,60,0.225,0.3,,"U201"
+"+6V",6,331.96078,701.27451,1.99176,4.20765,4000,"U207"
+,,,,,,,
+"U203 raw output","Screen mA","Rating mA","Residual mA",,,,
+"Positive",59.9,67,7.1,,,,
+"Negative",58.75,67,8.25,,,,
+,,,,,,,
+"Residual current must still cover signal drive, bias, LDO variation and the positive-rail reference.",,,,,,,
+"The 6 V rail supplies the five rows above it. Its budget includes buck conversion losses.",,,,,,,
+"The receiver allocation is rounded. Compare it with the reference-buffer load on Rails, row 17. Blank LDO ratings are unreported.",,,,,,,

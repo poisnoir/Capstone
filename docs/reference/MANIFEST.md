@@ -21,7 +21,7 @@ Manifest version: 1 · updated 2026-11-24
 | REF-11 | `docs/phase1/Phase 1 Report - Team 25 (ELEC-COEN 490).docx` | 228 KB | Phase 1 specs #1–25 and the frozen baseline; docs/phase2/README.md | Team file; local-only, not in the repo (contains student IDs) | no |
 | REF-12 | `docs/extracts/Jaeger2018_filament-sensor-model_Ch3_extract.txt` | 22 KB | AGENTS.md reference model; fpga/ solver port | Generated from REF-01; local-only, not in the repo (thesis copyright) | no |
 | REF-13 | `docs/extracts/Jaeger2018_bespoke-sensor_Ch7_extract.txt` | 33 KB | AGENTS.md coil design (Table 7.1); hardware/pen/ | Generated from REF-01; local-only, not in the repo (thesis copyright) | no |
-| REF-14 | `docs/reference/*.pdf` | 9.4 MB | docs/phase2/power_tree_v2.md; hardware/brd-01/ power sheet values | Each manufacturer by part number: TI TPSM63604 (SLVSGJ5, saved as DOC056603261.pdf), ADI LTC1563-2 (156323fa.pdf), ADI ADA4940-1/ADA4940-2, FTDI DS_FT231X v1.4, Murata kdc_mgj2.pdf; ad7768-ad7768-4.pdf is a copy of REF-07 — https://www.ti.com/lit/ds/symlink/tpsm63604.pdf | no |
+| REF-14 | `docs/reference/*.pdf` | Variable by document revision | docs/phase2/brd01_review.md; docs/phase2/power_tree_v2.md | Use docs/reference/brd01-sources.csv for manufacturer links and local filenames. Blank filenames identify pending downloads. — https://www.ti.com/lit/ds/symlink/tpsm63604.pdf | no |
 | REF-15 | `docs/reference/Antialiacing_filters_slyt626.pdf` | 0.6 MB | docs/handoff/report-5-3-adc-antialiasing-plan.md; Phase 2 report §5.3 (course anti-aliasing reference) | Texas Instruments literature number SLYT626; also distributed as course material — https://www.ti.com/lit/an/slyt626/slyt626.pdf | no |
 | REF-16 | `docs/reference/ina163.pdf` | 0.5 MB | docs/handoff/report-5-3-adc-antialiasing-plan.md; hardware/brd-01/ receiver gain stage (U104, U106, U107) | Texas Instruments, part number INA163 — https://www.ti.com/lit/ds/symlink/ina163.pdf | no |
 
@@ -165,16 +165,16 @@ Manifest version: 1 · updated 2026-11-24
 - **SHA-256:** `generated; see tools/extract_jaeger.sh`
 - **Regenerate:** tools/extract_jaeger.sh (needs REF-01)
 
-### REF-14 — Power-tree v2 datasheets (TPSM63604, LTC1563-2, ADA4940-2, FT231X, MGJ2, AD7768-4 copy)
+### REF-14 — BRD-01 manufacturer datasheets and application references
 
 - **File:** `docs/reference/*.pdf`
-- **Size:** 9.4 MB
-- **Needed for:** docs/phase2/power_tree_v2.md; hardware/brd-01/ power sheet values
-- **How to obtain:** Each manufacturer by part number: TI TPSM63604 (SLVSGJ5, saved as DOC056603261.pdf), ADI LTC1563-2 (156323fa.pdf), ADI ADA4940-1/ADA4940-2, FTDI DS_FT231X v1.4, Murata kdc_mgj2.pdf; ad7768-ad7768-4.pdf is a copy of REF-07
+- **Size:** Variable by document revision
+- **Needed for:** docs/phase2/brd01_review.md; docs/phase2/power_tree_v2.md
+- **How to obtain:** Use docs/reference/brd01-sources.csv for manufacturer links and local filenames. Blank filenames identify pending downloads.
 - **URL:** https://www.ti.com/lit/ds/symlink/tpsm63604.pdf
 - **Local path:** `<local>/CAPSTONE/docs/reference/`
 - **Publish:** False
-- **SHA-256:** `see power_tree_v2.md §8; per-file hashes not pinned`
+- **SHA-256:** `Per-file SHA256 in brd01-sources.csv`
 - **Regenerate:** download from each vendor; keep the filename
 
 ### REF-15 — Baker, Designing an anti-aliasing filter for ADCs in the frequency domain, TI Analog Applications Journal 2Q 2015 (SLYT626)
