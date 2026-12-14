@@ -51,6 +51,7 @@ CH3_DNP = {"C138", "C139", "C560", "C561", "C562", "C563", "C564", "C565",
 
 # manufacturer by part-number prefix (brand identification only)
 MAKERS = [
+    ("C1608X7R", "TDK"), ("C2012X7R", "TDK"), ("C3225X5R", "TDK"),
     ("TNPW", "Vishay Dale"), ("EEU", "Panasonic"), ("CAA572", "TDK"),
     ("BAS70", "Nexperia"), ("BZX384", "Nexperia"), ("SMBJ18A", "STMicroelectronics"),
     ("TPD2EUSB30", "Texas Instruments"), ("SN74LVC", "Texas Instruments"),
@@ -172,7 +173,14 @@ def source(l):
         sup, spn, price, cur, moq, note, url = SRC.PCB
         l.update(supplier=sup, spn=spn, price=round(price / moq, 2), moq=moq, src=note)
         return
-    hit = SRC.PARTS.get(l["mpn"]) or SRC.PARTS.get(l["value"]) or SRC.PARTS.get(l["value"].split()[0])
+    hit = SRC.PARTS.get(l["mpn"])
+    # Generic capacitor tiers can name a different capacitance and package.
+    if not hit and l["first"].startswith("C") and l["maker"] == "TDK" and l["mpn"]:
+        if l["price"] == "TBQ":
+            l["supplier"] = ""
+            l["src"] = "Quote the specified TDK MPN after checking capacitance under bias."
+        return
+    hit = hit or SRC.PARTS.get(l["value"]) or SRC.PARTS.get(l["value"].split()[0])
     if not hit and l["mpn"].startswith("TNPW"):
         hit = SRC.CATEGORY["R_0p1pct"]
         l["comments"] = "; ".join(x for x in (l["comments"], "Equivalent 0.1 % 25 ppm thin film; TNPW is the design reference") if x)
@@ -432,7 +440,7 @@ def write(lines, nparts):
     est = [l["refs"] for l in lines if "est." in str(l.get("src", ""))]
     rows = [
         ("BRD-01 cost summary (CAD)", ""),
-        ("", ""),
+        (f"Totals exclude {tbq} lines awaiting quotes." if tbq else "", ""),
         ("Components, one board (cheapest sources)", parts_board),
         ("Components, order quantity (spares + supplier minimums)", parts_order),
         ("BRD-01 bare PCB, JLCPCB 6-layer, 5 boards (team quote)", pcb["oext"]),
