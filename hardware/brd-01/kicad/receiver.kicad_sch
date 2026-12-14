@@ -3191,12 +3191,6 @@
 		(uuid "0110b305-854f-417d-a734-80c50bb6f932")
 	)
 	(junction
-		(at 81.28 152.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "0a57b7a0-8960-46c7-8ba7-cfd2ecd2b569")
-	)
-	(junction
 		(at 256.54 45.72)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3375,12 +3369,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "979d3ba5-0c8d-4be8-a66a-3f52748550f6")
-	)
-	(junction
-		(at 111.76 152.4)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "9fc2eb39-5151-4ca0-bc95-f1b9e6751288")
 	)
 	(junction
 		(at 135.89 45.72)
@@ -4868,16 +4856,6 @@
 	)
 	(wire
 		(pts
-			(xy 165.1 152.4) (xy 185.42 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5ac98c5d-9e40-4d56-afb8-bd7c080217b2")
-	)
-	(wire
-		(pts
 			(xy 43.18 308.61) (xy 48.26 308.61)
 		)
 		(stroke
@@ -5958,7 +5936,7 @@
 	)
 	(wire
 		(pts
-			(xy 111.76 152.4) (xy 157.48 152.4)
+			(xy 111.76 152.4) (xy 185.42 152.4)
 		)
 		(stroke
 			(width 0)
@@ -7015,16 +6993,6 @@
 			(type default)
 		)
 		(uuid "e9eca6a9-b9da-43ad-b63c-7cbe338eee67")
-	)
-	(wire
-		(pts
-			(xy 81.28 152.4) (xy 111.76 152.4)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e9f844f0-2d9e-4571-b1d1-d21ca12924d9")
 	)
 	(wire
 		(pts
@@ -8602,7 +8570,7 @@
 	)
 	(global_label "GND"
 		(shape passive)
-		(at 166.37 152.4 0)
+		(at 138.43 175.26 0)
 		(effects
 			(font
 				(size 1 1)
@@ -8611,7 +8579,29 @@
 		)
 		(uuid "5703fa87-5034-4fab-bca0-f7a2f3b6013e")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 166.37 152.4 0)
+			(at 138.43 175.26 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+	)
+	(global_label "+12VA"
+		(shape passive)
+		(at 130.81 175.26 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "2d965a61-32a6-452d-ab78-f463d40f3ead")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 130.81 175.26 180)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10017,7 +10007,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 			)
 		)
 		(property "Value" "1k"
@@ -10028,7 +10017,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -11023,7 +11011,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 			)
 		)
 		(property "Value" "1k"
@@ -11034,7 +11021,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -12527,7 +12513,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -12539,7 +12524,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -12762,7 +12746,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -12774,7 +12757,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -12920,7 +12902,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -12932,7 +12913,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -13078,7 +13058,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -13090,7 +13069,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 				(justify right)
 			)
 		)
@@ -18112,7 +18090,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 			)
 		)
 		(property "Value" "1k"
@@ -18123,7 +18100,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-			
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
@@ -21818,7 +21794,7 @@
 	)
 	(symbol
 		(lib_id "Device:C")
-		(at 161.29 152.4 90)
+		(at 134.620 175.260 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -21828,7 +21804,7 @@
 		(dnp no)
 		(uuid "fbf470d9-0b58-4fec-9719-b1f6839a9abc")
 		(property "Reference" "C115"
-			(at 161.544 146.082 90)
+			(at 134.874 168.942 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21838,7 +21814,7 @@
 			)
 		)
 		(property "Value" "100n"
-			(at 161.544 148.082 90)
+			(at 134.874 170.942 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21848,7 +21824,7 @@
 			)
 		)
 		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
-			(at 114.3 298.45 90)
+			(at 87.630 321.310 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21859,7 +21835,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 114.3 300.99 0)
+			(at 87.630 323.850 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -21869,7 +21845,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 114.3 300.99 0)
+			(at 87.630 323.850 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
