@@ -15,7 +15,7 @@ following release holds.
 | 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6 V via FL2, and the approved MGJ2D151515SC/LT3045EDD-1#TRPBF/LT3093EMSE#TRPBF ±12VA chain | Verify converter headroom and combined receiver and driver load against the 67 mA per-rail rating. Verify startup, rail load and dissipation against the 67 mA per-rail rating, clamp/release time, restart behavior and input protection; fault-bus capture at U4.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
 | 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 280 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U4.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. **TRIP_REF is open:** the `R710` 52.3 kΩ / `R711` 10 kΩ divider gives ≈0.53 V, which is unreconciled with the sheet's "~253 mA at 3.3 V" trip note and "~280 mA nominal clamp" note; do not pick resistors before measuring (power_tree_v2.md §9). |
 | 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR434 reference, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U104/U106/U107) and two dual ADA4940-2ACPZ (U105/U108), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
-| 5 | FPGA | FTG256 ball assignments, QSPI and JTAG, shared clock, USB-UART (no Pico link, #37) | Verify timing, power and bypass allocation on the target device. Program FT231X CBUS2 for VBUS sensing and verify USB ESD and power-off behavior. |
+| 5 | FPGA | FTG256 ball assignments, QSPI and JTAG, shared clock, USB-UART (no Pico link, #37) | Verify timing, rail transients and [bypass placement](#artix-7-power-and-placement) on the target device. Program FT231X CBUS2 for VBUS sensing and verify USB ESD and power-off behavior. |
 | 6 | Connectors | Eight keyed FG headers, two pen panel connectors and JST harnesses, C2 (pen 1) and C4 (pen 2) as wired harness blocks, provisional JST GH header for the reference coil, plus USB-C with data and CC ESD clamps (Pico header deleted by #37) | Freeze pen and reference polarity and verify mating harnesses and shield termination. Approve USB shield bonding, enclosure fit and FG mating hardware. |
 
 The BRD-01 draft uses the LTC1563-2 high-speed unity-gain application and the
@@ -31,7 +31,7 @@ and [XC7A50T table](https://download.amd.com/adaptive-socs-and-fpgas/developer/a
 
 The FPGA sheet and USB-C CC resistors use standard 0603 footprints for
 the digital resistors and small bypass capacitors. The FPGA sheet uses
-0805 for its 4.7 µF and 10 µF capacitors. These package assignments are
+0805 for 4.7 µF and 10 µF and 1210 for 47 µF and 100 µF. These assignments are
 for layout. Confirm effective capacitance at the rail voltage when
 selecting the exact capacitor part numbers.
 
@@ -145,3 +145,24 @@ Two disposable boards with outlines reported zero DRC violations: one with
 `accubot:RECOM_RV-1515D_DIP24`, and one with `accubot:ST_SMBJ_DO-214AA_DS1283`
 and the official JST pen header. These smoke checks verify library use, not
 BRD-01 circuit capture, layout readiness, or pen harness qualification.
+
+## Artix-7 power and placement
+
+The [FPGA sheet](fpga.kicad_sch) uses the XC7A35T-FTG256 population
+from the Artix variation in `205221c`. The table counts only FPGA bypass
+capacitors. Each converter retains its own 22 µF output capacitor.
+
+| Rail | FPGA allocation | Placement |
+|---|---:|---|
+| +1V0_FPGA | 168.28 µF | C150–C155 and C170 at VCCINT. C156 and C900 at VCCBRAM (E10/F11). |
+| +1V8_FPGA | 67.91 µF | C157–C161, C171 and C901 at VCCAUX. Place C902 at the XADC supply and return (G8/G7). |
+| +3.3V | 149.12 µF | Assign C162–C169 in pairs and C903–C918 in groups of four to banks 14, 15, 34 and 35 in that order. C919 serves bank 0, C920 serves the HR banks and C172 is shared bulk. |
+
+Keep C142 at the U141 flash supply. R791 connects the unused thermal
+diode pair U4.K7/K8 to ground through 0 Ω. Place TP793 (1.0 V), TP794
+(1.8 V), TP795 (3.3 V) and TP796 (ground) near U4 for rail measurements.
+
+Update the PCB from the schematic before placement. Check the 26 new
+footprints and 15 package changes. Verify effective capacitance under
+bias, startup and load-step response before release. The 50T option
+requires a separate power and decoupling review.
