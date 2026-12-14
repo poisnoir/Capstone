@@ -9495,7 +9495,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -125.73 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9515,6 +9515,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 57.15 118.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 57.15 118.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 57.15 118.11 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "fdf47e2a-95f0-45f6-ad24-07290fdff6e8")
 		)
@@ -10499,7 +10502,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -44.45 424.18 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10519,6 +10522,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 73.66 368.3 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 73.66 368.3 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 73.66 368.3 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "7e6910cc-7980-445c-a3a2-ad85ee7e8b49")
 		)
@@ -11580,7 +11586,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina163.pdf"
 			(at -85.09 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11600,6 +11606,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 181.61 354.33 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pinout and gain equation, pp. 1-2, 6, 8" (at 181.61 354.33 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "INA163UA" (at 181.61 354.33 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "d3e415b4-76e1-4404-a9a7-ca3892d59006")
 		)
@@ -11924,7 +11933,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -74.93 285.75 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11944,6 +11953,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 81.28 156.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 81.28 156.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 81.28 156.21 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "1c1ee712-99d8-4210-8d22-224fa248f4ed")
 		)
@@ -13168,7 +13180,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -129.54 278.13 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13188,6 +13200,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 77.47 233.68 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 77.47 233.68 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 77.47 233.68 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "e3e633e4-7735-4ca6-a3c7-debb128c6aa6")
 		)
@@ -14021,7 +14036,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at 143.51 553.72 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14041,6 +14056,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 458.47 340.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 458.47 340.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADA4940-2ACPZ" (at 458.47 340.36 0) (hide yes) (effects (font (size 1 1))))
 		(pin "24"
 			(uuid "669aff9c-9ae3-4542-9cee-0782c318136f")
 		)
@@ -14322,7 +14340,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/adr430_431_433_434_435.pdf"
 			(at -417.83 -69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14342,6 +14360,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 170.18 49.53 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 170.18 49.53 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADR434BRZ" (at 170.18 49.53 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "7f8bb17c-7734-4652-a84e-791be838d91a")
 		)
@@ -14417,7 +14438,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -44.45 381 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14437,6 +14458,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 73.66 336.55 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 73.66 336.55 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 73.66 336.55 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "9037fc80-7e73-4893-a7c0-2d2e699df991")
 		)
@@ -14571,7 +14595,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -189.23 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14591,6 +14615,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 256.54 35.56 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 256.54 35.56 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 256.54 35.56 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "bd94fff0-232a-4f90-a5ec-e4916deb35ef")
 		)
@@ -14725,7 +14752,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at 293.37 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14745,6 +14772,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 279.4 355.6 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 279.4 355.6 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADA4940-2ACPZ" (at 279.4 355.6 0) (hide yes) (effects (font (size 1 1))))
 		(pin "6"
 			(uuid "8a64370a-48ce-4ca0-a713-b226959b8e02")
 		)
@@ -15724,7 +15754,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at -326.39 -68.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15744,6 +15774,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 229.87 49.53 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 229.87 49.53 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA192IDBVR" (at 229.87 49.53 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "87c8673b-28b7-4929-86a0-3e33e48b4b98")
 		)
@@ -15810,7 +15843,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -129.54 300.99 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15830,6 +15863,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 77.47 245.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 77.47 245.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 77.47 245.11 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "0f9a341d-55b5-4fbb-b59c-dbdb6e10b77f")
 		)
@@ -15887,7 +15923,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -74.93 306.07 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15907,6 +15943,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 81.28 171.45 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 81.28 171.45 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 81.28 171.45 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "4d469d68-06d2-419c-86fd-9594302a2675")
 		)
@@ -16119,7 +16158,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -69.85 350.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16139,6 +16178,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 48.26 317.5 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 48.26 317.5 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 48.26 317.5 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "26610c3d-581a-45c8-abff-a4412b2022c1")
 		)
@@ -16352,7 +16394,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina163.pdf"
 			(at -76.2 386.08 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16372,6 +16414,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 190.5 245.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pinout and gain equation, pp. 1-2, 6, 8" (at 190.5 245.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "INA163UA" (at 190.5 245.11 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "43fd5819-5e39-47b9-b2d8-bd1b449cf52d")
 		)
@@ -16465,7 +16510,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -69.85 322.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16485,6 +16530,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 48.26 299.72 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 48.26 299.72 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 48.26 299.72 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "0a0dc369-1473-49c0-805b-2f38ddec76e7")
 		)
@@ -16542,7 +16590,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf"
 			(at 115.57 -91.44 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16562,6 +16610,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 347.98 66.04 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Tables 3 and 10" (at 347.98 66.04 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "AD7768-4BSTZ-RL7" (at 347.98 66.04 0) (hide yes) (effects (font (size 1 1))))
 		(pin "64"
 			(uuid "6aa59c58-a664-46f5-8203-8fa074fab729")
 		)
@@ -16960,7 +17011,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 248.92 251.46 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16980,6 +17031,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 41.91 218.44 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 41.91 218.44 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 41.91 218.44 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "e6cf8d74-6c0f-4227-b361-01aa7879dd01")
 		)
@@ -17578,7 +17632,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at 248.92 223.52 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17598,6 +17652,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 41.91 200.66 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 41.91 200.66 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 41.91 200.66 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "518e9845-6a99-4f7e-a1d7-1bd1998cc69b")
 		)
@@ -17963,7 +18020,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at 115.57 561.34 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17983,6 +18040,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 317.5 269.24 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 317.5 269.24 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADA4940-2ACPZ" (at 317.5 269.24 0) (hide yes) (effects (font (size 1 1))))
 		(pin "25"
 			(uuid "d9eb2d27-fa81-428a-a16b-6742f91042dc")
 		)
@@ -19501,7 +19561,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at 289.56 387.35 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19521,6 +19581,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 275.59 246.38 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 275.59 246.38 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADA4940-2ACPZ" (at 275.59 246.38 0) (hide yes) (effects (font (size 1 1))))
 		(pin "24"
 			(uuid "a3cf4204-dab1-43ff-8692-9a689f78997a")
 		)
@@ -20110,7 +20173,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/ina163.pdf"
 			(at -59.69 271.78 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20130,6 +20193,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 194.31 157.48 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pinout and gain equation, pp. 1-2, 6, 8" (at 194.31 157.48 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "INA163UA" (at 194.31 157.48 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "c9bc64ac-f369-4ab1-88c4-9d0d22ab7ea8")
 		)
@@ -20223,7 +20289,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf"
 			(at -125.73 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20243,6 +20309,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "Nexperia" (at 57.15 135.89 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Manufacturer drawing and ratings" (at 57.15 135.89 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "BAS70H,115" (at 57.15 135.89 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "d3765516-75f3-42cf-9181-4da3ebf57a62")
 		)
@@ -20532,7 +20601,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at -35.56 403.86 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -20552,6 +20621,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 279.4 158.75 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 279.4 158.75 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADA4940-2ACPZ" (at 279.4 158.75 0) (hide yes) (effects (font (size 1 1))))
 		(pin "6"
 			(uuid "3ef9d6d4-8012-4cb0-b813-4ba8cf8a940a")
 		)
@@ -21453,7 +21525,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/ADA4940-1_4940-2.pdf"
 			(at -214.63 407.67 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21473,6 +21545,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "ADI" (at 321.31 191.77 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 321.31 191.77 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "ADA4940-2ACPZ" (at 321.31 191.77 0) (hide yes) (effects (font (size 1 1))))
 		(pin "25"
 			(uuid "f81080aa-2849-4788-8f4e-dd49ead6391d")
 		)

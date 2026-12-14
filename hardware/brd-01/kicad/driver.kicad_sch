@@ -8243,7 +8243,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 555.75 288.35 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8263,6 +8263,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 556.26 288.29 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 556.26 288.29 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 556.26 288.29 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "c2506fad-1a7e-4803-8517-83dc971da0d6")
 		)
@@ -9051,7 +9054,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 123.58 92.21 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9071,6 +9074,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 123.19 283.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 123.19 283.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA192IDBVR" (at 123.19 283.21 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "fe44401b-31c5-42ae-b094-8d5e3b8d7c41")
 		)
@@ -9845,7 +9851,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 553.21 414.17 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9865,6 +9871,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 553.72 414.02 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 553.72 414.02 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 553.72 414.02 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "8a030c46-0a50-4f90-ba04-2930c18a629c")
 		)
@@ -10258,7 +10267,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 550.67 480.54 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10278,6 +10287,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 551.18 480.06 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 551.18 480.06 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 551.18 480.06 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "c44db38e-cb8f-436e-951f-5f4c96d83c00")
 		)
@@ -10589,7 +10601,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 550.67 348.37 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10609,6 +10621,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 551.18 347.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 551.18 347.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 551.18 347.98 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "7162eca4-f7fb-4dbc-ab6e-93eab4c17629")
 		)
@@ -10686,7 +10701,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 372.21 86.67 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10706,6 +10721,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 372.11 86.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 372.11 86.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 372.11 86.36 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "a53cf833-a137-49ea-8108-17a3b8921fec")
 		)
@@ -10937,7 +10955,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 548.13 94.19 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10957,6 +10975,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 548.64 93.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 548.64 93.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 548.64 93.98 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "89a4dff7-2e76-4de7-acbd-aff1096b5b97")
 		)
@@ -11034,7 +11055,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 375.54 369.71 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11054,6 +11075,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 375.92 369.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 375.92 369.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 375.92 369.57 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "17c3c330-df21-498f-8e18-84e6a47e90da")
 		)
@@ -12071,7 +12095,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 552.23 504.67 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12091,6 +12115,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 552.45 504.19 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 552.45 504.19 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 552.45 504.19 0) (hide yes) (effects (font (size 1 1))))
 		(pin "8"
 			(uuid "4e409902-28b5-4f3c-b522-aae776125c22")
 		)
@@ -13270,7 +13297,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 540.8 250.49 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -13290,6 +13317,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 541.02 250.19 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 541.02 250.19 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 541.02 250.19 0) (hide yes) (effects (font (size 1 1))))
 		(pin "8"
 			(uuid "5b959a43-ab57-4597-bbb3-09120bd9df78")
 		)
@@ -14073,7 +14103,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 531.31 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14093,6 +14123,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 370.84 530.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 370.84 530.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 530.86 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "e8cee8cc-4c5d-4c96-8a24-e5a244bcea1d")
 		)
@@ -14400,7 +14433,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 545.59 156.18 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14420,6 +14453,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 546.1 156.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 546.1 156.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 546.1 156.21 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "0072f571-ac13-469d-bd39-1b8f1af21452")
 		)
@@ -14576,7 +14612,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 747.82 16.82 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -14596,6 +14632,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 748.03 212.09 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 748.03 212.09 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA192IDBVR" (at 748.03 212.09 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "62d2fc6e-8def-4b6b-89fd-c2fafa339ab5")
 		)
@@ -14982,7 +15021,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 372.21 403.76 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15002,6 +15041,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 372.11 403.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 372.11 403.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 372.11 403.86 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "4ea9e5f7-a6b1-4aef-aa44-c9f5ad027ef6")
 		)
@@ -15386,7 +15428,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 543.34 115.78 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15406,6 +15448,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 543.56 115.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 543.56 115.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 543.56 115.57 0) (hide yes) (effects (font (size 1 1))))
 		(pin "8"
 			(uuid "4340830d-fb70-4267-a029-fcd3287ca6dd")
 		)
@@ -15483,7 +15528,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 375.54 498.53 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15503,6 +15548,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 375.92 499.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 375.92 499.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 375.92 499.11 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "5a61bc90-3a41-4525-8bfb-6b6ad0699bc6")
 		)
@@ -15574,7 +15622,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac80508.pdf"
 			(at 122.31 222.56 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -15594,6 +15642,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 121.92 222.25 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 121.92 222.25 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "DAC80508MRTET" (at 121.92 222.25 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "a7ad1a29-500e-4cdf-8bc3-5eeb373ceb1b")
 		)
@@ -16327,7 +16378,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 549.4 536.18 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16347,6 +16398,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 549.91 535.94 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 549.91 535.94 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 549.91 535.94 0) (hide yes) (effects (font (size 1 1))))
 		(pin "5"
 			(uuid "3ef97642-ccad-4410-b49b-74590919cf2c")
 		)
@@ -16424,7 +16478,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 466.78 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16444,6 +16498,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 370.84 467.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 370.84 467.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 467.36 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "7973caab-5fd5-4516-af47-ad959f7b5741")
 		)
@@ -16671,7 +16728,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 552.23 375.04 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16691,6 +16748,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 552.45 374.65 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 552.45 374.65 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 552.45 374.65 0) (hide yes) (effects (font (size 1 1))))
 		(pin "8"
 			(uuid "ed5e2a2a-2cf4-4119-8fc3-f795b8eff740")
 		)
@@ -16768,7 +16828,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 277.48 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -16788,6 +16848,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 370.84 276.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 370.84 276.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 276.86 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "52677035-f848-429b-a9b3-581cf19779f0")
 		)
@@ -17952,7 +18015,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 372.21 149.93 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17972,6 +18035,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 372.11 149.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 372.11 149.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 372.11 149.86 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "a8058181-ed98-40c7-86d1-dd5a6b21aafb")
 		)
@@ -18121,7 +18187,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 375.54 242.16 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18141,6 +18207,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 375.92 242.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 375.92 242.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 375.92 242.57 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "b7997ad8-c35d-4cb3-82d5-dd2aea8341f6")
 		)
@@ -18683,7 +18752,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 340.5 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18703,6 +18772,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 370.84 340.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 370.84 340.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 340.36 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "e58b2a04-84e6-4d0c-92f5-9bdf0d01e3c9")
 		)
@@ -18852,7 +18924,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 212.95 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18872,6 +18944,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 370.84 213.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 370.84 213.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 213.36 0) (hide yes) (effects (font (size 1 1))))
 		(pin "1"
 			(uuid "1bde6f16-8fab-412e-b7f4-e586eb262d3c")
 		)
@@ -19650,7 +19725,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 551.94 225.09 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19670,6 +19745,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 552.45 224.79 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 552.45 224.79 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "OPA2192IDR" (at 552.45 224.79 0) (hide yes) (effects (font (size 1 1))))
 		(pin "3"
 			(uuid "35b66933-fda1-409f-b64f-c2ccca771c7c")
 		)
@@ -21709,7 +21787,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 367.92 118.42 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21729,6 +21807,9 @@
 				)
 			)
 		)
+		(property "Manufacturer" "TI" (at 368.3 118.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Pin functions and application circuit" (at 368.3 118.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "MPN" "SN74LVC2G07DBVR" (at 368.3 118.11 0) (hide yes) (effects (font (size 1 1))))
 		(pin "2"
 			(uuid "0b56c05e-9eb8-4b54-84ec-c4268c5436d3")
 		)
