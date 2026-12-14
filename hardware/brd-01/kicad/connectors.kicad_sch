@@ -3028,27 +3028,16 @@
 		)
 		(uuid "b51478b4-2d0b-4d65-916b-cff7cf829cbc")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 285.75 165.1 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "2ec81886-4749-4a38-afa6-88ab1d404911")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 285.75 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(symbol
+		(lib_id "power:GND")
+		(at 285.75 165.1 90)
+		(unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "420427ea-3381-4b6a-b15a-4086f0fecd51")
+		(property "Reference" "#PWR20005" (at 285.75 165.1 0) (hide yes) (effects (font (size 1 1))))
+		(property "Value" "GND" (at 290.700 165.100 0) (effects (font (size 1 1))))
+		(pin "1" (uuid "7fe25844-5c38-4d85-b44b-fb7802dfea5b"))
+		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/1e7ea821-dced-4e77-a47d-753913008d55" (reference "#PWR20005") (unit 1))))
 	)
 	(hierarchical_label "REF_COIL_P"
 		(shape passive)
@@ -3072,27 +3061,16 @@
 		)
 		(uuid "a4478e28-4096-40ef-9ba0-57eeacc5e251")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 295.91 182.88 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "38c75231-d1d6-4263-9108-de7f2e3732bc")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 295.91 182.88 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(symbol
+		(lib_id "power:GND")
+		(at 295.91 182.88 90)
+		(unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "15bf5e10-10f5-4ba5-a79a-2683c740fd60")
+		(property "Reference" "#PWR20004" (at 295.91 182.88 0) (hide yes) (effects (font (size 1 1))))
+		(property "Value" "GND" (at 300.860 182.880 0) (effects (font (size 1 1))))
+		(pin "1" (uuid "70dc835f-38a0-48dc-9efa-0d5cd3e02772"))
+		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/1e7ea821-dced-4e77-a47d-753913008d55" (reference "#PWR20004") (unit 1))))
 	)
 	(hierarchical_label "FG7_OUT"
 		(shape passive)
@@ -3105,27 +3083,16 @@
 		)
 		(uuid "380073e3-24a8-4e2f-aaa6-5c57defe54a9")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 231.14 207.01 270)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "45b99d41-4693-4f14-84fb-58047a6bc138")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 231.14 207.01 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(symbol
+		(lib_id "power:GND")
+		(at 231.14 207.01 0)
+		(unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "7d9f7ddb-32ce-4e80-ab9c-c7e00f72782b")
+		(property "Reference" "#PWR20003" (at 231.14 207.01 0) (hide yes) (effects (font (size 1 1))))
+		(property "Value" "GND" (at 231.140 210.820 0) (effects (font (size 1 1))))
+		(pin "1" (uuid "0b4065ac-ab69-44df-b5ae-b51f641fdf67"))
+		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/1e7ea821-dced-4e77-a47d-753913008d55" (reference "#PWR20003") (unit 1))))
 	)
 	(hierarchical_label "REF_COIL_N"
 		(shape passive)
@@ -3138,27 +3105,16 @@
 		)
 		(uuid "1ef1a422-c425-4e76-8dbf-084d6cc1175c")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 284.48 203.2 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "4e29a055-4659-49e7-a251-4b1a1e18a756")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 284.48 203.2 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(symbol
+		(lib_id "power:GND")
+		(at 284.48 203.2 90)
+		(unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "c2a12d49-dba1-4d20-9fbc-bf3335bbc87b")
+		(property "Reference" "#PWR20002" (at 284.48 203.2 0) (hide yes) (effects (font (size 1 1))))
+		(property "Value" "GND" (at 289.430 203.200 0) (effects (font (size 1 1))))
+		(pin "1" (uuid "bba341d3-2f25-47d2-9d97-07c98b5c2524"))
+		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/1e7ea821-dced-4e77-a47d-753913008d55" (reference "#PWR20002") (unit 1))))
 	)
 	(hierarchical_label "PEN1_P"
 		(shape passive)
@@ -3303,27 +3259,16 @@
 		)
 		(uuid "ab90fb61-8227-4df7-b40c-a1311e1a810e")
 	)
-	(global_label "GND"
-		(shape passive)
-		(at 274.32 187.96 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "ba282b2a-688a-4681-85ee-992a2b6d27f0")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 274.32 187.96 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
+	(symbol
+		(lib_id "power:GND")
+		(at 274.32 187.96 90)
+		(unit 1)
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
+		(uuid "b802e338-edb2-4279-8586-422a7a50b0fa")
+		(property "Reference" "#PWR20001" (at 274.32 187.96 0) (hide yes) (effects (font (size 1 1))))
+		(property "Value" "GND" (at 279.270 187.960 0) (effects (font (size 1 1))))
+		(pin "1" (uuid "5458dbec-a88c-4a79-a1a4-6c233f3c745b"))
+		(instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/1e7ea821-dced-4e77-a47d-753913008d55" (reference "#PWR20001") (unit 1))))
 	)
 	(hierarchical_label "USB_DM"
 		(shape passive)

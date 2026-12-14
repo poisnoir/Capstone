@@ -7412,8 +7412,7 @@
 		)
 		(uuid "fe63d440-7766-463b-bf27-55f5b4bac4c1")
 	)
-	(hierarchical_label "FG7_RETURN"
-		(shape passive)
+	(label "FG7_RETURN"
 		(at 514.35 523.24 0)
 		(effects
 			(font
@@ -7434,8 +7433,7 @@
 		)
 		(uuid "3f4678bc-ed4d-4035-b5cc-ab37eb0baf03")
 	)
-	(hierarchical_label "FG0_RETURN"
-		(shape passive)
+	(label "FG0_RETURN"
 		(at 744.22 182.88 0)
 		(effects
 			(font
@@ -7445,8 +7443,7 @@
 		)
 		(uuid "192c5853-e8f2-4d8b-a5e7-e8fd32c0a886")
 	)
-	(hierarchical_label "FG5_RETURN"
-		(shape passive)
+	(label "FG5_RETURN"
 		(at 519.43 394.97 180)
 		(effects
 			(font
@@ -7456,8 +7453,7 @@
 		)
 		(uuid "9840d69a-0d7f-4570-a4fb-5e7c8b0ff824")
 	)
-	(hierarchical_label "FG6_RETURN"
-		(shape passive)
+	(label "FG6_RETURN"
 		(at 308.61 455.93 0)
 		(effects
 			(font
@@ -7467,8 +7463,7 @@
 		)
 		(uuid "31b2033f-5356-48a0-889b-869952cd99b1")
 	)
-	(hierarchical_label "DAC_SCLK"
-		(shape passive)
+	(label "DAC_SCLK"
 		(at 107.95 217.17 180)
 		(effects
 			(font
@@ -7478,8 +7473,7 @@
 		)
 		(uuid "0f3686b8-9456-4be9-b31b-b7dcb539c3a4")
 	)
-	(hierarchical_label "FG0_RETURN"
-		(shape passive)
+	(label "FG0_RETURN"
 		(at 518.16 73.66 180)
 		(effects
 			(font
@@ -7500,8 +7494,7 @@
 		)
 		(uuid "bf0a83e6-e87c-44d1-ba9c-e8b62e43c546")
 	)
-	(hierarchical_label "FG4_RETURN"
-		(shape passive)
+	(label "FG4_RETURN"
 		(at 308.61 328.93 0)
 		(effects
 			(font
@@ -7533,8 +7526,7 @@
 		)
 		(uuid "23a729fc-fa4d-40b8-8c36-15edb6eee610")
 	)
-	(hierarchical_label "DAC_CS"
-		(shape passive)
+	(label "DAC_CS"
 		(at 106.68 214.63 180)
 		(effects
 			(font
@@ -7566,8 +7558,7 @@
 		)
 		(uuid "b97915f1-fe5d-4a75-bbaa-52292dfa4e2c")
 	)
-	(hierarchical_label "FG2_RETURN"
-		(shape passive)
+	(label "FG2_RETURN"
 		(at 308.61 201.93 0)
 		(effects
 			(font
@@ -7588,8 +7579,7 @@
 		)
 		(uuid "1b37f528-b4bc-4136-94dc-19678cd2c008")
 	)
-	(hierarchical_label "CURRENT_SUM"
-		(shape passive)
+	(label "CURRENT_SUM"
 		(at 654.05 210.82 180)
 		(effects
 			(font
@@ -7610,8 +7600,7 @@
 		)
 		(uuid "1e2230ae-e1b9-4749-a07f-33f8631c5b1c")
 	)
-	(hierarchical_label "DAC_SDO"
-		(shape passive)
+	(label "DAC_SDO"
 		(at 110.49 148.59 0)
 		(effects
 			(font
@@ -7632,8 +7621,7 @@
 		)
 		(uuid "b1a92013-3b4e-4a13-aff9-593f8edc33d9")
 	)
-	(hierarchical_label "FG1_RETURN"
-		(shape passive)
+	(label "FG1_RETURN"
 		(at 308.61 138.43 0)
 		(effects
 			(font
@@ -7643,8 +7631,7 @@
 		)
 		(uuid "bf6cad84-b2cd-48b7-99c9-058d6277bc4e")
 	)
-	(hierarchical_label "DAC_SDI"
-		(shape passive)
+	(label "DAC_SDI"
 		(at 106.68 219.71 180)
 		(effects
 			(font
@@ -7687,8 +7674,7 @@
 		)
 		(uuid "e09da4a4-66da-4800-8b64-c2ef5deaf7d1")
 	)
-	(hierarchical_label "FG3_RETURN"
-		(shape passive)
+	(label "FG3_RETURN"
 		(at 520.7 269.24 180)
 		(effects
 			(font
@@ -7742,8 +7728,7 @@
 		)
 		(uuid "e5660c8d-6ff4-41f2-a7e3-9deba6697d87")
 	)
-	(hierarchical_label "FG0_OUT"
-		(shape passive)
+	(label "FG0_OUT"
 		(at 744.22 167.64 0)
 		(effects
 			(font
@@ -7808,8 +7793,7 @@
 		)
 		(uuid "607f2aaf-0f2b-4558-9fc7-81d24de14e9e")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 383.54 340.36 0)
 		(effects
 			(font
@@ -7819,8 +7803,7 @@
 		)
 		(uuid "3ec460f3-09a1-42eb-9c53-9746e460d4be")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 384.81 149.86 0)
 		(effects
 			(font
@@ -7830,8 +7813,7 @@
 		)
 		(uuid "46e781ad-1839-416e-a834-f566666cd327")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 384.81 403.86 0)
 		(effects
 			(font
@@ -7841,8 +7823,7 @@
 		)
 		(uuid "5a9e57f3-9405-48ea-945d-6c87585e9dfa")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 383.54 276.86 0)
 		(effects
 			(font
@@ -7852,8 +7833,7 @@
 		)
 		(uuid "b2a63d7d-f30d-4df7-bfac-fe3ce65cc2ef")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 383.54 530.86 0)
 		(effects
 			(font
@@ -7863,8 +7843,7 @@
 		)
 		(uuid "bd52e790-3ed9-442c-b402-eea31efccd54")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 383.54 467.36 0)
 		(effects
 			(font
@@ -7874,8 +7853,7 @@
 		)
 		(uuid "d47675a2-b60c-4363-9092-62d7f6bb16e3")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 384.81 86.36 0)
 		(effects
 			(font
@@ -7885,8 +7863,7 @@
 		)
 		(uuid "f1139e07-cccb-4f80-83e0-f454cd3df8b9")
 	)
-	(hierarchical_label "DRIVER_FAULT_N"
-		(shape passive)
+	(label "DRIVER_FAULT_N"
 		(at 762 127 0)
 		(effects
 			(font
