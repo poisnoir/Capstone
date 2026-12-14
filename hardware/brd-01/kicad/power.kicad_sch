@@ -18343,7 +18343,7 @@
 				)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "20k 0.1%"
 			(at 385.318 210.852 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -21147,7 +21147,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "49.9k"
+		(property "Value" "4.99k 0.1%"
 			(at 295.148 205.994 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22237,7 +22237,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "20k 0.1%"
 			(at 294.894 217.17 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22474,7 +22474,7 @@
 				)
 			)
 		)
-		(property "Value" "200k"
+		(property "Value" "20k 0.1%"
 			(at 511.81 205.102 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -23549,7 +23549,7 @@
 				)
 			)
 		)
-		(property "Value" "619k"
+		(property "Value" "61.9k 0.1%"
 			(at 504.952 195.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -24254,7 +24254,7 @@
 				)
 			)
 		)
-		(property "Value" "249k"
+		(property "Value" "24.9k 0.1%"
 			(at 394.97 211.28 90)
 			(show_name no)
 			(do_not_autoplace no)
