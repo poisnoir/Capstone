@@ -50,7 +50,14 @@ CH3_DNP = {"C445", "C449", "C443", "C444", "C447", "C448", "C435", "C439",
            "U408"}
 
 # manufacturer by part-number prefix (brand identification only)
+with (OUT / "BRD-01_revision_stock.csv").open() as inventory:
+    REVISION = {r["MPN"]:r for r in csv.DictReader(inventory)}
+
+
 MAKERS = [
+    ("TMR 6-", "TRACO Power"), ("TLV809", "Texas Instruments"), ("TS5A3159", "Texas Instruments"),
+    ("ADR4540", "Analog Devices"), ("SF-1206SA", "Bourns"), ("RT0603", "YAGEO"),
+    ("GRM", "Murata"), ("ERJ-P", "Panasonic"),
     ("C1608X7R", "TDK"), ("C2012X7R", "TDK"), ("C3225X5R", "TDK"),
     ("TNPW", "Vishay Dale"), ("EEU", "Panasonic"), ("CAA572", "TDK"),
     ("BAS70", "Nexperia"), ("BZX384", "Nexperia"), ("SMBJ18A", "STMicroelectronics"),
@@ -112,6 +119,10 @@ def compress(refs):
 
 def package(fp):
     name = fp.split(":")[-1]
+    if "TMR8-xxxxWI" in name:
+        return "SIP-8"
+    if name == "Fuse_1206_3216Metric":
+        return "1206"
     m = re.match(r"[RC]_(\d{4})_", name)
     if m:
         return m.group(1)
@@ -148,6 +159,10 @@ def maker_for(value, mpn):
 
 
 def describe(ref, value, desc):
+    revised = {"F202": "Time-delay fuse, 1.6 A", "U401": "4.096 V precision reference",
+               "U409": "4.63 V active-low push-pull supervisor", "U410": "SPDT analog reference switch"}
+    if ref in revised:
+        return revised[ref]
     p = re.match(r"[A-Z]+", ref).group(0)
     if p == "R":
         parts = value.split()
@@ -167,6 +182,12 @@ def source(l):
     """Apply the cheapest-source table (sourcing_brd01.py); keep the system-BOM price as baseline."""
     l["baseline"] = l["price"] if isinstance(l["price"], (int, float)) else ""
     l["moq"], l["src"] = 1, ""
+    if l["mpn"] in REVISION:
+        record = REVISION[l["mpn"]]
+        l.update(supplier=record["Supplier"], spn=l["mpn"], price="TBQ",
+                 moq=50 if l["mpn"]=="RT0603BRE071K58L" else 1,
+                 src=(record["Product page"]+" "+record["Notes"]).strip())
+        return
     if l["first"].startswith("TP"):
         return
     if l["first"] == "PCB1":

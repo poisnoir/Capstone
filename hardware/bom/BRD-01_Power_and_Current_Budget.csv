@@ -11,13 +11,13 @@
 "+1V8_FPGA",1.8,100,200,0.18,0.36,3000,"U209"
 "+3.3V",3.3,130,400,0.429,1.32,3000,"U206"
 "+5V_EXC",5,95,190,0.475,0.95,1000,"U204"
-"+5VA",5,45,80,0.225,0.4,1000,"U201"
-"+6V",6,331.96078,756.27451,1.99176,4.53765,4000,"U207"
+"+5VA",5,44.8,80,0.224,0.4,1000,"U201"
+"+6V23",6.23,324.67395,738.32216,2.02272,4.59975,4000,"U207"
 ,,,,,,,
 "U203 raw output","Screen mA","Rating mA","Residual mA",,,,
-"Positive",60.7,67,6.3,,,,
-"Negative",58.75,67,8.25,,,,
+"Positive",58.7,200,141.3,,,,
+"Negative",58.75,200,141.25,,,,
 ,,,,,,,
-"Residual current must still cover signal drive, bias, LDO variation and startup.",,,,,,,
-"The 6 V rail supplies the five rows above it. Its budget includes buck conversion losses.",,,,,,,
+"Raw converter margin only. U202 and U205 limit near 100 mA. Verify startup, ripple and thermal performance.",,,,,,,
+"The 6.23 V rail supplies the five rows above it. Its budget includes buck conversion losses.",,,,,,,
 "LDO capacity is the device rating. Verify thermal and dropout limits. See Rails rows 17 and 18 for budget margins.",,,,,,,

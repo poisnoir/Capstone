@@ -70,11 +70,13 @@ table(l,'Component currents by supply',[18,33,11,14,14,15,15,44],[
  ['+3.3V','U503 startup VCCO',1,null,164,'Replaces running VCCO at startup'],
  ['+1V0_FPGA','U503 core and BRAM',1,370,800,'Design allowance before synthesis'],
  ['+1V8_FPGA','U503 auxiliary',1,100,200,'Design allowance before synthesis'],
- ['+15 V raw','Amplifiers on +12VA',1,48,57.6,'BOM ledger, fully populated'],
+ ['+15 V raw','Amplifiers on +12VA',1,47,56.4,'U402 moved to +5VA, other paths populated'],
  ['−15 V raw','Amplifiers on −12VA',1,47,56.4,'BOM ledger, fully populated'],
  ['+15 V raw','U202 LT3045-1',1,2.3,null,'BOM ledger, nominal operating current'],
  ['−15 V raw','U205 LT3093',1,2.35,null,'BOM ledger, nominal operating current'],
- ['+15 V raw','U401 ADR434',1,0.595,0.8,'ADR434 electrical table, no load']
+ ['+5VA','U401 ADR4540',1,0.7,0.95,'ADR4540 Table 5'],
+ ['+5VA','U402 OPA192',1,1,1.2,'OPA192 quiescent current'],
+ ['+5VA','Reference supply reserve',1,0.1,3,'U409, U410 and steady reference drive allowance']
  ].map(([rail,name,n,a,b,note],i)=>[rail,name,n,a,b,a===null?null:'=D'+(i+6)+'*E'+(i+6),b===null?null:'=D'+(i+6)+'*F'+(i+6),note]),
  [],['Blank current cells indicate unavailable figures. Ch3 U408 stays unpopulated on the first build.'],
  ['The isolated supply screen retains all three INA163 loads and excludes signal drive.']
@@ -87,20 +89,20 @@ table(r,'Rail demand and conversion losses',[24,14,15,15,16,17,17,48],[
  ['+1V8_FPGA',1.8,'=Loads!G22','=Loads!H22',3000,'U209 auxiliary'],
  ['+3.3V',3.3,130,400,3000,'U206 design allowance, see rows 19–20'],
  ['+5V_EXC',5,'=SUM(Loads!G11:G14)',190,1000,'U204 includes reserve above 154 mA'],
- ['+5VA',5,45,80,1000,'U201 includes reserve above 60.32 mA']
+ ['+5VA',5,'=SUM(Loads!G6:G9)+SUM(Loads!G27:G29)',80,1000,'U201 includes reserve above 60.32 mA']
  ].map(([name,volts,typ,high,cap,note],i)=>[name,volts,typ,high,'=C'+(6+i)+'*D'+(6+i)+'/1000','=C'+(6+i)+'*E'+(6+i)+'/1000',cap,note]),
  [],['Buck efficiency',0.85],['Buck output W',null,null,null,'=SUM(F6:F8)','=SUM(G6:G8)'],
- ['+6V',6,'=F13/$C$12/C14*1000+SUM(D9:D10)','=G13/$C$12/C14*1000+SUM(E9:E10)','=C14*D14/1000','=C14*E14/1000',4000,'U207 feeds three bucks and both LDOs'],
+ ['+6V23','=Regulators!F6','=F13/$C$12/C14*1000+SUM(D9:D10)','=G13/$C$12/C14*1000+SUM(E9:E10)','=C14*D14/1000','=C14*E14/1000',4000,'U207 feeds three bucks and both LDOs'],
  [],['Component check','Unit','Typical','High','Budget','Spare',null,'Interpretation'],
- ['Receiver','mA','=SUM(Loads!G6:G9)','=SUM(Loads!H7:H10)','=E10','=F17-E17',null,'High includes reference buffers'],
+ ['Receiver','mA','=SUM(Loads!G6:G9)+SUM(Loads!G27:G29)','=SUM(Loads!H7:H10)+SUM(Loads!H27:H29)','=E10','=F17-E17',null,'High includes reference buffers'],
  ['Excitation','mA','=D9','=SUM(Loads!H11:H14)','=E9','=F18-E18'],
  ['Digital running','mA',null,'=SUM(Loads!H15:H19)','=E8','=F19-E19'],
  ['Digital startup','mA',null,'=E19-Loads!H16+Loads!H20','=E8','=F20-E20'],
  [],['U203 raw output','Unit','Typical','Screen','Rating','Residual',null,'BOM ledger, ±12VA load check'],
- ['Positive','mA','=Loads!G23+Loads!G25+Loads!G27','=Loads!H23+Loads!G25+Loads!H27',67,'=F23-E23',null,'Includes U401. Excludes dynamic loads'],
+ ['Positive','mA','=Loads!G23+Loads!G25','=Loads!H23+Loads!G25',200,'=F23-E23',null,'Excludes dynamic loads'],
  ['Negative','mA','=Loads!G24+Loads!G26','=Loads!H24+Loads!G26','=F23','=F24-E24',null,'Both LDO currents are nominal'],
  [],['Excitation LDO loss','W',null,'=(C14-C9)*E9/1000'],['Receiver LDO loss','W',null,'=(C14-C10)*E10/1000'],
- ['6 V input estimate','mA',150,350,null,null,null,'15 V source current for U207 only, §3']
+ ['U207 input estimate','mA',150,350,null,null,null,'15 V source current for U207 only, §3']
 ],[5,16,22])
 r.getRange('C12').setNumberFormat('0%')
 r.getRange('G17:G24').conditionalFormats.add('cellIs',{operator:'lessThan',formula:0,format:{fill:'#FFDADA'}})
@@ -130,14 +132,14 @@ table(d,'Eight-channel sine drive and adapter estimate',[23,16,18,20,21,16,16,17
  ,[],['Tone kHz','R Ω','L µH','Series µF','Path Ω','Path Vpk','DAC Vpk','Margin V','Shunt Ω'],
  ...Array.from({length:8},(_,i)=>{
  const y=i+34
- return [20+2*i,'=$C$11',79,22,'=SQRT((C'+y+'+J'+y+')^2+(2*PI()*B'+y+'*D'+y+'/1000-1000/(2*PI()*B'+y+'*E'+y+'))^2)','=F'+y+'*$D$17/1000','=$C$17/150*'+[1.908551, 1.930592, 1.954959, 1.981758, 2.011165, 2.043448, 2.078998, 2.118375][i],'=2.15-H'+y,'=$C$12']
+ return [20+2*i,'=$C$11',79,22,'=SQRT((C'+y+'+J'+y+')^2+(2*PI()*B'+y+'*D'+y+'/1000-1000/(2*PI()*B'+y+'*E'+y+'))^2)','=F'+y+'*$D$17/1000','=$C$17/150*'+[1.717823, 1.737662, 1.759593, 1.783714, 1.810183, 1.839239, 1.871237, 1.906679][i],'=2.15-H'+y,'=$C$12']
  }),
  [],['DAC includes sample hold and scales the model from tools/check_brd01_analog.py. R, L and C edits affect only path columns.']
 ],[5,16,26,33])
 d.getRange('D27:F29').conditionalFormats.add('cellIs',{operator:'lessThan',formula:0,format:{fill:'#FFDADA'}})
 table(g,'Regulator setpoints, startup and ripple',[25,17,17,17,17,18,56],[
  ['Regulator','Ref V','Upper kΩ','Lower kΩ','Output V','MHz','Power tree v2 §4'],
- ['U207 TPSM63604',1,49.9,10,'=C6*(1+D6/E6)',1.024,'Synchronized after FPGA configuration'],
+ ['U207 TPSM63604',1,52.3,10,'=C6*(1+D6/E6)',1.024,'Synchronized after FPGA configuration'],
  ['U208 TPS62130A',0.8,4.99,20,'=C7*(1+D7/E7)',1.25,'Starts at 2.5 MHz until PG_1V0 rises'],
  ['U209 TPS62130A','=C7',24.9,20,'=C8*(1+D8/E8)',2.5,'Enabled by PG_1V0'],
  ['U206 TPS62130A','=C7',61.9,20,'=C9*(1+D9/E9)','=G8','Enabled by PG_1V8'],
@@ -157,10 +159,10 @@ g.getRange('F6:F12').setNumberFormat('0.000')
 table(v,'Open measurements and rejected alternatives',[26,89,38],[
  ['Topic','Review item','Design record'],
  ['Input protection','F201 holds a separate 3.15 A time-delay 0001.2509 insert. Verify inrush and derating.','BOM ledger, PROT'],
- ['Surge','Check D201 SMBJ18A clamp coordination and available fault current at 15 V.','BOM ledger, PROT'],
+ ['Surge','Test D201 clamp and F202 branch fuse coordination at 15 V.','BOM ledger, PROT'],
  ['Current protection','Measure the divider, comparator trip and LMH6321 clamp before changing values.','Power tree §9'],
- ['ADC reference','Verify ADC_REF minus +5VA stays within 0.3 V during cycling with D401 and R402.','Power tree §7 C7'],
- ['Isolated converter','Measure both outputs at idle, startup and eight-tone drive. Check the 45 kHz spur.','Power tree §7 C5'],
+ ['ADC reference','Check U409 and U410. Measure REF minus AVDD1 on every power edge. Maximum +0.3 V.','Power tree §7 C7'],
+ ['Isolated converter','Measure both outputs at idle, startup and eight-tone drive. Check converter spurs.','Power tree §7 C5'],
  ['Thermal','Measure each LMH6321 and board temperature. Verify capacitor ripple and heating.','Driver requirements §6'],
  ['Startup','Confirm U207 lock after 2048 cycles and check all three FPGA rail ramps.','Power tree §§5–7'],
  ['FPGA','Update the estimates after synthesis. The Pico draws no power from BRD-01.','Power tree §3 and #37'],
@@ -185,8 +187,8 @@ table(s,'BRD-01    150 mA RMS per coil    100 × 100 × 100 mm',[24,17,17,16,16,
  [],['U203 raw output','Screen mA','Rating mA','Residual mA'],
  ['Positive','=Rails!E23','=Rails!F23','=Rails!G23'],
  ['Negative','=Rails!E24','=Rails!F24','=Rails!G24'],
- [],['Residual current must still cover signal drive, bias, LDO variation and startup.'],
- ['The 6 V rail supplies the five rows above it. Its budget includes buck conversion losses.'],
+ [],['Raw converter margin only. U202 and U205 limit near 100 mA. Verify startup, ripple and thermal performance.'],
+ ['The 6.23 V rail supplies the five rows above it. Its budget includes buck conversion losses.'],
  ['LDO capacity is the device rating. Verify thermal and dropout limits. See Rails rows 17 and 18 for budget margins.']
 ],[5,13,21])
 s.getRange('B6:I6').format.font.bold=true
@@ -198,7 +200,7 @@ for(const n of [160,150]){
  d.getRange('C17').values=[[n]]
  w.recalculate()
  assert(Math.abs(s.getRange('F6').values[0][0]-(n*0.12+9))<1e-6)
- assert(Math.abs(s.getRange('E22').values[0][0]-6.3)<1e-6)
+ assert(Math.abs(s.getRange('E22').values[0][0]-141.3)<1e-6)
 }
 assert(Math.abs(d.getRange('G41').values[0][0]-3.63043)<0.001)
 assert(Math.abs(d.getRange('F27').values[0][0]-1.35)<1e-6)
