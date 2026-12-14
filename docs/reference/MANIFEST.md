@@ -22,6 +22,8 @@ Manifest version: 1 · updated 2026-11-24
 | REF-12 | `docs/extracts/Jaeger2018_filament-sensor-model_Ch3_extract.txt` | 22 KB | AGENTS.md reference model; fpga/ solver port | Generated from REF-01; local-only, not in the repo (thesis copyright) | no |
 | REF-13 | `docs/extracts/Jaeger2018_bespoke-sensor_Ch7_extract.txt` | 33 KB | AGENTS.md coil design (Table 7.1); hardware/pen/ | Generated from REF-01; local-only, not in the repo (thesis copyright) | no |
 | REF-14 | `docs/reference/*.pdf` | 9.4 MB | docs/phase2/power_tree_v2.md; hardware/brd-01/ power sheet values | Each manufacturer by part number: TI TPSM63604 (SLVSGJ5, saved as DOC056603261.pdf), ADI LTC1563-2 (156323fa.pdf), ADI ADA4940-1/ADA4940-2, FTDI DS_FT231X v1.4, Murata kdc_mgj2.pdf; ad7768-ad7768-4.pdf is a copy of REF-07 — https://www.ti.com/lit/ds/symlink/tpsm63604.pdf | no |
+| REF-15 | `docs/reference/Antialiacing_filters_slyt626.pdf` | 0.6 MB | docs/handoff/report-5-3-adc-antialiasing-plan.md; Phase 2 report §5.3 (course anti-aliasing reference) | Texas Instruments literature number SLYT626; also distributed as course material — https://www.ti.com/lit/an/slyt626/slyt626.pdf | no |
+| REF-16 | `docs/reference/ina163.pdf` | 0.5 MB | docs/handoff/report-5-3-adc-antialiasing-plan.md; hardware/brd-01/ receiver gain stage (U104, U106, U107) | Texas Instruments, part number INA163 — https://www.ti.com/lit/ds/symlink/ina163.pdf | no |
 
 ## Acquisition details
 
@@ -174,6 +176,30 @@ Manifest version: 1 · updated 2026-11-24
 - **Publish:** False
 - **SHA-256:** `see power_tree_v2.md §8; per-file hashes not pinned`
 - **Regenerate:** download from each vendor; keep the filename
+
+### REF-15 — Baker, Designing an anti-aliasing filter for ADCs in the frequency domain, TI Analog Applications Journal 2Q 2015 (SLYT626)
+
+- **File:** `docs/reference/Antialiacing_filters_slyt626.pdf`
+- **Size:** 0.6 MB
+- **Needed for:** docs/handoff/report-5-3-adc-antialiasing-plan.md; Phase 2 report §5.3 (course anti-aliasing reference)
+- **How to obtain:** Texas Instruments literature number SLYT626; also distributed as course material
+- **URL:** https://www.ti.com/lit/an/slyt626/slyt626.pdf
+- **Local path:** `<local>/CAPSTONE/docs/reference/Antialiacing_filters_slyt626.pdf`
+- **Publish:** False
+- **SHA-256:** `not pinned`
+- **Regenerate:** download from TI; keep the filename
+
+### REF-16 — TI INA163 low-noise instrumentation amplifier datasheet
+
+- **File:** `docs/reference/ina163.pdf`
+- **Size:** 0.5 MB
+- **Needed for:** docs/handoff/report-5-3-adc-antialiasing-plan.md; hardware/brd-01/ receiver gain stage (U104, U106, U107)
+- **How to obtain:** Texas Instruments, part number INA163
+- **URL:** https://www.ti.com/lit/ds/symlink/ina163.pdf
+- **Local path:** `<local>/CAPSTONE/docs/reference/ina163.pdf`
+- **Publish:** False
+- **SHA-256:** `not pinned`
+- **Regenerate:** download from TI; keep the filename
 
 ## Regenerating the thesis extracts
 

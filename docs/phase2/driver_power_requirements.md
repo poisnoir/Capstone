@@ -31,6 +31,14 @@ FPGA/ADC/driver fault is the separate tracker-side safe state.
   comparable buffer or different passives, that is allowed with a recorded
   deviation and a re-check of current, loop, and thermal. The vendor Rev A
   discrete class-AB board is reference/fallback only.
+  - **Deviation (2026-11-29):** coil-coupling cap changed from 100 µF TDK
+    CAA572 to 22 µF 25 V X7R 1210 (Samsung CL32B226KAJNNNE, LCSC C309062),
+    one per channel. Series reactance at 20 kHz is 0.36 Ω vs coil |Z| ≈
+    10.6 Ω (<4 %); LC resonance 3.8 kHz, well below 20 kHz; normal DC bias is
+    tens of mV; the part must be non-polar and ≥16 V because a fault can apply
+    up to 15 V of either polarity. Cost ~USD 128 → ~USD 1.1 for 10. Bench check
+    on CH0 via TP820–TP823: cap AC voltage ≈ 90 mV rms at 250 mA, amplitude and
+    phase over warm-up, and a shorted-cap fault test.
 - **LOCKED: C1 — one external medical-grade 15 V/60 W-class adapter + on-board
   DC-DC/LDO tree (v2, decision #31).** +15 V driver rail; on-board +6 V,
   +5V_EXC, +5VA, +3.3 V/+1V0_FPGA/+1V8_FPGA and ±12VA. Exact parts are locked
