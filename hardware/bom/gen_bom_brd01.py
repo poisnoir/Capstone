@@ -173,6 +173,12 @@ def source(l):
         sup, spn, price, cur, moq, note, url = SRC.PCB
         l.update(supplier=sup, spn=spn, price=round(price / moq, 2), moq=moq, src=note)
         return
+    if l["first"] in {"R328", "C204", "R201"}:
+        criteria = {"R328": "Confirm 0.25 W rating and startup pulse derating.",
+                    "C204": "Verify capacitance under 6 V bias and filter damping with the selected input MLCC.",
+                    "R201": "Verify pulse rating during input charging."}
+        l.update(supplier="", spn="", price="TBQ", src=criteria[l["first"]])
+        return
     hit = SRC.PARTS.get(l["mpn"])
     # Generic capacitor tiers can name a different capacitance and package.
     if not hit and l["first"].startswith("C") and l["maker"] == "TDK" and l["mpn"]:
@@ -242,6 +248,16 @@ def build():
     for i, l in enumerate(lines, 1):
         l["item"] = i
         source(l)
+        checks = {
+            "C203": "C203/C212 require at least 10 uF effective at 6 V. Check the other uses separately.",
+            "C304": "Require at least 150 nF effective at DAC REF.",
+            "C403": "Select high quality 1 uF for REF1+ per AD7768-4 Table 10.",
+            "R203": "Select 120k 0.1% for both 12 V SET pins.",
+            "R327": "Select 9.09k 0.1% for the loaded midpoint.",
+        }
+        if l["first"] in checks and not l["mpn"]:
+            l["spn"] = ""
+            l["src"] = checks[l["first"]] + " Budget estimate only. " + l["src"]
         l["ext"] = round(l["price"] * l["qty"], 2) if isinstance(l["price"], (int, float)) and l["type"] != "DNS" else ""
         spares(l)
         if isinstance(l["order"], int) and l["order"] and l["moq"] > l["order"]:

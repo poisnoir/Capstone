@@ -73,10 +73,11 @@ table(l,'Component currents by supply',[18,33,11,14,14,15,15,44],[
  ['+15 V raw','Amplifiers on +12VA',1,48,57.6,'BOM ledger, fully populated'],
  ['−15 V raw','Amplifiers on −12VA',1,47,56.4,'BOM ledger, fully populated'],
  ['+15 V raw','U202 LT3045-1',1,2.3,null,'BOM ledger, nominal operating current'],
- ['−15 V raw','U205 LT3093',1,2.35,null,'BOM ledger, nominal operating current']
+ ['−15 V raw','U205 LT3093',1,2.35,null,'BOM ledger, nominal operating current'],
+ ['+15 V raw','U401 ADR434',1,0.595,0.8,'ADR434 electrical table, no load']
  ].map(([rail,name,n,a,b,note],i)=>[rail,name,n,a,b,a===null?null:'=D'+(i+6)+'*E'+(i+6),b===null?null:'=D'+(i+6)+'*F'+(i+6),note]),
  [],['Blank current cells indicate unavailable figures. Ch3 U408 stays unpopulated on the first build.'],
- ['The isolated supply screen retains all three INA163 loads and excludes U401 ADR434 and signal drive.']
+ ['The isolated supply screen retains all three INA163 loads and excludes signal drive.']
 ])
 l.freezePanes.freezeRows(5)
 table(r,'Rail demand and conversion losses',[24,14,15,15,16,17,17,48],[
@@ -85,8 +86,8 @@ table(r,'Rail demand and conversion losses',[24,14,15,15,16,17,17,48],[
  ['+1V0_FPGA',1,'=Loads!G21','=Loads!H21',3000,'U208 core and BRAM'],
  ['+1V8_FPGA',1.8,'=Loads!G22','=Loads!H22',3000,'U209 auxiliary'],
  ['+3.3V',3.3,130,400,3000,'U206 design allowance, see rows 19–20'],
- ['+5V_EXC',5,'=SUM(Loads!G11:G14)',155,null,'U204 rounded allocation'],
- ['+5VA',5,45,60,null,'U201 rounded allocation with buffers']
+ ['+5V_EXC',5,'=SUM(Loads!G11:G14)',190,1000,'U204 includes reserve above 154 mA'],
+ ['+5VA',5,45,80,1000,'U201 includes reserve above 60.32 mA']
  ].map(([name,volts,typ,high,cap,note],i)=>[name,volts,typ,high,'=C'+(6+i)+'*D'+(6+i)+'/1000','=C'+(6+i)+'*E'+(6+i)+'/1000',cap,note]),
  [],['Buck efficiency',0.85],['Buck output W',null,null,null,'=SUM(F6:F8)','=SUM(G6:G8)'],
  ['+6V',6,'=F13/$C$12/C14*1000+SUM(D9:D10)','=G13/$C$12/C14*1000+SUM(E9:E10)','=C14*D14/1000','=C14*E14/1000',4000,'U207 feeds three bucks and both LDOs'],
@@ -96,7 +97,7 @@ table(r,'Rail demand and conversion losses',[24,14,15,15,16,17,17,48],[
  ['Digital running','mA',null,'=SUM(Loads!H15:H19)','=E8','=F19-E19'],
  ['Digital startup','mA',null,'=E19-Loads!H16+Loads!H20','=E8','=F20-E20'],
  [],['U203 raw output','Unit','Typical','Screen','Rating','Residual',null,'BOM ledger, ±12VA load check'],
- ['Positive','mA','=Loads!G23+Loads!G25','=Loads!H23+Loads!G25',67,'=F23-E23',null,'Excludes reference and dynamic loads'],
+ ['Positive','mA','=Loads!G23+Loads!G25+Loads!G27','=Loads!H23+Loads!G25+Loads!H27',67,'=F23-E23',null,'Includes U401. Excludes dynamic loads'],
  ['Negative','mA','=Loads!G24+Loads!G26','=Loads!H24+Loads!G26','=F23','=F24-E24',null,'Both LDO currents are nominal'],
  [],['Excitation LDO loss','W',null,'=(C14-C9)*E9/1000'],['Receiver LDO loss','W',null,'=(C14-C10)*E10/1000'],
  ['6 V input estimate','mA',150,350,null,null,null,'15 V source current for U207 only, §3']
@@ -112,28 +113,34 @@ table(d,'Eight-channel sine drive and adapter estimate',[23,16,18,20,21,16,16,17
  ['Loss allowance',3,'W','System schematic §2, estimated'],
  ['Coil resistance',2.9,'Ω','System schematic, one-channel load test'],
  ['Shunt resistance',1,'Ω','BOM ledger, R703 and seven counterparts'],
- ['Trip note',253,'mA peak','Power tree §9, unverified'],
- ['Clamp note',280,'mA peak','Power tree §9, nominal only'],
+ ['Trip note',252.665,'mA peak','Nominal positive crossing with sense offset network'],
+ ['Clamp note',280.374,'mA peak','Power tree §9, nominal only'],
  [],['Comparison','RMS mA','Peak mA','Driver W','Board W','Input A','Spare W','Coil W/ea','Shunt W/ea'],
- ...[['Prototype',150,'=C17*SQRT(2)'],['Unsupported',250,'=C18*SQRT(2)'],['Unsupported','=D19/SQRT(2)',500]].map(([name,rms,peak],i)=>{
+ ...[['Operating target',150,'=C17*SQRT(2)'],['Half drive','=C17/2','=C18*SQRT(2)'],['Drive off',0,0]].map(([name,rms,peak],i)=>{
  const y=i+17
  return [name,rms,peak,'=C'+y+'*$C$8*$C$6/1000','=E'+y+'+SUM($C$9:$C$10)','=F'+y+'/$C$6','=$C$7-F'+y,'=(C'+y+'/1000)^2*$C$11','=(C'+y+'/1000)^2*$C$12']
  }),
  [],['The source uses rail voltage times coil RMS current as a planning proxy. Actual input current and junction heat require measurement.'],
  ['The aggregate allowances already cover auxiliary circuits and losses. Do not add the rail subtotals a second time.'],
- ['The 250 mA RMS and 500 mA peak cases exceed both nominal protection figures. Adapter capacity does not establish feasibility.'],
- ['Driver power requirements §6 estimates 12–16 W of output-stage heat at 250 mA RMS. Copper and airflow remain unverified.'],
+ ['Only the 150 mA RMS case is the design target. Lower levels show the planning proxy before driver idle current.'],
+ ['The 100 mm cube is a test target. Field strength, tracking error and temperature require measurements.'],
  [],['Peak comparison','Peak mA','Trip gap mA','Clamp gap mA','Fuse gap A'],
  ...[17,18,19].map(y=>['=B'+y,'=D'+y,'=$C$13-D'+y,'=$C$14-D'+y,'=$C$31-G'+y]),
  [],['Fuse insert A',3.15,'F201','BOM ledger, PROT. Static difference only. Check inrush and time-current behavior.']
-],[5,16,26])
+ ,[],['Tone kHz','R Ω','L µH','Series µF','Path Ω','Path Vpk','DAC Vpk','Margin V','Shunt Ω'],
+ ...Array.from({length:8},(_,i)=>{
+ const y=i+34
+ return [20+2*i,'=$C$11',79,22,'=SQRT((C'+y+'+J'+y+')^2+(2*PI()*B'+y+'*D'+y+'/1000-1000/(2*PI()*B'+y+'*E'+y+'))^2)','=F'+y+'*$D$17/1000','=$C$17/150*'+[1.908551, 1.930592, 1.954959, 1.981758, 2.011165, 2.043448, 2.078998, 2.118375][i],'=2.15-H'+y,'=$C$12']
+ }),
+ [],['DAC includes sample hold and scales the model from tools/check_brd01_analog.py. R, L and C edits affect only path columns.']
+],[5,16,26,33])
 d.getRange('D27:F29').conditionalFormats.add('cellIs',{operator:'lessThan',formula:0,format:{fill:'#FFDADA'}})
 table(g,'Regulator setpoints, startup and ripple',[25,17,17,17,17,18,56],[
  ['Regulator','Ref V','Upper kΩ','Lower kΩ','Output V','MHz','Power tree v2 §4'],
  ['U207 TPSM63604',1,49.9,10,'=C6*(1+D6/E6)',1.024,'Synchronized after FPGA configuration'],
- ['U208 TPS62130A',0.8,49.9,200,'=C7*(1+D7/E7)',1.25,'Starts at 2.5 MHz until PG_1V0 rises'],
- ['U209 TPS62130A','=C7',249,200,'=C8*(1+D8/E8)',2.5,'Enabled by PG_1V0'],
- ['U206 TPS62130A','=C7',619,200,'=C9*(1+D9/E9)','=G8','Enabled by PG_1V8'],
+ ['U208 TPS62130A',0.8,4.99,20,'=C7*(1+D7/E7)',1.25,'Starts at 2.5 MHz until PG_1V0 rises'],
+ ['U209 TPS62130A','=C7',24.9,20,'=C8*(1+D8/E8)',2.5,'Enabled by PG_1V0'],
+ ['U206 TPS62130A','=C7',61.9,20,'=C9*(1+D9/E9)','=G8','Enabled by PG_1V8'],
  ['U207 UVLO rise',1.263,1000,118,'=C10*(1+D10/E10)',null,'Input threshold'],
  ['U207 UVLO fall',0.91,'=D10','=E10','=C11*(1+D11/E11)'],
  ['R335 and R337',3.3,52.3,10,'=C12*E12/(D12+E12)',null,'TRIP_REF divider, see §9'],
@@ -143,7 +150,7 @@ table(g,'Regulator setpoints, startup and ripple',[25,17,17,17,17,18,56],[
  ['PG_1V8',null,null,null,'=F16','=G16+0.05+0.95*F17'],
  ['3.3 V good',null,null,null,'=F16','=G17+0.05+0.95*F18'],
  [],['Ripple propagation','Input µV pp','Gain dB','Output µV pp',null,null,'Power tree v2 §6 at 1.024 MHz'],
- ['Damped LC',10000,-39,'=C21*10^(D21/20)',null,null,'6 V ripple estimate'],
+ ['Damped LC',10000,-59.18,'=C21*10^(D21/20)',null,null,'Ideal filter only, 22 µF and 100 µF'],
  ['TPS7A4701','=E21',-55,'=C22*10^(D22/20)',null,null,'Excludes magnetic and ground coupling']
 ],[5,14,20])
 g.getRange('F6:F12').setNumberFormat('0.000')
@@ -168,19 +175,19 @@ table(v,'Open measurements and rejected alternatives',[26,89,38],[
  ['Current references','hardware/brd-01/kicad/reference-map.csv'],
  ['First build','hardware/bom/BOM_BRD-01.csv, U408 excluded under decision #35']
 ],[5,18])
-table(s,'BRD-01 prototype power and current budget',[24,17,17,16,16,16,18,20],[
+table(s,'BRD-01    150 mA RMS per coil    100 × 100 × 100 mm',[24,17,17,16,16,16,18,20],[
  ['Drive case','RMS mA/ch','Peak mA/ch','Driver W','Board W','Input A','Adapter W','Spare W'],
  ...[17,18,19].map(y=>['=Drivers!B'+y,'=Drivers!C'+y,'=Drivers!D'+y,'=Drivers!E'+y,'=Drivers!F'+y,'=Drivers!G'+y,'=Drivers!C7','=Drivers!H'+y]),
  [],['The adapter figures are estimates. Verify trip current, clamp and temperatures before continuous operation.'],
  ['Ch3 is unpopulated on the first build. The isolated supply screen below assumes all receiver paths are fitted.'],
  [],['Rail','Nominal V','Typical mA','Budget mA','Typical W','Budget W','Capacity mA','Regulator'],
- ...[6,7,8,9,10,14].map((y,i)=>[...'BCDEFGH'].map(c=>c==='H'&&[9,10].includes(y)?null:'=Rails!'+c+y).concat(['U208','U209','U206','U204','U201','U207'][i])),
+ ...[6,7,8,9,10,14].map((y,i)=>[...'BCDEFGH'].map(c=>'=Rails!'+c+y).concat(['U208','U209','U206','U204','U201','U207'][i])),
  [],['U203 raw output','Screen mA','Rating mA','Residual mA'],
  ['Positive','=Rails!E23','=Rails!F23','=Rails!G23'],
  ['Negative','=Rails!E24','=Rails!F24','=Rails!G24'],
- [],['Residual current must still cover signal drive, bias, LDO variation and the positive-rail reference.'],
+ [],['Residual current must still cover signal drive, bias, LDO variation and startup.'],
  ['The 6 V rail supplies the five rows above it. Its budget includes buck conversion losses.'],
- ['The receiver allocation is rounded. Compare it with the reference-buffer load on Rails, row 17. Blank LDO ratings are unreported.']
+ ['LDO capacity is the device rating. Verify thermal and dropout limits. See Rails rows 17 and 18 for budget margins.']
 ],[5,13,21])
 s.getRange('B6:I6').format.font.bold=true
 s.getRange('B6:I6').format.fill='#E1F0F1'
@@ -191,8 +198,9 @@ for(const n of [160,150]){
  d.getRange('C17').values=[[n]]
  w.recalculate()
  assert(Math.abs(s.getRange('F6').values[0][0]-(n*0.12+9))<1e-6)
- assert(Math.abs(s.getRange('E22').values[0][0]-7.1)<1e-6)
+ assert(Math.abs(s.getRange('E22').values[0][0]-6.3)<1e-6)
 }
+assert(Math.abs(d.getRange('G41').values[0][0]-3.63043)<0.001)
 assert(Math.abs(d.getRange('F27').values[0][0]-1.35)<1e-6)
 console.log((await w.inspect({kind:'table',range:'Summary!B5:I8',include:'values,formulas'})).ndjson)
 console.log((await w.inspect({kind:'match',searchTerm:'#REF!|#DIV/0!|#VALUE!|#NAME\\?|#N/A|#NUM!|#NULL!',options:{useRegex:true,maxResults:20}})).ndjson)
