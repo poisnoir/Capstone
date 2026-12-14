@@ -32,26 +32,37 @@ must land exactly on a pin end: a wire crossing a pin mid-span does NOT
 connect, which is the U145 fault this tool was built for.
 """
 import re
+from collections import Counter, defaultdict
 import sys
 from pathlib import Path
 
 GRID = 1.27
-TOKEN = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()]+')
+TOKEN = re.compile(r'\(|\)|"(?:[^"\\]|\\.)*"|[^\s()"]+')
 
 
 def parse(text):
     stack = [[]]
-    for tok in TOKEN.findall(text):
+    end = 0
+    for token in TOKEN.finditer(text):
+        if text[end:token.start()].strip():
+            raise ValueError("invalid token in S-expression")
+        end = token.end()
+        tok = token.group()
         if tok == '(':
             new = []
             stack[-1].append(new)
             stack.append(new)
         elif tok == ')':
+            if len(stack) == 1:
+                raise ValueError("unmatched closing parenthesis")
             stack.pop()
         elif tok.startswith('"'):
             stack[-1].append(tok[1:-1])
         else:
             stack[-1].append(tok)
+    if (text[end:].strip() or len(stack) != 1 or len(stack[0]) != 1
+            or not isinstance(stack[0][0], list)):
+        raise ValueError("expected one complete S-expression")
     return stack[0][0]
 
 
@@ -66,38 +77,49 @@ def children(node, name):
     return [i for i in node if isinstance(i, list) and i and i[0] == name]
 
 
-def lib_pins(root):
-    table = {}
-    libs = child(root, 'lib_symbols')
-    if libs is None:
-        return table
-    for sym in children(libs, 'symbol'):
-        pins = []
-        for unit in children(sym, 'symbol'):
-            for pin in children(unit, 'pin'):
+def _library(root):
+    """Index KiCad's <name>_<unit>_<body style> sub-symbols. Zero is common."""
+    table = defaultdict(list)
+    for sym in children(child(root, 'lib_symbols') or [], 'symbol'):
+        for sub in children(sym, 'symbol'):
+            suffix = re.search(r'_(\d+)_(\d+)$', sub[1])
+            if suffix:
+                unit, style = map(int, suffix.groups())
+            else:
+                unit = int((child(sub, 'unit') or [None, 0])[1])
+                style = int((child(sub, 'body_style') or [None, 0])[1])
+            for pin in children(sub, 'pin'):
                 at = child(pin, 'at')
-                pins.append((child(pin, 'number')[1], child(pin, 'name')[1],
-                             float(at[1]), float(at[2])))
-        table[sym[1]] = pins
+                name = (child(pin, 'name') or [None, ''])[1]
+                table[sym[1]].append((unit, style, child(pin, 'number')[1],
+                                      name, float(at[1]), float(at[2])))
     return table
 
 
+def lib_pins(root):
+    """Legacy flat library view. Use instances() for placed pins."""
+    return {key: [p[2:] for p in pins] for key, pins in _library(root).items()}
+
+
 def rotate(px, py, rot, mirror):
-    if mirror == 'x':
-        py = -py
-    elif mirror == 'y':
-        px = -px
+    # KiCad mirrors the rotated symbol in sheet axes. Caller flips library y.
+    if rot not in (0, 90, 180, 270) or mirror not in (None, 'x', 'y'):
+        raise ValueError(f"unsupported symbol transform {rot} {mirror}")
     if rot == 90:
         px, py = -py, px
     elif rot == 180:
         px, py = -px, -py
     elif rot == 270:
         px, py = py, -px
+    if mirror == 'x':
+        py = -py
+    elif mirror == 'y':
+        px = -px
     return px, py
 
 
 def instances(root):
-    pins_of = lib_pins(root)
+    pins_of = _library(root)
     out = []
     for sym in children(root, 'symbol'):
         lib = child(sym, 'lib_id')
@@ -107,15 +129,33 @@ def instances(root):
         mir = child(sym, 'mirror')
         ref = next((p[2] for p in children(sym, 'property')
                     if p[1] == 'Reference'), None)
-        x, y, rot = float(at[1]), float(at[2]), int(float(at[3]))
+        x, y = float(at[1]), float(at[2])
+        rot = float(at[3]) % 360 if len(at) > 3 else 0
         mirror = mir[1] if mir else None
+        unit = int((child(sym, 'unit') or [None, 1])[1])
+        style = int((child(sym, 'body_style') or child(sym, 'convert') or [None, 1])[1])
+        placed = {p[1] for p in children(sym, 'pin')}
         apins = []
-        for pnum, pname, px, py in pins_of.get(lib[1], []):
+        for u, body, pnum, pname, px, py in pins_of[lib[1]]:
+            if u not in (0, unit) or body not in (0, style) or (placed and pnum not in placed):
+                continue
             qx, qy = rotate(px, py, rot, mirror)
-            apins.append((pnum, pname, round(x + qx, 4), round(y - qy, 4)))
-        out.append(dict(ref=ref, lib=lib[1], x=x, y=y, rot=rot, mirror=mirror,
-                        uuid=child(sym, 'uuid')[1], pins=apins))
+            apins.append((pnum, pname, round(x + qx, 6), round(y - qy, 6)))
+        missing = placed - {p[2] for p in pins_of[lib[1]]}
+        if missing:
+            raise ValueError(f"{ref} unit {unit} missing library pins {sorted(missing)}")
+        out.append(dict(ref=ref, lib=lib[1], x=x, y=y, rot=int(rot), mirror=mirror,
+                        uuid=child(sym, 'uuid')[1], pins=apins, unit=unit, body_style=style))
     return out
+
+
+def sheet_pins(root):
+    for sheet in children(root, 'sheet'):
+        name = next((p[2] for p in children(sheet, 'property')
+                     if p[1] in ('Sheetname', 'Sheet name')), child(sheet, 'uuid')[1])
+        for pin in children(sheet, 'pin'):
+            at = child(pin, 'at')
+            yield name, pin[1], (float(at[1]), float(at[2]))
 
 
 def wires(root):
@@ -191,6 +231,15 @@ def cmd_audit(path, bbox):
     ncs = points(root, 'no_connect')
     pwr = [i for i in insts if i['lib'].startswith('power:')]
 
+    ports = list(sheet_pins(root))
+    pins = Counter((px, py) for inst in insts for _, _, px, py in inst['pins'])
+    pins.update(p for _, _, p in ports)
+    contacts = {p for w in ws for p in (w['a'], w['b'])}
+    contacts.update(l['p'] for l in labs)
+    contacts.update(ncs)
+    contacts.update(p for p in points(root, 'junction')
+                    if any(on_wire(p, w['a'], w['b']) for w in ws))
+
     def inside(p):
         if not bbox:
             return True
@@ -219,16 +268,14 @@ def cmd_audit(path, bbox):
                 continue
             # endpoint coincidence only: a wire crossing a pin mid-span
             # does NOT connect in KiCad (the U145 failure mode)
-            hit = any(p in (w['a'], w['b']) for w in ws)
-            hit = hit or any(p in points(root, 'junction')
-                             and on_wire(p, w['a'], w['b']) for w in ws)
-            hit = hit or any(p == l['p'] for l in labs)
-            hit = hit or any(p == n for n in ncs)
-            hit = hit or any((qx, qy) == p
-                             for q in pwr for _, _, qx, qy in q['pins'])
+            hit = p in contacts or pins[p] > 1
             if not hit:
                 total += 1
                 print(f"   {inst['ref']}.{pnum} {pname:16s} @ {px:.2f},{py:.2f}")
+    for name, number, p in ports:
+        if inside(p) and p not in contacts and pins[p] == 1:
+            total += 1
+            print(f"   sheet {name}.{number} @ {p}")
     print(f"   total {total}")
 
     print("\nhanging wire ends:")
@@ -239,8 +286,7 @@ def cmd_audit(path, bbox):
             touch = sum(
                 1 for j, o in enumerate(ws) if j != i
                 and (p in (o['a'], o['b']) or on_wire(p, o['a'], o['b'])))
-            touch += sum(1 for inst in insts for _, _, qx, qy in inst['pins']
-                         if (qx, qy) == p)
+            touch += pins[p]
             touch += sum(1 for l in labs if l['p'] == p)
             touch += sum(1 for n in ncs if n == p)
             if touch == 0:
@@ -251,31 +297,28 @@ def cmd_audit(path, bbox):
         if not inside(l['p']):
             continue
         onw = any(on_wire(l['p'], w['a'], w['b']) for w in ws)
-        onp = any(l['p'] == (px, py) for i in insts for _, _, px, py in i['pins'])
+        onp = pins[l['p']]
         if not (onw or onp):
             print(f"   {l['text']:20s} @ {l['p']}  {l['uuid']}")
 
 
 def block_span(text, uuid):
-    at = text.find(f'(uuid "{uuid}")')
-    if at < 0:
-        sys.exit(f"uuid not found: {uuid}")
-    start = max(text.rfind('\n\t(', 0, at), text.rfind('\n(', 0, at))
-    if start < 0:
-        start = text.rfind('(', 0, at)
-    depth, i = 0, start
-    while i < len(text):
-        if text[i] == '(':
-            depth += 1
-        elif text[i] == ')':
-            depth -= 1
-            if depth == 0:
-                return start, i + 1
-        i += 1
-    sys.exit("unbalanced parentheses")
+    """Find only a direct child identified by its own UUID, never a nested pin."""
+    hits = []
+    for start, end, _ in top_blocks(text):
+        if text.find(uuid, start, end) < 0:
+            continue
+        uid = child(parse(text[start:end]), 'uuid')
+        if uid and uid[1] == uuid:
+            hits.append((start, end))
+    if len(hits) != 1:
+        sys.exit(f"expected one top-level object with uuid {uuid}, found {len(hits)}")
+    return hits[0]
 
 
 def save(path, text, apply_):
+    if parse(text)[0] != 'kicad_sch':
+        sys.exit('invalid schematic')
     if apply_:
         Path(path).write_text(text)
         print(f"wrote {path}")
@@ -367,7 +410,7 @@ def cmd_del_at(path, kind, point=None, text=None, apply_=False):
         print(f"  no {kind} at {point or text}")
         return
     for start, end in sorted(hit, reverse=True):
-        t = t[:start - 1] + t[end:]
+        t = t[:start] + t[end:]
     print(f"  deleted {len(hit)} x {kind} at {point or text}")
     save(path, t, apply_)
 
@@ -398,7 +441,7 @@ def cmd_delwire(path, a, b, apply_):
         if (p, q) == (a, b) or (p, q) == (b, a):
             hit.append((start, end))
     for start, end in sorted(hit, reverse=True):
-        t = t[:start - 1] + t[end:]
+        t = t[:start] + t[end:]
     if hit:
         print(f"  wire {a}-{b} deleted")
     else:
@@ -461,8 +504,7 @@ def cmd_setrot(path, ref, rot, apply_):
     for inst in instances(root):
         if inst['ref'] != ref:
             continue
-        start = t.find(f'(uuid "{inst["uuid"]}")')
-        head = t.rfind('\n\t(symbol', 0, start)
+        head, _ = block_span(t, inst['uuid'])
         at = t.find('(at ', head)
         line_end = t.find(')', at)
         old = t[at:line_end]
@@ -539,7 +581,7 @@ def cmd_sheetpin(path, sheet_uuid, name, at, angle, shape, apply_):
            f'\t\t\t(uuid "{_u.uuid4()}")\n'
            f'\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n'
            f'\t\t\t\t)\n\t\t\t\t(justify {just})\n\t\t\t)\n\t\t)\n')
-    at_inst = blk.find('\t\t(instances')
+    at_inst = next((s for s, _, _ in top_blocks(blk, 'instances')), -1)
     if at_inst < 0:
         sys.exit("sheet has no (instances) block")
     blk = blk[:at_inst] + pin + blk[at_inst:]
@@ -552,11 +594,43 @@ def cmd_power(path, lib, at, rot, ref, apply_):
     if not all(grade(v) for v in at):
         sys.exit(f"refusing off-grid power symbol {at}")
     name = lib.split(':')[1]
-    # reuse the sheet instance path from an existing power symbol: a symbol
-    # with the wrong (path ...) is silently ignored by KiCad
-    paths = re.findall(r'\(path "(/[^"]+)"', t)
-    deep = [x for x in paths if x.count('/') >= 2]
-    sheet_path = deep[0] if deep else "/bcf11a9e-584a-4da7-9f85-9c74b718d606"
+    root = parse(t)
+    cached = next((s for s in children(child(root, 'lib_symbols') or [], 'symbol')
+                   if s[1] == lib and child(s, 'power')), None)
+    if cached is None or [(n, x, y) for n, _, x, y in lib_pins(root).get(lib, [])] != [('1', 0, 0)]:
+        sys.exit(f"need cached single-pin power symbol at origin: {lib}")
+    match = re.fullmatch(r'(#PWR)(\d+)', ref)
+    if not match or rot not in (0, 90, 180, 270):
+        sys.exit("expected #PWR followed by digits and an orthogonal rotation")
+
+    # A reusable sheet has one path and one distinct reference per occurrence.
+    projects = defaultdict(set)
+    used = set()
+    for kind in ('symbol', 'sheet'):
+        for obj in children(root, kind):
+            for project in children(child(obj, 'instances') or [], 'project'):
+                for entry in children(project, 'path'):
+                    projects[project[1]].add(entry[1])
+                    reference = child(entry, 'reference')
+                    if reference:
+                        used.add(reference[1])
+    if not projects:
+        sys.exit("no project instance paths on this sheet")
+    used.update(i['ref'] for i in instances(root))
+    if ref in used:
+        sys.exit(f"power reference already in use: {ref}")
+    digits = match[2]
+    number = int(digits)
+    rows = []
+    for project, paths in sorted(projects.items()):
+        rows.append(f'\t\t\t(project "{project}"')
+        for sheet_path in sorted(paths):
+            while (assigned := f'#PWR{number:0{len(digits)}d}') in used:
+                number += 1
+            used.add(assigned)
+            rows.append(f'\t\t\t\t(path "{sheet_path}" (reference "{assigned}") (unit 1))')
+        rows.append('\t\t\t)')
+    instance_rows = '\n'.join(rows)
     import uuid as _u
     u = _u.uuid4()
     new = (f'\t(symbol\n\t\t(lib_id "{lib}")\n'
@@ -588,10 +662,7 @@ def cmd_power(path, lib, at, rot, ref, apply_):
            f'\t\t\t(hide yes)\n\t\t\t(show_name no)\n\t\t\t(do_not_autoplace no)\n'
            f'\t\t\t(effects\n\t\t\t\t(font\n\t\t\t\t\t(size 1.27 1.27)\n\t\t\t\t)\n\t\t\t)\n\t\t)\n'
            f'\t\t(pin "1"\n\t\t\t(uuid "{_u.uuid4()}")\n\t\t)\n'
-           f'\t\t(instances\n\t\t\t(project "brd-01"\n'
-           f'\t\t\t\t(path "{sheet_path}"\n'
-           f'\t\t\t\t\t(reference "{ref}")\n\t\t\t\t\t(unit 1)\n'
-           f'\t\t\t\t)\n\t\t\t)\n\t\t)\n\t)\n')
+           f'\t\t(instances\n{instance_rows}\n\t\t)\n\t)\n')
     idx = t.rstrip().rfind(')')
     save(path, t[:idx] + new + t[idx:], apply_)
 
@@ -652,29 +723,20 @@ def cmd_textpos(path, ref, prop, at, justify, apply_, angle=0, uuid=None):
         start, stop = block_span(t, inst['uuid'])
         blk = t[start:stop]
         # locate the property's own sub-block
-        i = blk.find(f'(property "{prop}"')
-        if i < 0:
+        i, end = next(((s, e) for s, e, _ in top_blocks(blk, 'property')
+                       if parse(blk[s:e])[1] == prop), (None, None))
+        if i is None:
             sys.exit(f"{ref} has no {prop} property")
-        depth, j = 0, i
-        while j < len(blk):
-            if blk[j] == '(':
-                depth += 1
-            elif blk[j] == ')':
-                depth -= 1
-                if depth == 0:
-                    break
-            j += 1
-        sub = blk[i:j + 1]
+        sub = blk[i:end]
         sub = re.sub(r'\(at [\d.-]+ [\d.-]+ [\d.-]+\)',
                      f'(at {fmt(at[0])} {fmt(at[1])} {angle})', sub, count=1)
-        sub = re.sub(r'\(justify [^)]*\)', '', sub)
+        a, b, _ = top_blocks(sub, 'effects')[0]
+        effects = sub[a:b]
+        for s, e, _ in reversed(top_blocks(effects, 'justify')):
+            effects = effects[:s] + effects[e:]
         if justify != 'center':
-            sub = sub.replace('(size 1.27 1.27)',
-                              f'(size 1.27 1.27)', 1)
-            sub = re.sub(r'(\(font\n\t+\t+\(size 1\.27 1\.27\)\n)(\t+)',
-                         r'\1\2)', sub)
-            sub = sub.replace('\t\t\t)', f'\t\t\t)\n\t\t\t\t(justify {justify})', 1)
-        blk = blk[:i] + sub + blk[j + 1:]
+            effects = effects[:-1] + f' (justify {justify}))'
+        blk = blk[:i] + sub[:a] + effects + sub[b:] + blk[end:]
         save(path, t[:start] + blk + t[stop:], apply_)
         return
     sys.exit(f"ref not found: {ref}")
