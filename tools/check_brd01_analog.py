@@ -24,9 +24,9 @@ def midpoint():
     deck = ['Loaded return, finite DC open-loop gain, no offset or leakage',
             'Vs raw 0 15', 'R328 raw mid '+value('R328'), 'R327 mid 0 '+value('R327')]
     assert net('R328',1)=='+15V_FUSED' and net('R328',2)==net('R327',1)==mid and net('R327',2)=='GND'
-    def other(node, skip):
+    def other(node, *skip):
         found = [(ref,net(ref,3-int(pin))) for (ref,pin),p in pins.items()
-                 if p['Net']==node and ref.startswith('R') and ref!=skip]
+                 if p['Net']==node and ref.startswith('R') and ref not in skip]
         assert len(found)==1, (node,found)
         return found[0]
 
@@ -34,7 +34,10 @@ def midpoint():
         shunt = f'R{7+i}03'
         ret = f'/FG{i}_RETURN'
         assert net(shunt,1)==ret and net(shunt,2)==mid
-        r1,pos = other(ret,shunt)
+        second = f'R{7+i}17'
+        assert net(second,1)==ret and net(second,2)==mid
+        deck.append(f'{second} t{i} mid {value(second)}')
+        r1,pos = other(ret,shunt,second)
         r2,gnd = other(pos,r1)
         assert gnd=='GND'
         amp,pp = next((ref,pin) for (ref,pin),p in pins.items()
@@ -76,14 +79,17 @@ def tones():
     rows=[]
     for i in range(8):
         prefix=str(7+i)
-        for part,expected in [('R03','1.00'),('R09','10k'),('R10','10k'),('R11','1.58k'),
+        for part,expected in [('R01','11.8k'),('R03','2'),('R17','2'),('R09','10k'),('R10','6.8k'),('R12','15k'),('R11','1.58k'),
                               ('R13','10M'),('R14','330k'),('C01','22u'),('C02','1u'),
                               ('C06','100n'),('C07','150p')]:
             assert value(part[0]+prefix+part[1:])==expected
+        assert net(f'R{prefix}01',1)=='+15V_FUSED'
+        assert net(f'R{prefix}01',2)==net(f'U{prefix}03',2)
+        assert net(f'U{prefix}02',5)==net(f'C{prefix}08',1)=='+15V'
         f=20000+2000*i
         s=2j*pi*f
         z=3.9+s*79e-6+1/(s*22e-6)
-        a=1/(1/1e7+1/(330000+1/(s*150e-12)))/(10000+1/(s*100e-9))
+        a=1/(1/1e7+1/(330000+1/(s*150e-12)))/(6800+1/(s*100e-9))
         k=1580/(11580+1/(s*1e-6))
         peak=.150*sqrt(2)
         dac=peak*abs((z+a)/(1+a)/k)*sqrt(1+(f/59950)**8)
@@ -99,9 +105,16 @@ def tones():
 
 
 def power_checks(strict=False):
+    # LMH6321 eqs. 3–4. Symmetric midpoint, resistor tolerance only.
+    assert 8.25/(11800*.999) < 750e-6
+    assert 400*7.5/11800 > .150*sqrt(2)
+    assert value('C206') == value('C215') == '47u'
+    assert net('C206',1) == net('U409',3) == '+5VA'
     assert value('R209')=='52.3k' and value('R216')=='10.0k'
     assert value('R204')=='1.50k' and value('R207')=='19.6k'
-    assert value('R444')=='47' and value('R402')=='22'
+    assert net('U410',3)=='GND' and value('R402')=='22'
+    assert net('R402',1)==net('U410',4)
+    assert net('R402',2)==net('C403',1)==net('C404',1)
     assert value('C403')=='1u' and value('C404')=='1u'
     low=.99*(1+5.23*.999/1.001)
     high=1.01*(1+5.23*1.001/.999)
@@ -112,12 +125,18 @@ def power_checks(strict=False):
     # Allow 20% C, 1% R and 3 ohms for the switch. Bound operation down to 1.65 V.
     from math import exp
     trip=4.63*.98
-    tau=(69*1.01+3)*2e-6*1.2
+    tau=(22*1.01+3)*2e-6*1.2
     assert 4.10/(22*.99)<.2
     for slew in (1,2,5,10):
         t=(.9*trip-1.65)/(slew*1000)
         remaining=4.1*exp(-max(0,t-51e-6)/tau)
         print(f'Linear fall {slew} V/ms, REF at 1.65 V supply: {remaining:.4f} V')
+        before = 4.1-(.9*trip-slew*1000*51e-6)
+        print(f'  Pre-switch REF minus AVDD1 if held: {before:.4f} V')
+        if before > .3:
+            print('OPEN: fall outside 5 V/ms design envelope, check AVDD1 + 0.3 V')
+            if strict and slew <= 5:
+                raise SystemExit('Pre-switch ADC reference allowance exceeded')
         if remaining >= .3:
             print('OPEN: stored REF exceeds 0.3 V screening allowance at switch cutoff')
             if slew <= 5 and strict:

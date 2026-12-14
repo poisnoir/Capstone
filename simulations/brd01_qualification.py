@@ -21,22 +21,27 @@ def electrical():
         s = 2j*np.pi*f
         a = 2*np.pi*10e6/s
         z = ro+r+1+s*l+1/(s*c)
-        g = 1/(1/1e7+1/(330000+1/(s*150e-12)))/(1e4+1/(s*100e-9))
+        g = 1/(1/1e7+1/(330000+1/(s*150e-12)))/(6800+1/(s*100e-9))
         local = a/(a+1+g)
         buf = 1/(1+15000*(1/250000+s*3.5e-12))
         sense = a/(a+2)
         loop = local*g*buf*sense/z
         cmd = 1580/(11580+1/(s*1e-6))
-        x = np.pi*f/(32768000/164)
-        current = cmd*(1+g)*local*buf/z/(1+loop)*np.sinc(x/np.pi)/np.sqrt(1+(f/59950)**8)
+        current = cmd*(1+g)*local*buf/z/(1+loop)*np.sinc(f/(32768000/164))/np.sqrt(1+(f/59950)**8)
         return loop, current
 
     f = np.geomspace(1, 1e7, 50000)
     rows = list(csv.DictReader((KICAD/'dds-operating-points.csv').open()))
     tones = np.array([float(row['Hz']) for row in rows])
     drive = np.array([float(row['DAC_Vpk']) for row in rows])
-    assert len(tones) == 8
+    assert len(tones) == 8 and all(int(r['default_peak_counts']) == 0 for r in rows)
+    assert np.array_equal(tones, np.arange(20000,34001,2000))
     results = []
+    # Calibrated RMS per tone from the current-sense ADC. No open-loop turn-on.
+    # A half-tolerance offset leaves room for 16-bit quantization below 150 mA.
+    calibrated = []
+    peaks = []
+    target = I*.9995
     for r, l, c, ro in product([2.32, 2.9, 3.48], [63.2, 79, 94.8], [11, 22], [0, 5]):
         args = r, l*1e-6, c*1e-6, ro
         loop, _ = transfer(f, *args)
@@ -49,12 +54,27 @@ def electrical():
         required = I*np.sqrt(2)/abs(gain)
         _, hot = transfer(tones, r*1.0393, *args[1:])
         drift = 100*max(abs(abs(hot/gain)-1))
+        for plant in (gain, hot):
+            # One ratio update from a measured, nonzero low-current test tone.
+            test_counts = 1024
+            measured = test_counts*5/65536*abs(plant)/np.sqrt(2)
+            counts = np.rint(test_counts*target/measured)
+            assert np.all((counts > 0) & (counts*5/65536 < 2.15))
+            calibrated.extend(counts*measured/test_counts)
         results.append([pm, f[j]/1000, 1000*min(current), 1000*max(current), max(required), drift])
         if args[0] == 2.9 and l == 79 and c == 22:
             print('Ro', ro, 'ohm, PM deg, crossover kHz, min/max mA, max Vpk, max drift %', np.round(results[-1], 4))
             print('Per-tone mA', np.round(current*1000, 3))
             vmax = 7.5+I*np.sqrt(2)*abs(3.9+ro+2j*np.pi*34000*l*1e-6+1/(2j*np.pi*34000*c*1e-6))*1.06
             print('Estimated U702 peak V at 34 kHz',round(vmax,4))
+        # 16.5 V driver supply, nominal regulated +15 V at -5% as a stress case.
+        zmax = abs(1+r*1.0393+ro+2j*np.pi*34000*args[1]+1/(2j*np.pi*34000*args[2]))
+        peaks.append(8.25+I*np.sqrt(2)*zmax*1.061)
+        assert peaks[-1] < 14.25-.5
+        assert pm >= 45 and max(required)<2.15
+    print('Worst modeled PI output V',round(max(peaks),4))
+    print('Ideal feedback, recalibrated for each plant, mA',np.round([min(calibrated)*1000,max(calibrated)*1000],5))
+    assert I*.999 <= min(calibrated) <= max(calibrated) <= I
     print('36 cases, column minima/maxima', np.round([np.min(results,0), np.max(results,0)], 4))
     for v, iq in [(15,.011),(15,.0149),(16.5,.0205)]:
         power = v*(I*np.sqrt(2)/np.pi+iq)-I**2*3.9

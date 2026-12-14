@@ -1,6 +1,6 @@
 Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
-/driver/CH3/,C1001,22u / 25V X7R,1,,passive,/driver/CH3/BUF_OUT,,
-/driver/CH3/,C1001,22u / 25V X7R,2,,passive,/FG3_OUT,,
+/driver/CH3/,C1001,22u / 25V X7R,1,,passive,/driver/CH3/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH3/,C1001,22u / 25V X7R,2,,passive,/FG3_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH3/,C1002,1u,1,,passive,Net-(U1001-LPB),,
 /driver/CH3/,C1002,1u,2,,passive,Net-(C1002-Pad2),,
 /driver/CH3/,C1003,100n,1,,passive,+15V_FUSED,,
@@ -13,14 +13,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,C1006,100n,2,,passive,/driver/CH3/SENSE_AC_IN,,
 /driver/CH3/,C1007,150p,1,,passive,Net-(C1007-Pad1),,
 /driver/CH3/,C1007,150p,2,,passive,Net-(U1002-IN-),,
-/driver/CH3/,C1008,100n,1,,passive,+12VA,,
+/driver/CH3/,C1008,100n,1,,passive,+15V,,
 /driver/CH3/,C1008,100n,2,,passive,GND,,
 /driver/CH3/,C1009,100n,1,,passive,-12VA,,
 /driver/CH3/,C1009,100n,2,,passive,GND,,
 /driver/CH3/,C1010,100n,1,,passive,+3.3V,,
 /driver/CH3/,C1010,100n,2,,passive,GND,,
-/driver/CH4/,C1101,22u / 25V X7R,1,,passive,/driver/CH4/BUF_OUT,,
-/driver/CH4/,C1101,22u / 25V X7R,2,,passive,/FG4_OUT,,
+/driver/CH4/,C1101,22u / 25V X7R,1,,passive,/driver/CH4/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH4/,C1101,22u / 25V X7R,2,,passive,/FG4_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH4/,C1102,1u,1,,passive,Net-(U1101-LPB),,
 /driver/CH4/,C1102,1u,2,,passive,Net-(C1102-Pad2),,
 /driver/CH4/,C1103,100n,1,,passive,+15V_FUSED,,
@@ -33,14 +33,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,C1106,100n,2,,passive,/driver/CH4/SENSE_AC_IN,,
 /driver/CH4/,C1107,150p,1,,passive,Net-(C1107-Pad1),,
 /driver/CH4/,C1107,150p,2,,passive,Net-(U1102-IN-),,
-/driver/CH4/,C1108,100n,1,,passive,+12VA,,
+/driver/CH4/,C1108,100n,1,,passive,+15V,,
 /driver/CH4/,C1108,100n,2,,passive,GND,,
 /driver/CH4/,C1109,100n,1,,passive,-12VA,,
 /driver/CH4/,C1109,100n,2,,passive,GND,,
 /driver/CH4/,C1110,100n,1,,passive,+3.3V,,
 /driver/CH4/,C1110,100n,2,,passive,GND,,
-/driver/CH5/,C1201,22u / 25V X7R,1,,passive,/driver/CH5/BUF_OUT,,
-/driver/CH5/,C1201,22u / 25V X7R,2,,passive,/FG5_OUT,,
+/driver/CH5/,C1201,22u / 25V X7R,1,,passive,/driver/CH5/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH5/,C1201,22u / 25V X7R,2,,passive,/FG5_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH5/,C1202,1u,1,,passive,Net-(U1201-LPB),,
 /driver/CH5/,C1202,1u,2,,passive,Net-(C1202-Pad2),,
 /driver/CH5/,C1203,100n,1,,passive,+15V_FUSED,,
@@ -53,14 +53,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,C1206,100n,2,,passive,/driver/CH5/SENSE_AC_IN,,
 /driver/CH5/,C1207,150p,1,,passive,Net-(C1207-Pad1),,
 /driver/CH5/,C1207,150p,2,,passive,Net-(U1202-IN-),,
-/driver/CH5/,C1208,100n,1,,passive,+12VA,,
+/driver/CH5/,C1208,100n,1,,passive,+15V,,
 /driver/CH5/,C1208,100n,2,,passive,GND,,
 /driver/CH5/,C1209,100n,1,,passive,-12VA,,
 /driver/CH5/,C1209,100n,2,,passive,GND,,
 /driver/CH5/,C1210,100n,1,,passive,+3.3V,,
 /driver/CH5/,C1210,100n,2,,passive,GND,,
-/driver/CH6/,C1301,22u / 25V X7R,1,,passive,/driver/CH6/BUF_OUT,,
-/driver/CH6/,C1301,22u / 25V X7R,2,,passive,/FG6_OUT,,
+/driver/CH6/,C1301,22u / 25V X7R,1,,passive,/driver/CH6/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH6/,C1301,22u / 25V X7R,2,,passive,/FG6_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH6/,C1302,1u,1,,passive,Net-(U1301-LPB),,
 /driver/CH6/,C1302,1u,2,,passive,Net-(C1302-Pad2),,
 /driver/CH6/,C1303,100n,1,,passive,+15V_FUSED,,
@@ -73,14 +73,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,C1306,100n,2,,passive,/driver/CH6/SENSE_AC_IN,,
 /driver/CH6/,C1307,150p,1,,passive,Net-(C1307-Pad1),,
 /driver/CH6/,C1307,150p,2,,passive,Net-(U1302-IN-),,
-/driver/CH6/,C1308,100n,1,,passive,+12VA,,
+/driver/CH6/,C1308,100n,1,,passive,+15V,,
 /driver/CH6/,C1308,100n,2,,passive,GND,,
 /driver/CH6/,C1309,100n,1,,passive,-12VA,,
 /driver/CH6/,C1309,100n,2,,passive,GND,,
 /driver/CH6/,C1310,100n,1,,passive,+3.3V,,
 /driver/CH6/,C1310,100n,2,,passive,GND,,
-/driver/CH7/,C1401,22u / 25V X7R,1,,passive,/driver/CH7/BUF_OUT,,
-/driver/CH7/,C1401,22u / 25V X7R,2,,passive,/FG7_OUT,,
+/driver/CH7/,C1401,22u / 25V X7R,1,,passive,/driver/CH7/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH7/,C1401,22u / 25V X7R,2,,passive,/FG7_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH7/,C1402,1u,1,,passive,Net-(U1401-LPB),,
 /driver/CH7/,C1402,1u,2,,passive,Net-(C1402-Pad2),,
 /driver/CH7/,C1403,100n,1,,passive,+15V_FUSED,,
@@ -93,7 +93,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,C1406,100n,2,,passive,/driver/CH7/SENSE_AC_IN,,
 /driver/CH7/,C1407,150p,1,,passive,Net-(C1407-Pad1),,
 /driver/CH7/,C1407,150p,2,,passive,Net-(U1402-IN-),,
-/driver/CH7/,C1408,100n,1,,passive,+12VA,,
+/driver/CH7/,C1408,100n,1,,passive,+15V,,
 /driver/CH7/,C1408,100n,2,,passive,GND,,
 /driver/CH7/,C1409,100n,1,,passive,-12VA,,
 /driver/CH7/,C1409,100n,2,,passive,GND,,
@@ -109,8 +109,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,C204,100u / 10V X5R,2,,passive,GND,,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,C205,1u / 16V X7R,1,,passive,Net-(U201-NR),,
 /power/,C205,1u / 16V X7R,2,,passive,GND,,
-/power/,C206,47u / 16V X7R,1,,passive,+5VA,,
-/power/,C206,47u / 16V X7R,2,,passive,GND,,
+/power/,C206,47u / 10V X7R,1,,passive,+5VA,https://search.kemet.com/component-documentation/download/specsheet/C1210C476M8RACTU,
+/power/,C206,47u / 10V X7R,2,,passive,GND,https://search.kemet.com/component-documentation/download/specsheet/C1210C476M8RACTU,
 /power/,C207,4.7u,1,,passive,Net-(U202-SET),,
 /power/,C207,4.7u,2,,passive,GND,,
 /power/,C208,10u,1,,passive,+12VA,,
@@ -127,8 +127,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,C213,100u / 10V X5R,2,,passive,GND,,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,C214,1u / 16V X7R,1,,passive,Net-(U204-NR),,
 /power/,C214,1u / 16V X7R,2,,passive,GND,,
-/power/,C215,47u / 16V X7R,1,,passive,+5V_EXC,,
-/power/,C215,47u / 16V X7R,2,,passive,GND,,
+/power/,C215,47u / 10V X7R,1,,passive,+5V_EXC,https://search.kemet.com/component-documentation/download/specsheet/C1210C476M8RACTU,
+/power/,C215,47u / 10V X7R,2,,passive,GND,https://search.kemet.com/component-documentation/download/specsheet/C1210C476M8RACTU,
 /power/,C216,4.7u,1,,passive,Net-(U205-SET),,
 /power/,C216,4.7u,2,,passive,GND,,
 /power/,C217,4.7u,1,,passive,-12VA,,
@@ -451,8 +451,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /fpga/,C552,10u,2,,passive,GND,,
 /connectors/,C601,1n / 50V X7R,1,,passive,/connectors/CHASSIS,,
 /connectors/,C601,1n / 50V X7R,2,,passive,GND,,
-/driver/CH0/,C701,22u / 25V X7R,1,,passive,/driver/BUF0,,
-/driver/CH0/,C701,22u / 25V X7R,2,,passive,/FG0_OUT,,
+/driver/CH0/,C701,22u / 25V X7R,1,,passive,/driver/BUF0,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH0/,C701,22u / 25V X7R,2,,passive,/FG0_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH0/,C702,1u,1,,passive,Net-(U701-LPB),,
 /driver/CH0/,C702,1u,2,,passive,Net-(C702-Pad2),,
 /driver/CH0/,C703,100n,1,,passive,+15V_FUSED,,
@@ -465,14 +465,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,C706,100n,2,,passive,/driver/CH0/SENSE_AC_IN,,
 /driver/CH0/,C707,150p,1,,passive,Net-(C707-Pad1),,
 /driver/CH0/,C707,150p,2,,passive,Net-(U702-IN-),,
-/driver/CH0/,C708,100n,1,,passive,+12VA,,
+/driver/CH0/,C708,100n,1,,passive,+15V,,
 /driver/CH0/,C708,100n,2,,passive,GND,,
 /driver/CH0/,C709,100n,1,,passive,-12VA,,
 /driver/CH0/,C709,100n,2,,passive,GND,,
 /driver/CH0/,C710,100n,1,,passive,+3.3V,,
 /driver/CH0/,C710,100n,2,,passive,GND,,
-/driver/CH1/,C801,22u / 25V X7R,1,,passive,/driver/CH1/BUF_OUT,,
-/driver/CH1/,C801,22u / 25V X7R,2,,passive,/FG1_OUT,,
+/driver/CH1/,C801,22u / 25V X7R,1,,passive,/driver/CH1/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH1/,C801,22u / 25V X7R,2,,passive,/FG1_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH1/,C802,1u,1,,passive,Net-(U801-LPB),,
 /driver/CH1/,C802,1u,2,,passive,Net-(C802-Pad2),,
 /driver/CH1/,C803,100n,1,,passive,+15V_FUSED,,
@@ -485,14 +485,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,C806,100n,2,,passive,/driver/CH1/SENSE_AC_IN,,
 /driver/CH1/,C807,150p,1,,passive,Net-(C807-Pad1),,
 /driver/CH1/,C807,150p,2,,passive,Net-(U802-IN-),,
-/driver/CH1/,C808,100n,1,,passive,+12VA,,
+/driver/CH1/,C808,100n,1,,passive,+15V,,
 /driver/CH1/,C808,100n,2,,passive,GND,,
 /driver/CH1/,C809,100n,1,,passive,-12VA,,
 /driver/CH1/,C809,100n,2,,passive,GND,,
 /driver/CH1/,C810,100n,1,,passive,+3.3V,,
 /driver/CH1/,C810,100n,2,,passive,GND,,
-/driver/CH2/,C901,22u / 25V X7R,1,,passive,/driver/CH2/BUF_OUT,,
-/driver/CH2/,C901,22u / 25V X7R,2,,passive,/FG2_OUT,,
+/driver/CH2/,C901,22u / 25V X7R,1,,passive,/driver/CH2/BUF_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
+/driver/CH2/,C901,22u / 25V X7R,2,,passive,/FG2_OUT,https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU,
 /driver/CH2/,C902,1u,1,,passive,Net-(U901-LPB),,
 /driver/CH2/,C902,1u,2,,passive,Net-(C902-Pad2),,
 /driver/CH2/,C903,100n,1,,passive,+15V_FUSED,,
@@ -505,7 +505,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,C906,100n,2,,passive,/driver/CH2/SENSE_AC_IN,,
 /driver/CH2/,C907,150p,1,,passive,Net-(C907-Pad1),,
 /driver/CH2/,C907,150p,2,,passive,Net-(U902-IN-),,
-/driver/CH2/,C908,100n,1,,passive,+12VA,,
+/driver/CH2/,C908,100n,1,,passive,+15V,,
 /driver/CH2/,C908,100n,2,,passive,GND,,
 /driver/CH2/,C909,100n,1,,passive,-12VA,,
 /driver/CH2/,C909,100n,2,,passive,GND,,
@@ -639,12 +639,12 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,Q201,DMP6023LE-13,1,G_1,input,Net-(D202-A),https://www.diodes.com/datasheet/download/DMP6023LE.pdf,Manufacturer drawing and ratings
 /power/,Q201,DMP6023LE-13,2,D_2,passive,/power/CMC_POS,https://www.diodes.com/datasheet/download/DMP6023LE.pdf,Manufacturer drawing and ratings
 /power/,Q201,DMP6023LE-13,3,S_3,passive,Net-(D202-K),https://www.diodes.com/datasheet/download/DMP6023LE.pdf,Manufacturer drawing and ratings
-/driver/CH3/,R1001,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH3/,R1001,10.7k 1%,2,,passive,Net-(U1003-CL),,
+/driver/CH3/,R1001,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH3/,R1001,11.8k 0.1%,2,,passive,Net-(U1003-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH3/,R1002,42.7k 0.1%,1,,passive,/driver/DAC3,,
 /driver/CH3/,R1002,42.7k 0.1%,2,,passive,Net-(U1001-SA),,
-/driver/CH3/,R1003,1.00 0.1% 0.5W,1,,passive,/FG3_RETURN,,
-/driver/CH3/,R1003,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH3/,R1003,2 0.1% 0.25W,1,,passive,/FG3_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH3/,R1003,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH3/,R1004,42.7k 0.1%,1,,passive,Net-(U1001-INVB),,
 /driver/CH3/,R1004,42.7k 0.1%,2,,passive,Net-(U1001-SB),,
 /driver/CH3/,R1005,42.7k 0.1%,1,,passive,Net-(U1001-INVA),,
@@ -657,8 +657,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,R1008,42.7k 0.1%,2,,passive,Net-(U1001-SA),,
 /driver/CH3/,R1009,10k,1,,passive,Net-(C1002-Pad2),,
 /driver/CH3/,R1009,10k,2,,passive,Net-(U1002-IN+),,
-/driver/CH3/,R1010,10k,1,,passive,/driver/CH3/SENSE_AC_IN,,
-/driver/CH3/,R1010,10k,2,,passive,Net-(U1002-IN-),,
+/driver/CH3/,R1010,6.8k,1,,passive,/driver/CH3/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH3/,R1010,6.8k,2,,passive,Net-(U1002-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH3/,R1011,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH3/,R1011,1.58k 0.1%,2,,passive,Net-(U1002-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH3/,R1012,15k,1,,passive,Net-(U1002-OUT),,
@@ -671,12 +671,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,R1015,100k 0.1%,2,,passive,Net-(U1004-IN-),,
 /driver/CH3/,R1016,10k 0.1%,1,,passive,/driver/I_SENSE3,,
 /driver/CH3/,R1016,10k 0.1%,2,,passive,Net-(U1004-IN-),,
-/driver/CH4/,R1101,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH4/,R1101,10.7k 1%,2,,passive,Net-(U1103-CL),,
+/driver/CH3/,R1017,2 0.1% 0.25W,1,,passive,/FG3_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH3/,R1017,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH4/,R1101,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH4/,R1101,11.8k 0.1%,2,,passive,Net-(U1103-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH4/,R1102,42.7k 0.1%,1,,passive,/driver/DAC4,,
 /driver/CH4/,R1102,42.7k 0.1%,2,,passive,Net-(U1101-SA),,
-/driver/CH4/,R1103,1.00 0.1% 0.5W,1,,passive,/FG4_RETURN,,
-/driver/CH4/,R1103,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH4/,R1103,2 0.1% 0.25W,1,,passive,/FG4_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH4/,R1103,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH4/,R1104,42.7k 0.1%,1,,passive,Net-(U1101-INVB),,
 /driver/CH4/,R1104,42.7k 0.1%,2,,passive,Net-(U1101-SB),,
 /driver/CH4/,R1105,42.7k 0.1%,1,,passive,Net-(U1101-INVA),,
@@ -689,8 +691,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,R1108,42.7k 0.1%,2,,passive,Net-(U1101-SA),,
 /driver/CH4/,R1109,10k,1,,passive,Net-(C1102-Pad2),,
 /driver/CH4/,R1109,10k,2,,passive,Net-(U1102-IN+),,
-/driver/CH4/,R1110,10k,1,,passive,/driver/CH4/SENSE_AC_IN,,
-/driver/CH4/,R1110,10k,2,,passive,Net-(U1102-IN-),,
+/driver/CH4/,R1110,6.8k,1,,passive,/driver/CH4/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH4/,R1110,6.8k,2,,passive,Net-(U1102-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH4/,R1111,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH4/,R1111,1.58k 0.1%,2,,passive,Net-(U1102-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH4/,R1112,15k,1,,passive,Net-(U1102-OUT),,
@@ -703,12 +705,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,R1115,100k 0.1%,2,,passive,Net-(U1104-IN-),,
 /driver/CH4/,R1116,10k 0.1%,1,,passive,/driver/I_SENSE4,,
 /driver/CH4/,R1116,10k 0.1%,2,,passive,Net-(U1104-IN-),,
-/driver/CH5/,R1201,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH5/,R1201,10.7k 1%,2,,passive,Net-(U1203-CL),,
+/driver/CH4/,R1117,2 0.1% 0.25W,1,,passive,/FG4_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH4/,R1117,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH5/,R1201,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH5/,R1201,11.8k 0.1%,2,,passive,Net-(U1203-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH5/,R1202,42.7k 0.1%,1,,passive,/driver/DAC5,,
 /driver/CH5/,R1202,42.7k 0.1%,2,,passive,Net-(U1201-SA),,
-/driver/CH5/,R1203,1.00 0.1% 0.5W,1,,passive,/FG5_RETURN,,
-/driver/CH5/,R1203,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH5/,R1203,2 0.1% 0.25W,1,,passive,/FG5_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH5/,R1203,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH5/,R1204,42.7k 0.1%,1,,passive,Net-(U1201-INVB),,
 /driver/CH5/,R1204,42.7k 0.1%,2,,passive,Net-(U1201-SB),,
 /driver/CH5/,R1205,42.7k 0.1%,1,,passive,Net-(U1201-INVA),,
@@ -721,8 +725,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,R1208,42.7k 0.1%,2,,passive,Net-(U1201-SA),,
 /driver/CH5/,R1209,10k,1,,passive,Net-(C1202-Pad2),,
 /driver/CH5/,R1209,10k,2,,passive,Net-(U1202-IN+),,
-/driver/CH5/,R1210,10k,1,,passive,/driver/CH5/SENSE_AC_IN,,
-/driver/CH5/,R1210,10k,2,,passive,Net-(U1202-IN-),,
+/driver/CH5/,R1210,6.8k,1,,passive,/driver/CH5/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH5/,R1210,6.8k,2,,passive,Net-(U1202-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH5/,R1211,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH5/,R1211,1.58k 0.1%,2,,passive,Net-(U1202-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH5/,R1212,15k,1,,passive,Net-(U1202-OUT),,
@@ -735,12 +739,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,R1215,100k 0.1%,2,,passive,Net-(U1204-IN-),,
 /driver/CH5/,R1216,10k 0.1%,1,,passive,/driver/I_SENSE5,,
 /driver/CH5/,R1216,10k 0.1%,2,,passive,Net-(U1204-IN-),,
-/driver/CH6/,R1301,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH6/,R1301,10.7k 1%,2,,passive,Net-(U1303-CL),,
+/driver/CH5/,R1217,2 0.1% 0.25W,1,,passive,/FG5_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH5/,R1217,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH6/,R1301,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH6/,R1301,11.8k 0.1%,2,,passive,Net-(U1303-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH6/,R1302,42.7k 0.1%,1,,passive,/driver/DAC6,,
 /driver/CH6/,R1302,42.7k 0.1%,2,,passive,Net-(U1301-SA),,
-/driver/CH6/,R1303,1.00 0.1% 0.5W,1,,passive,/FG6_RETURN,,
-/driver/CH6/,R1303,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH6/,R1303,2 0.1% 0.25W,1,,passive,/FG6_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH6/,R1303,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH6/,R1304,42.7k 0.1%,1,,passive,Net-(U1301-INVB),,
 /driver/CH6/,R1304,42.7k 0.1%,2,,passive,Net-(U1301-SB),,
 /driver/CH6/,R1305,42.7k 0.1%,1,,passive,Net-(U1301-INVA),,
@@ -753,8 +759,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,R1308,42.7k 0.1%,2,,passive,Net-(U1301-SA),,
 /driver/CH6/,R1309,10k,1,,passive,Net-(C1302-Pad2),,
 /driver/CH6/,R1309,10k,2,,passive,Net-(U1302-IN+),,
-/driver/CH6/,R1310,10k,1,,passive,/driver/CH6/SENSE_AC_IN,,
-/driver/CH6/,R1310,10k,2,,passive,Net-(U1302-IN-),,
+/driver/CH6/,R1310,6.8k,1,,passive,/driver/CH6/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH6/,R1310,6.8k,2,,passive,Net-(U1302-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH6/,R1311,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH6/,R1311,1.58k 0.1%,2,,passive,Net-(U1302-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH6/,R1312,15k,1,,passive,Net-(U1302-OUT),,
@@ -767,12 +773,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,R1315,100k 0.1%,2,,passive,Net-(U1304-IN-),,
 /driver/CH6/,R1316,10k 0.1%,1,,passive,/driver/I_SENSE6,,
 /driver/CH6/,R1316,10k 0.1%,2,,passive,Net-(U1304-IN-),,
-/driver/CH7/,R1401,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH7/,R1401,10.7k 1%,2,,passive,Net-(U1403-CL),,
+/driver/CH6/,R1317,2 0.1% 0.25W,1,,passive,/FG6_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH6/,R1317,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH7/,R1401,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH7/,R1401,11.8k 0.1%,2,,passive,Net-(U1403-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH7/,R1402,42.7k 0.1%,1,,passive,/driver/DAC7,,
 /driver/CH7/,R1402,42.7k 0.1%,2,,passive,Net-(U1401-SA),,
-/driver/CH7/,R1403,1.00 0.1% 0.5W,1,,passive,/FG7_RETURN,,
-/driver/CH7/,R1403,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH7/,R1403,2 0.1% 0.25W,1,,passive,/FG7_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH7/,R1403,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH7/,R1404,42.7k 0.1%,1,,passive,Net-(U1401-INVB),,
 /driver/CH7/,R1404,42.7k 0.1%,2,,passive,Net-(U1401-SB),,
 /driver/CH7/,R1405,42.7k 0.1%,1,,passive,Net-(U1401-INVA),,
@@ -785,8 +793,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,R1408,42.7k 0.1%,2,,passive,Net-(U1401-SA),,
 /driver/CH7/,R1409,10k,1,,passive,Net-(C1402-Pad2),,
 /driver/CH7/,R1409,10k,2,,passive,Net-(U1402-IN+),,
-/driver/CH7/,R1410,10k,1,,passive,/driver/CH7/SENSE_AC_IN,,
-/driver/CH7/,R1410,10k,2,,passive,Net-(U1402-IN-),,
+/driver/CH7/,R1410,6.8k,1,,passive,/driver/CH7/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH7/,R1410,6.8k,2,,passive,Net-(U1402-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH7/,R1411,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH7/,R1411,1.58k 0.1%,2,,passive,Net-(U1402-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH7/,R1412,15k,1,,passive,Net-(U1402-OUT),,
@@ -799,6 +807,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,R1415,100k 0.1%,2,,passive,Net-(U1404-IN-),,
 /driver/CH7/,R1416,10k 0.1%,1,,passive,/driver/I_SENSE7,,
 /driver/CH7/,R1416,10k 0.1%,2,,passive,Net-(U1404-IN-),,
+/driver/CH7/,R1417,2 0.1% 0.25W,1,,passive,/FG7_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH7/,R1417,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /power/,R201,0.22,1,,passive,Net-(U201-EN),,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,R201,0.22,2,,passive,Net-(C204-Pad1),,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,R202,10k,1,,passive,Net-(D202-A),,
@@ -1023,8 +1033,6 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,R442,499,2,,passive,Net-(U407B--IN2),,
 /receiver/,R443,1k,1,,passive,Net-(U405A--IN1),,
 /receiver/,R443,1k,2,,passive,/receiver/FDA0_OUT_P,,
-/receiver/,R444,47,1,,passive,Net-(U410-NC),,"Discharge path, pulse rated"
-/receiver/,R444,47,2,,passive,GND,,"Discharge path, pulse rated"
 /fpga/,R501,27,1,,passive,/USB_DM,,
 /fpga/,R501,27,2,,passive,Net-(U501-USBDM),,
 /fpga/,R502,27,1,,passive,/USB_DP,,
@@ -1089,12 +1097,12 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /connectors/,R602,5.1k,2,,passive,GND,,
 /connectors/,R603,1M,1,,passive,/connectors/CHASSIS,,
 /connectors/,R603,1M,2,,passive,GND,,
-/driver/CH0/,R701,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH0/,R701,10.7k 1%,2,,passive,Net-(U703-CL),,
+/driver/CH0/,R701,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH0/,R701,11.8k 0.1%,2,,passive,Net-(U703-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH0/,R702,42.7k 0.1%,1,,passive,/driver/DAC0,,
 /driver/CH0/,R702,42.7k 0.1%,2,,passive,Net-(U701-SA),,
-/driver/CH0/,R703,1.00 0.1% 0.5W,1,,passive,/FG0_RETURN,,
-/driver/CH0/,R703,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH0/,R703,2 0.1% 0.25W,1,,passive,/FG0_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH0/,R703,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH0/,R704,42.7k 0.1%,1,,passive,Net-(U701-INVB),,
 /driver/CH0/,R704,42.7k 0.1%,2,,passive,Net-(U701-SB),,
 /driver/CH0/,R705,42.7k 0.1%,1,,passive,Net-(U701-INVA),,
@@ -1107,8 +1115,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,R708,42.7k 0.1%,2,,passive,Net-(U701-SA),,
 /driver/CH0/,R709,10k,1,,passive,Net-(C702-Pad2),,
 /driver/CH0/,R709,10k,2,,passive,Net-(U702-IN+),,
-/driver/CH0/,R710,10k,1,,passive,/driver/CH0/SENSE_AC_IN,,
-/driver/CH0/,R710,10k,2,,passive,Net-(U702-IN-),,
+/driver/CH0/,R710,6.8k,1,,passive,/driver/CH0/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH0/,R710,6.8k,2,,passive,Net-(U702-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH0/,R711,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH0/,R711,1.58k 0.1%,2,,passive,Net-(U702-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH0/,R712,15k,1,,passive,Net-(U702-OUT),,
@@ -1121,12 +1129,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,R715,100k 0.1%,2,,passive,Net-(U704-IN-),,
 /driver/CH0/,R716,10k 0.1%,1,,passive,/driver/I_SENSE0,,
 /driver/CH0/,R716,10k 0.1%,2,,passive,Net-(U704-IN-),,
-/driver/CH1/,R801,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH1/,R801,10.7k 1%,2,,passive,Net-(U803-CL),,
+/driver/CH0/,R717,2 0.1% 0.25W,1,,passive,/FG0_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH0/,R717,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH1/,R801,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH1/,R801,11.8k 0.1%,2,,passive,Net-(U803-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH1/,R802,42.7k 0.1%,1,,passive,/driver/DAC1,,
 /driver/CH1/,R802,42.7k 0.1%,2,,passive,Net-(U801-SA),,
-/driver/CH1/,R803,1.00 0.1% 0.5W,1,,passive,/FG1_RETURN,,
-/driver/CH1/,R803,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH1/,R803,2 0.1% 0.25W,1,,passive,/FG1_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH1/,R803,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH1/,R804,42.7k 0.1%,1,,passive,Net-(U801-INVB),,
 /driver/CH1/,R804,42.7k 0.1%,2,,passive,Net-(U801-SB),,
 /driver/CH1/,R805,42.7k 0.1%,1,,passive,Net-(U801-INVA),,
@@ -1139,8 +1149,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,R808,42.7k 0.1%,2,,passive,Net-(U801-SA),,
 /driver/CH1/,R809,10k,1,,passive,Net-(C802-Pad2),,
 /driver/CH1/,R809,10k,2,,passive,Net-(U802-IN+),,
-/driver/CH1/,R810,10k,1,,passive,/driver/CH1/SENSE_AC_IN,,
-/driver/CH1/,R810,10k,2,,passive,Net-(U802-IN-),,
+/driver/CH1/,R810,6.8k,1,,passive,/driver/CH1/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH1/,R810,6.8k,2,,passive,Net-(U802-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH1/,R811,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH1/,R811,1.58k 0.1%,2,,passive,Net-(U802-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH1/,R812,15k,1,,passive,Net-(U802-OUT),,
@@ -1153,12 +1163,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,R815,100k 0.1%,2,,passive,Net-(U804-IN-),,
 /driver/CH1/,R816,10k 0.1%,1,,passive,/driver/I_SENSE1,,
 /driver/CH1/,R816,10k 0.1%,2,,passive,Net-(U804-IN-),,
-/driver/CH2/,R901,10.7k 1%,1,,passive,+15V_FUSED,,
-/driver/CH2/,R901,10.7k 1%,2,,passive,Net-(U903-CL),,
+/driver/CH1/,R817,2 0.1% 0.25W,1,,passive,/FG1_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH1/,R817,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH2/,R901,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
+/driver/CH2/,R901,11.8k 0.1%,2,,passive,Net-(U903-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH2/,R902,42.7k 0.1%,1,,passive,/driver/DAC2,,
 /driver/CH2/,R902,42.7k 0.1%,2,,passive,Net-(U901-SA),,
-/driver/CH2/,R903,1.00 0.1% 0.5W,1,,passive,/FG2_RETURN,,
-/driver/CH2/,R903,1.00 0.1% 0.5W,2,,passive,/driver/VMID_7V5,,
+/driver/CH2/,R903,2 0.1% 0.25W,1,,passive,/FG2_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH2/,R903,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH2/,R904,42.7k 0.1%,1,,passive,Net-(U901-INVB),,
 /driver/CH2/,R904,42.7k 0.1%,2,,passive,Net-(U901-SB),,
 /driver/CH2/,R905,42.7k 0.1%,1,,passive,Net-(U901-INVA),,
@@ -1171,8 +1183,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,R908,42.7k 0.1%,2,,passive,Net-(U901-SA),,
 /driver/CH2/,R909,10k,1,,passive,Net-(C902-Pad2),,
 /driver/CH2/,R909,10k,2,,passive,Net-(U902-IN+),,
-/driver/CH2/,R910,10k,1,,passive,/driver/CH2/SENSE_AC_IN,,
-/driver/CH2/,R910,10k,2,,passive,Net-(U902-IN-),,
+/driver/CH2/,R910,6.8k,1,,passive,/driver/CH2/SENSE_AC_IN,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
+/driver/CH2/,R910,6.8k,2,,passive,Net-(U902-IN-),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L,
 /driver/CH2/,R911,1.58k 0.1%,1,,passive,/driver/BUFFER_VMID,,150 mA RMS command attenuation with 10k input
 /driver/CH2/,R911,1.58k 0.1%,2,,passive,Net-(U902-IN+),,150 mA RMS command attenuation with 10k input
 /driver/CH2/,R912,15k,1,,passive,Net-(U902-OUT),,
@@ -1185,6 +1197,8 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,R915,100k 0.1%,2,,passive,Net-(U904-IN-),,
 /driver/CH2/,R916,10k 0.1%,1,,passive,/driver/I_SENSE2,,
 /driver/CH2/,R916,10k 0.1%,2,,passive,Net-(U904-IN-),,
+/driver/CH2/,R917,2 0.1% 0.25W,1,,passive,/FG2_RETURN,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
+/driver/CH2/,R917,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /driver/CH3/,TP1001,TestPoint,1,1_1,passive,/driver/FAULT3,,
 /driver/CH4/,TP1101,TestPoint,1,1_1,passive,/driver/FAULT4,,
 /driver/CH5/,TP1201,TestPoint,1,1_1,passive,/driver/FAULT5,,
@@ -1232,7 +1246,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,U1002,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH3/,U1002,OPA192IDBVR,3,IN+_3,input,Net-(U1002-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH3/,U1002,OPA192IDBVR,4,IN-_4,input,Net-(U1002-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH3/,U1002,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH3/,U1002,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1003-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,2,CL_2,input,Net-(U1003-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1003-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1267,7 +1281,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,U1102,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH4/,U1102,OPA192IDBVR,3,IN+_3,input,Net-(U1102-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH4/,U1102,OPA192IDBVR,4,IN-_4,input,Net-(U1102-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH4/,U1102,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH4/,U1102,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1103-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,2,CL_2,input,Net-(U1103-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1103-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1302,7 +1316,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,U1202,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH5/,U1202,OPA192IDBVR,3,IN+_3,input,Net-(U1202-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH5/,U1202,OPA192IDBVR,4,IN-_4,input,Net-(U1202-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH5/,U1202,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH5/,U1202,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1203-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,2,CL_2,input,Net-(U1203-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1203-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1337,7 +1351,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,U1302,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH6/,U1302,OPA192IDBVR,3,IN+_3,input,Net-(U1302-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH6/,U1302,OPA192IDBVR,4,IN-_4,input,Net-(U1302-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH6/,U1302,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH6/,U1302,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1303-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,2,CL_2,input,Net-(U1303-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1303-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1372,7 +1386,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,U1402,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH7/,U1402,OPA192IDBVR,3,IN+_3,input,Net-(U1402-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH7/,U1402,OPA192IDBVR,4,IN-_4,input,Net-(U1402-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH7/,U1402,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH7/,U1402,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1403-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,2,CL_2,input,Net-(U1403-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1403-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1790,7 +1804,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,U409,TLV809EC46DBZR,3,VDD_3,power_in,+5VA,https://www.ti.com/lit/ds/symlink/tlv809e.pdf,"DBZ standard pinout, active low 4.63 V, 10 ms"
 /receiver/,U410,TS5A3159DBVR,1,NO_1,passive,/receiver/REF_BUF,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
 /receiver/,U410,TS5A3159DBVR,2,GND_2,power_in,GND,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
-/receiver/,U410,TS5A3159DBVR,3,NC_3,passive,Net-(U410-NC),https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
+/receiver/,U410,TS5A3159DBVR,3,NC_3,passive,GND,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
 /receiver/,U410,TS5A3159DBVR,4,COM_4,passive,Net-(U410-COM),https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
 /receiver/,U410,TS5A3159DBVR,5,V+_5,power_in,+5VA,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
 /receiver/,U410,TS5A3159DBVR,6,IN_6,input,/receiver/REF_VALID,https://www.ti.com/lit/ds/symlink/ts5a3159.pdf,"DBV pin table and function table, low = NC"
@@ -2099,7 +2113,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,U702,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH0/,U702,OPA192IDBVR,3,IN+_3,input,Net-(U702-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH0/,U702,OPA192IDBVR,4,IN-_4,input,Net-(U702-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH0/,U702,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH0/,U702,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U703-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,2,CL_2,input,Net-(U703-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,3,VIN_3,input,Net-(U703-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -2134,7 +2148,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,U802,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH1/,U802,OPA192IDBVR,3,IN+_3,input,Net-(U802-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH1/,U802,OPA192IDBVR,4,IN-_4,input,Net-(U802-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH1/,U802,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH1/,U802,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U803-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,2,CL_2,input,Net-(U803-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,3,VIN_3,input,Net-(U803-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -2169,7 +2183,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,U902,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH2/,U902,OPA192IDBVR,3,IN+_3,input,Net-(U902-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH2/,U902,OPA192IDBVR,4,IN-_4,input,Net-(U902-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH2/,U902,OPA192IDBVR,5,V+_5,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
+/driver/CH2/,U902,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U903-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,2,CL_2,input,Net-(U903-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,3,VIN_3,input,Net-(U903-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit

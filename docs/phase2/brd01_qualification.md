@@ -1,24 +1,23 @@
 # BRD-01 qualification record · 14 December 2026
 
-**Hold for qualification.** Schematic 71fc1cb, BOM b77bf83, eight simultaneous 150 mA RMS tones. No matching instrument captures, calibrated pose records or thermal logs were available. No hardware was energized. This evaluates the requested 100 mm fallback volume under SC-01d. It does not amend the locked 150 mm design target or approve a power-tree deviation.
+**Prototype routing review.** See the [routing handoff](../../hardware/brd-01/kicad/routing.md). The model uses eight simultaneous 150 mA RMS tones. No matching instrument captures, calibrated pose records or thermal logs were available. No hardware was energized. This evaluates the requested 100 mm fallback volume under SC-01d. It does not amend the locked 150 mm design target or approve a power-tree deviation.
 
-## 1. Current regulation — phase screen passes, accuracy and drift fail in the model
+## 1. Current regulation — modeled headroom passes, measured calibration required
 
-Using the [DDS estimates](../../hardware/brd-01/kicad/dds-operating-points.csv), the reduced loop gives 151.48–154.90 mA at nominal RLC with zero buffer output resistance. Keep zero default amplitude. No single scaling constant qualifies these commands.
+The [screen](../../simulations/brd01_qualification.py) evaluates 36 combinations of 2.32/2.90/3.48 Ω, 63.2/79/94.8 µH, 11/22 µF and 0/5 Ω buffer output resistance. It includes the parallel shunt pair, 6.8 kΩ sense input, 10 MHz single-pole amplifiers, 15 kΩ into 250 kΩ parallel with 3.5 pF, command divider, filter and DAC hold. The [LMH6321 table](https://www.ti.com/lit/ds/symlink/lmh6321.pdf) specifies 5 Ω at ±10 mA. This sensitivity case does not bound performance at 212 mA peak.
 
-The [screen](../../simulations/brd01_qualification.py) evaluates 36 combinations of 2.32/2.90/3.48 Ω, 63.2/79/94.8 µH, 11/22 µF and 0/5 Ω buffer output resistance. It includes the 1 Ω shunt, 10 MHz single-pole amplifiers, 15 kΩ into 250 kΩ parallel with 3.5 pF, sense gain, command divider, filter and DAC hold. The [LMH6321 electrical table](https://www.ti.com/lit/ds/symlink/lmh6321.pdf) lists 5 Ω at ±10 mA. This is a sensitivity case, not a bound at 212 mA peak.
-
-- Descending outer-loop unity crossing 47.27–73.18 kHz and phase margin 78.67–94.97° against proposed 45°. No proof of local amplifier stability, clipping, full pole locations, cable, coupling or common-return behavior.
-- Predicted 129.23–161.75 mA RMS across cases and tones. A 3.93% winding resistance increase over 10 °C produces 0.237–0.402% worst-tone amplitude change across cases, above DRV-03's proposed 0.1%. Other temperature effects excluded.
-- Worst required DAC amplitude 2.186 V peak exceeds 2.15 V by 36 mV. At nominal RLC with 5 Ω buffer resistance, estimated U702 peak is 11.748 V, already equal to the low positive supply estimate before output swing losses. Check clipping before changing the divider. A larger DAC range alone cannot fix amplifier saturation.
+- Descending outer-loop crossover 68.24–99.60 kHz and phase margin 65.00–80.84° against the proposed 45°. The ideal midpoint model excludes cable, coupling, local amplifier stability and nonlinear behavior.
+- Maximum required DAC amplitude 1.931 V peak vs 2.15 V available. Estimated PI stage upper peak 13.253 V including a hot winding, 16.5 V buffer supply and exact half-supply midpoint. The assumed regulated +14.25 V stress corner leaves 0.997 V before swing losses. Confirm buffer and [OPA192](https://www.ti.com/lit/ds/symlink/opa192.pdf) clipping separately.
+- The ideal [DDS estimates](../../hardware/brd-01/kicad/dds-operating-points.csv) give 135.61–159.87 mA RMS under the more detailed model. A 3.93% increase in coil resistance alone moves the worst tone by 0.178–0.294%, beyond the proposed 0.1% drift target. Do not apply the estimate column directly.
+- Ratio correction with an ideal per-tone RMS reading, a nominal 149.925 mA target and integer DAC codes gives 149.922–149.928 mA when recalibrated at each condition. This checks quantization only. There is no claim of implemented RTL, measurement accuracy or convergence with real signals. Validate shunt tolerance, transfer gain and offset, noise, clipping, startup ramp, invalid-data response and thermal drift.
 
 **Close with** measured complex coil impedances and cables, loop injection and load steps for all channels, calibrated shunt gain, both polarities and all-tone operation at 18–28 °C. Capture clipping, drift, distortion, trip and fault-response latency. Evaluate per-tone amplitude correction using measured current if open-loop command calibration cannot hold tolerance. Keep 150 mA RMS as a ceiling. The positive comparator crossing near 253 mA peak is above 212 mA peak and cannot enforce that ceiling.
 
-## 2. ADC supply sequence — insufficient modeled discharge reserve
+## 2. ADC supply sequence — 5 V/ms screen passes, faster loss remains open
 
-[TLV809E timing](https://www.ti.com/lit/ds/symlink/tlv809e.pdf) specifies delay at 10% overdrive. The sensitivity case now allows time to 0.9 × 4.63 × 0.98 V, then 51 µs. With 2.4 µF and 72.69 Ω the time constant is 174.46 µs. At the [TS5A3159](https://www.ti.com/lit/ds/symlink/ts5a3159.pdf) 1.65 V operating floor, REF is 0.0051, 0.3373 and 1.3611 V at 2, 5 and 10 V/ms respectively. A ramp is different from the specified step. These are illustrative results.
+[TLV809E timing](https://www.ti.com/lit/ds/symlink/tlv809e.pdf) specifies delay at 10% overdrive. The sensitivity case now allows time to 0.9 × 4.63 × 0.98 V, then 51 µs. With 2.4 µF and 25.22 Ω the time constant is 60.53 µs. At the [TS5A3159](https://www.ti.com/lit/ds/symlink/ts5a3159.pdf) 1.65 V operating floor, REF is below 0.0001 V, 0.0031 V and 0.1708 V at 2, 5 and 10 V/ms respectively. A ramp is different from the specified step. These are illustrative results.
 
-The 0.3 V stored-charge screen assumes the rail could collapse immediately after that point. At 1.65 V the [AD7768-4](https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf) reference upper limit is 1.95 V. Missing this reserve alone does not show damage. The switch requires analog terminals within its rails for normal operation. If REF holds 4.10 V until the assumed switching time, +5VA could have dropped to 3.83 V at 5 V/ms or 3.57 V at 10 V/ms. The latter would exceed the ADC allowance before discharge. Real buffer dropout and diode conduction must be measured.
+The 0.3 V stored-charge screen assumes the rail could collapse immediately after that point. At 1.65 V the [AD7768-4](https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf) reference upper limit is 1.95 V. A residual below 0.3 V alone does not prove correct sequencing. The switch requires analog terminals within its rails for normal operation. If REF holds 4.10 V until the assumed switching time, +5VA could have dropped to 3.83 V at 5 V/ms or 3.57 V at 10 V/ms. The latter would exceed the ADC allowance before discharge. Real buffer dropout and diode conduction must be measured.
 
 **Close with** simultaneous AVDD1, REF1+, REF2+, reset and switch voltage captures through turn-on, slow brownout, abrupt loss and rapid restart. Record maximum REF minus AVDD1 throughout, including after switch dropout. Require ≤0.30 V and verify switch port limits and ADC settling. If needed evaluate earlier supply-loss detection with hold-up on the ADC supply.
 
@@ -30,7 +29,7 @@ For one channel use V × (Ipeak/π + IQ) − Irms² × 3.9 Ω. With the 14.9 mA 
 
 ## 4. Protection and converter — nominal ratings supported, fault response open
 
-[TRACO](https://www.tracopower.com/products/tmr6wi.pdf) specifies 9–36 V, 200 mA per ±15 V output and 1.6 A slow-blow input protection. F202 matches the recommendation. Screening loads of 60.70 and 58.75 mA use about 30% of each output and 1.79 W of 6 W. U203 pins 1 and 7 share ground. The provisional TMR8 mechanical assignment still needs physical fit verification before layout.
+[TRACO](https://www.tracopower.com/products/tmr6wi.pdf) specifies 9–36 V, 200 mA per ±15 V output and 1.6 A slow-blow input protection. F202 matches the recommendation. Screening loads of 58.70 and 58.75 mA use about 30% of each output and 1.76 W of 6 W. U203 pins 1 and 7 share ground. The TMR6-specific footprint follows TRACO page 4. Verify fit against a sample before fabrication.
 
 [D201 SMBJ18A](https://www.st.com/resource/en/datasheet/smbj18a.pdf) has 29.2 V and 39.3 V clamping specifications for different test pulses. The second exceeds the LMH6321 36 V absolute supply maximum. It is not a prediction of actual bus voltage with the input filter. D201 lies downstream of L203. Neither upstream stress nor fuse clearing can be inferred from its polarity or DC stand-off. The nominal 1.6 A branch and 3.15 A input ratings alone cannot establish selective clearing with a current-limited adapter.
 
@@ -57,4 +56,4 @@ python3 simulations/brd01_qualification.py
 python3 tools/check_brd01_analog.py --strict
 ```
 
-The last command intentionally returns a failure while the 5 V/ms reserve is unproven. The other commands check consistency and calculate estimates only.
+The strict check covers the 5 V/ms ADC limit and discharge reserve. It reports 10 V/ms separately as an open case. Run `python3 tools/check_brd01_routing.py` for ERC and pad checks. None of these commands verifies physical hardware.

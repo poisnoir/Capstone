@@ -74,9 +74,8 @@ def check(path, baseline):
         'U203': ['GND','Net-(U203-+VIN)',None,'unconnected-(U203-NC-Pad5)','+15V','GND','-15V'],
         'F202': ['+15V_FUSED','Net-(U203-+VIN)'],
         'U409': ['GND','/receiver/REF_VALID','+5VA'],
-        'U410': ['/receiver/REF_BUF','GND','Net-(U410-NC)','Net-(U410-COM)','+5VA','/receiver/REF_VALID'],
+        'U410': ['/receiver/REF_BUF','GND','GND','Net-(U410-COM)','+5VA','/receiver/REF_VALID'],
         'R402': ['Net-(U410-COM)','/receiver/ADC_REF'],
-        'R444': ['Net-(U410-NC)','GND'],
         **{f'C{i}': ['+5VA','GND'] for i in range(451,455)},
     }
     desired = {}
@@ -86,6 +85,13 @@ def check(path, baseline):
             desired[ref,pin] = name or 'unconnected-(U203-CTRL-Pad3)'
     desired.update({('C401','1'):'+5VA', ('U401','2'):'+5VA', ('U402','5'):'+5VA',
                     ('U402','1'):'/receiver/REF_BUF', ('U402','4'):'/receiver/REF_BUF'})
+    for i in range(7,15):
+        for suffix in ('03','17'):
+            desired[f'R{i}{suffix}','1'] = f'/FG{i-7}_RETURN'
+            desired[f'R{i}{suffix}','2'] = '/driver/VMID_7V5'
+        desired[f'U{i}02','5'] = desired[f'C{i}08','1'] = '+15V'
+        desired[f'U{i}02','2'] = '-12VA'
+        desired[f'U{i}03','7'] = '+15V_FUSED'
     for pin in '13578':
         kind = 'DNC' if pin == '8' else 'NIC'
         desired['U401',pin] = f'unconnected-(U401-{kind}-Pad{pin})'
@@ -103,9 +109,13 @@ def check(path, baseline):
                 assert parts[ref].findtext('fields/field[@name="MPN"]') == item['MPN'], ref
     if baseline:
         old, pins = read(baseline)
+        if 'R444' in old:
+            assert old['R444'].findtext('value') == '47'
+            del old['R444']
+            pins = {p:n for p,n in pins.items() if p[0]!='R444'}
         legacy = 'U144' in old
         mapping = {r:rename[r] if legacy else r for r in old}
-        assert set(mapping.values()) == {r for k,r in rename.items() if not k.startswith('new-')}
+        assert set(mapping.values()) in (set(parts), set(parts)-{f'R{i}17' for i in range(7,15)}, {r for k,r in rename.items() if not k.startswith('new-')})
         expected = {(mapping[ref],pin):name for (ref,pin),name in pins.items()}
         if legacy:
             expected['D601','2'] = '/USB_DM'
@@ -127,6 +137,7 @@ def check(path, baseline):
                 assert nets[key] == ('/fpga/'+name if name in ('HOST_RX','HOST_TX') else name), (key,name,nets[key])
         values = dict(zip('R190 R191 R193 R194 R806 R807'.split(), '4.99 20 24.9 20 61.9 20'.split())) if legacy else {}
         passives = {
+            'C206':'47u / 10V X7R', 'C215':'47u / 10V X7R',
             'C203':'22u / 25V X7R', 'C212':'22u / 25V X7R',
             'C204':'100u / 10V X5R', 'C213':'100u / 10V X5R',
             'R201':'0.22', 'R205':'0.22', 'C304':'330n', 'C403':'1u',
@@ -134,13 +145,17 @@ def check(path, baseline):
             'R327':'9.09k 0.1%', 'R328':'1.10k 0.1% 0.25W',
         }
         packages = dict.fromkeys(('C203','C212','C204','C213'), 'Capacitor_SMD:C_1210_3225Metric')
+        packages.update({f'R{i}03':'Resistor_SMD:R_1206_3216Metric' for i in range(7,15)})
         packages['R328'] = 'Resistor_SMD:R_1206_3216Metric'
         passives.update({'R209':'52.3k 0.1%', 'R204':'1.50k 0.1%', 'R207':'19.6k 0.1%',
                          'U203':'TMR 6-2423WI', 'U401':'ADR4540BRZ', 'C401':'1u','C402':'1u','C404':'1u','R402':'22',
+                         **{f'R{i}01':'11.8k 0.1%' for i in range(7,15)},
+                         **{f'R{i}03':'2 0.1% 0.25W' for i in range(7,15)},
+                         **{f'R{i}10':'6.8k' for i in range(7,15)},
                          **{f'R{i}11':'1.58k 0.1%' for i in range(7,15)}})
         packages.update({**dict.fromkeys(['C401','C402','C403','C404'], 'Capacitor_SMD:C_0805_2012Metric'),
                          'R402':'Resistor_SMD:R_1206_3216Metric',
-                         'U203':'Converter_DCDC:Converter_DCDC_TRACO_TMR8-xxxxWI_THT'})
+                         'U203':'accubot:TRACO_TMR_6-2423WI_SIP'})
         for ref,c in old.items():
             result = parts[mapping[ref]]
             assert packages.get(mapping[ref], c.findtext('footprint')) == result.findtext('footprint')

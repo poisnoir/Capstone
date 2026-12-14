@@ -3859,7 +3859,7 @@
 	)
 	(wire
 		(pts
-			(xy 64.77 107.95) (xy 57.15 107.95)
+			(xy 64.77 107.95) (xy 60.96 107.95)
 		)
 		(stroke
 			(width 0)
@@ -4569,7 +4569,7 @@
 	)
 	(wire
 		(pts
-			(xy 36.83 107.95) (xy 49.53 107.95)
+			(xy 36.83 107.95) (xy 45.72 107.95)
 		)
 		(stroke
 			(width 0)
@@ -5623,28 +5623,30 @@
 		(dnp no)
 		(uuid "2519849b-56d9-4d33-bcbb-da3e84d2be7e")
 		(property "Reference" "R703"
-			(at 55.118 105.41 90)
+			(at 53.34 105.41 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.1 1.1)
 				)
-				(justify right)
+
 			)
 		)
-		(property "Value" "1.00 0.1% 0.5W"
-			(at 47.752 110.236 90)
+		(property "Value" "2 0.1% 0.25W"
+			(at 53.34 110.236 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.1 1.1)
 				)
-				(justify left)
+
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_2512_6332Metric"
+		(property "MPN" "RT1206BRD072RL" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 3.54 72.67 180)
 			(hide yes)
 			(show_name no)
@@ -5655,7 +5657,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL"
 			(at 3.54 75.21 180)
 			(show_name no)
 			(do_not_autoplace no)
@@ -5718,6 +5720,123 @@
 			)
 		)
 	)
+	(symbol
+		(lib_id "Device:R")
+		(at 53.34 100.33 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38ec6019-8bf2-4f82-bc9e-fe8db8915395")
+		(property "Reference" "R717"
+			(at 57.15 97.79 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+
+			)
+		)
+		(property "Value" "2 0.1% 0.25W"
+			(at 53.34 102.616 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+
+			)
+		)
+		(property "MPN" "RT1206BRD072RL" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 3.54 72.67 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL"
+			(at 3.54 75.21 180)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes) (effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 3.54 75.21 180)
+			(show_name no)
+			(do_not_autoplace no)
+			(hide yes) (effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3bd44c91-fbaf-4ec8-8e83-45de3647dd60")
+		)
+		(pin "2"
+			(uuid "f1c7cade-f5ea-4c70-b2be-7f481a04b575")
+		)
+		(instances
+			(project "brd-01"
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/2682e173-e728-40bf-b6a3-527d5e980723"
+					(reference "R917")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/46b38f22-7910-44af-9121-72c1ad2ff424"
+					(reference "R1017")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/47bbcc12-e489-4022-8075-61ca554fca9b"
+					(reference "R1417")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/6a21b803-b8f3-4d2b-b947-e1f44389c40e"
+					(reference "R1117")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/7679203b-10e2-4678-bd1e-658179881480"
+					(reference "R1317")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/81e82883-b637-4063-9e7c-13e876919e35"
+					(reference "R817")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/9a9adfdb-a51f-4bf8-b190-6ab2b28f2406"
+					(reference "R717")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/ec910547-f807-4116-bf37-57a4f0655038"
+					(reference "R1217")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(junction (at 45.72 107.95) (diameter 0) (color 0 0 0 0) (uuid "070d5ff1-c97d-4222-811a-314dd6c0d617"))
+	(wire (pts (xy 45.72 107.95) (xy 49.53 107.95)) (stroke (width 0)(type default))(uuid "ab67e625-9dea-4148-8332-78a7992b8552"))
+	(wire (pts (xy 45.72 107.95) (xy 45.72 100.33)) (stroke (width 0)(type default))(uuid "64b82149-1a9a-432d-b7c1-310e73564527"))
+	(wire (pts (xy 45.72 100.33) (xy 49.53 100.33)) (stroke (width 0)(type default))(uuid "ab3c142e-908f-4821-b4a7-49bd43c70831"))
+	(junction (at 60.96 107.95) (diameter 0) (color 0 0 0 0) (uuid "6ec05045-7879-4a52-bdf5-b3c4ef15e5bd"))
+	(wire (pts (xy 60.96 107.95) (xy 57.15 107.95)) (stroke (width 0)(type default))(uuid "78ef5d6d-c2ec-4e72-ac1d-ae02563f9c99"))
+	(wire (pts (xy 60.96 107.95) (xy 60.96 100.33)) (stroke (width 0)(type default))(uuid "171cd41d-ee7c-4482-82b6-fcc58c966d88"))
+	(wire (pts (xy 60.96 100.33) (xy 57.15 100.33)) (stroke (width 0)(type default))(uuid "4f46e09f-d7a4-4c51-a9c0-0a1a00e58996"))
 	(symbol
 		(lib_id "Device:C")
 		(at 276.86 90.17 0)
@@ -6174,7 +6293,9 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "MPN" "RT0603BRD076K8L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Value" "6.8k"
 			(at 219.71 116.84 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6195,7 +6316,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L"
 			(at 213.5 186.7 180)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8220,7 +8341,7 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+12VA")
+		(lib_id "power:+15V")
 		(at 236.22 107.95 0)
 		(unit 1)
 		(body_style 1)
@@ -8241,7 +8362,7 @@
 				)
 			)
 		)
-		(property "Value" "+12VA"
+		(property "Value" "+15V"
 			(at 235.966 104.394 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8577,7 +8698,9 @@
 				)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "MPN" "C1210C226M3RACTU" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Manufacturer" "KEMET" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 364.77 97.11 180)
 			(hide yes)
 			(show_name no)
@@ -8588,7 +8711,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU"
 			(at 367.31 97.11 180)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9014,7 +9137,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "10.7k 1%"
+		(property "Value" "11.8k 0.1%"
 			(at 287.02 74.93 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9025,7 +9148,9 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "MPN" "RT0603BRD0711K8L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+        (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 310.16 77.84 180)
 			(hide yes)
 			(show_name no)
@@ -9036,7 +9161,7 @@
 				)
 			)
 		)
-		(property "Datasheet" ""
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L"
 			(at 312.7 77.84 180)
 			(show_name no)
 			(do_not_autoplace no)

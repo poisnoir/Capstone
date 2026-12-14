@@ -1,6 +1,6 @@
 # BRD-01 KiCad project
 
-**150 mA RMS revision.** See the [updated electrical design and qualification limits](../../../docs/phase2/brd01_150mA.md).
+**150 mA RMS revision.** Start with the [routing handoff](routing.md). See the [updated electrical design and qualification limits](../../../docs/phase2/brd01_150mA.md).
 
 **Engineering review.** Read the [electrical findings and release holds](../../../docs/phase2/brd01_review.md) before ordering or using the board. The [annotation map](reference-map.csv) translates earlier references.
 
@@ -17,7 +17,7 @@ following release holds.
 | Page | Sheet | Captured | Open |
 |---|---|---|---|
 | 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6V23 via FL2 and the TMR 6-2423WI / LT3045-1 / LT3093 chain | Verify 200 mA raw outputs, nominal 100 mA LDO limits, clamp/release time, restart behavior and input protection; fault-bus capture at U503.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
-| 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 280 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U503.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. The loaded comparator network predicts 252.7 mA peak. Verify its tolerance and the separate buffer clamp on the bench. |
+| 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 254 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U503.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. The loaded comparator network predicts 252.7 mA peak. Verify its tolerance and the separate buffer clamp on the bench. |
 | 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR4540BRZ reference with supervised discharge, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U404/U406/U408) and two dual ADA4940-2ACPZ (U405/U407), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
 | 5 | FPGA | FTG256 ball assignments, QSPI and JTAG, shared clock, USB-UART (no Pico link, #37) | Verify timing, rail transients and [bypass placement](#artix-7-power-and-placement) on the target device. Program FT231X CBUS2 for VBUS sensing and verify USB ESD and power-off behavior. |
 | 6 | Connectors | Eight keyed FG headers, two pen panel connectors and JST harnesses, C2 (pen 1) and C4 (pen 2) as wired harness blocks, provisional JST GH header for the reference coil, plus USB-C with data and CC ESD clamps (Pico header deleted by #37) | Freeze pen and reference polarity and verify mating harnesses and shield termination. Approve USB shield bonding, enclosure fit and FG mating hardware. |
@@ -42,8 +42,7 @@ selecting the exact capacitor part numbers.
 The receiver and driver use 0603 for the small signal resistors and
 capacitors, 0805 for 1 µF, 1206 for 10 µF, and 1 mm exposed pads for
 driver probe points. Check resistor matching, capacitor dielectric and
-effective capacitance when selecting orderable parts. Driver shunts
-reserve provisional 2512 footprints pending part selection. The
+effective capacitance when selecting orderable parts. Each driver uses two parallel 2 Ω 1206 shunts. Route the two paths symmetrically and sense at their common endpoints. The
 coil-coupling capacitors use the 22 µF 1210 population. Verify biased capacitance and phase margin. C202 and
 C315 have provisional 1000 µF Panasonic parts and footprints.
 
@@ -67,9 +66,7 @@ transient response against the implemented FPGA rail loads.
 
 Capture is complete: every on-board symbol carries a value and a footprint.
 The [BOM-to-CAD ledger](bom-to-cad.md) records the part evidence and the
-release verification left on each lot. The rail authority is
-[power_tree_v2.md](../../../docs/phase2/power_tree_v2.md) (decision #31); netlist
-truth is [brd01_wiring_manifest.md](../../../docs/phase2/brd01_wiring_manifest.md).
+release verification left on each lot. The [pin register](pin-register.csv) and [electrical design](../../../docs/phase2/brd01_150mA.md) describe the present revision. Decision #31 records the earlier locked power tree.
 [power-tree.md](power-tree.md) is the SUPERSEDED v1 record, not a rail authority.
 
 | Page | Sheet | Contents |

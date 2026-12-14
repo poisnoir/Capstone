@@ -3695,7 +3695,7 @@
 		)
 		(uuid "0b0cfbef-5bd4-4dcb-9862-1ef79b791ea3")
 	)
-	(text "ADR4540 and U402 share +5VA. U409 selects discharge below 4.63 V. Verify shutdown slew."
+	(text "ADR4540 and U402 share +5VA. U409 selects GND via U410 and R402 on reset."
 		(exclude_from_sim no)
 		(at 420.116 195.326 0)
 		(effects
@@ -22159,15 +22159,7 @@
 (wire (pts (xy 214.63 78.74) (xy 208.28 78.74)) (stroke (width 0) (type default)) (uuid "58480569-a00c-4df7-8dd8-262b9dbb17de"))
 (label "REF_BUF" (at 208.28 78.74 180) (effects (font (size 1 1)) (justify right bottom)) (uuid "be3550e5-cdca-448d-84f7-d2aa4cfbe0da"))
 (wire (pts (xy 214.63 86.36) (xy 205.74 86.36)) (stroke (width 0) (type default)) (uuid "e221a580-372e-4ea8-a637-a3098012f704"))
-(symbol (lib_id "Device:R") (at 205.74 90.17 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
- (uuid "e430fda2-02d9-4dab-b05c-2a59b3005dd9") (property "Reference" "R444" (at 210.82 88.9 0)  (effects (font (size 1 1)))) (property "Value" "47" (at 210.82 91.44 0)  (effects (font (size 1 1))))
- (property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 205.74 90.17 0) (hide yes) (effects (font (size 1 1))))
-		(property "Manufacturer" "Panasonic" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Discharge path, pulse rated" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "ERJ-P08F47R0V" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
- (pin "1" (uuid "b9c1e3ff-e760-44eb-a87d-da21c77a2646"))
- (pin "2" (uuid "a0950d87-1c62-44d4-98d2-efbc01c41b1b"))
- (instances (project "brd-01" (path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/0fb3cf57-3d6d-4e45-b58e-c90ee5551265" (reference "R444") (unit 1)))))
+(wire (pts (xy 205.74 86.36) (xy 205.74 93.98)) (stroke (width 0) (type default)) (uuid "e430fda2-02d9-4dab-b05c-2a59b3005dd9"))
 (symbol (lib_id "power:GND") (at 205.74 93.98 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no)
  (uuid "02153c57-c65c-4951-b30f-d3a071cc68fa") (property "Reference" "#PWR4403" (at 205.74 87.63000000000001 0) (hide yes) (effects (font (size 1 1)))) (property "Value" "GND" (at 205.74 90.17 0) (hide yes) (effects (font (size 1 1))))
  (property "Footprint" "" (at 205.74 93.98 0) (hide yes) (effects (font (size 1 1))))

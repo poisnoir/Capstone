@@ -5,10 +5,14 @@ Checked,References,MPN,Required,Supplier,Listed units (snapshot),Product page,No
 2026-12-14,U409,TLV809EC46DBZR,1,DigiKey,1984,https://www.digikey.com/en/products/detail/texas-instruments/TLV809EC46DBZR/12352319,,Direct listing
 2026-12-14,C401 C402 C403 C404,GRM21BR71C105KA01L,4,DigiKey,118951,https://www.digikey.com/en/products/detail/murata-electronics/GRM21BR71C105KA01L/586698,,3 months
 2026-12-14,C451 C452 C453 C454,GRM188R72A104KA35D,4,DigiKey,1385098,https://www.digikey.com/en/products/detail/murata-electronics/GRM188R72A104KA35D/702826,,3 months
-2026-12-14,R444,ERJ-P08F47R0V,1,DigiKey,80,https://www.digikey.com/en/products/detail/panasonic-electronic-components/ERJ-P08F47R0V/9812997,,1 month
 2026-12-14,R209,RT0603BRE0752K3L,1,DigiKey,6038,https://www.digikey.com/en/products/detail/yageo/RT0603BRE0752K3L/22203380,,Search index
 2026-12-14,R207,RT0603BRE0719K6L,1,Mouser,1818,https://www.mouser.com/en/ProductDetail/YAGEO/RT0603BRE0719K6L?qs=gY0y7AQI9SMfovGk%2F07XHw%3D%3D,,Direct listing
 2026-12-14,R204,RT0603BRE071K5L,1,Mouser,570,https://www.mouser.com/en/ProductDetail/YAGEO/RT0603BRE071K5L?qs=gY0y7AQI9SPDTEh3MVfp2Q%3D%3D,,2 months
 2026-12-14,R711 R811 R911 R1011 R1111 R1211 R1311 R1411,RT0603BRE071K58L,8,LCSC,2200,https://www.lcsc.com/product-detail/C861733.html,C861733. Listing minimum 50.,2 months
 2026-12-14,U401,ADR4540BRZ,1,Farnell,154,https://ie.farnell.com/analog-devices/adr4540brz/volt-ref-4-096v-nsoic-40-to-125deg/dp/4031116,Farnell IE. DigiKey backorder. Verify Canadian delivery.,5 months
 2026-12-14,R402,ERJ-P08F22R0V,1,Mouser,24174,https://www.mouser.com/en/c/passive-components/resistors/film-resistors/?resistance=22+Ohms&voltage+rating=500+V,Pulse rated 1206,2 weeks
+2026-12-14,R710 R810 R910 R1010 R1110 R1210 R1310 R1410,RT0603BRD076K8L,8,DigiKey,8953,https://www.digikey.com/en/products/detail/yageo/RT0603BRD076K8L/1072634,6.8 kΩ 0.1% 0603,Indexed listing
+2026-12-14,R701 R801 R901 R1001 R1101 R1201 R1301 R1401,RT0603BRD0711K8L,8,DigiKey,22166,https://www.digikey.com/en/products/detail/yageo/RT0603BRD0711K8L/5138958,11.8k 0.1%,Indexed 1–3 months
+2026-12-14,R703 R803 R903 R1003 R1103 R1203 R1303 R1403 R717 R817 R917 R1017 R1117 R1217 R1317 R1417,RT1206BRD072RL,16,DigiKey,794,https://www.digikey.com/en/products/detail/yageo/RT1206BRD072RL/17020542,2 0.1% 0.25W,Indexed 1–3 months
+2026-12-14,C701 C801 C901 C1001 C1101 C1201 C1301 C1401,C1210C226M3RACTU,8,DigiKey,38082,https://www.digikey.com/en/products/detail/kemet/C1210C226M3RACTU/3317484,22u / 25V X7R,Indexed 1–3 months
+2026-12-14,C206 C215,C1210C476M8RACTU,2,DigiKey,48014,https://www.digikey.com/en/products/detail/kemet/C1210C476M8RACTU/5327674,47 µF 10 V X7R on 5 V outputs,Indexed 3 months
