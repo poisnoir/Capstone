@@ -24,6 +24,7 @@ Manifest version: 1 · updated 2026-11-24
 | REF-14 | `docs/reference/*.pdf` | Variable by document revision | docs/phase2/brd01_review.md; docs/phase2/power_tree_v2.md | Use docs/reference/brd01-sources.csv for manufacturer links and local filenames. Blank filenames identify pending downloads. — https://www.ti.com/lit/ds/symlink/tpsm63604.pdf | no |
 | REF-15 | `docs/reference/Antialiacing_filters_slyt626.pdf` | 0.6 MB | docs/handoff/report-5-3-adc-antialiasing-plan.md; Phase 2 report §5.3 (course anti-aliasing reference) | Texas Instruments literature number SLYT626; also distributed as course material — https://www.ti.com/lit/an/slyt626/slyt626.pdf | no |
 | REF-16 | `docs/reference/ina163.pdf` | 0.5 MB | docs/handoff/report-5-3-adc-antialiasing-plan.md; hardware/brd-01/ receiver gain stage (U104, U106, U107) | Texas Instruments, part number INA163 — https://www.ti.com/lit/ds/symlink/ina163.pdf | no |
+| REF-17 | `reference-cache/Anser-RevC.zip` | 12676 bytes | simulations/brd01_qualification.py | Follow the download link in the OSF file record — https://api.osf.io/v2/files/5823194c594d90004d6dabfd/ | no |
 
 ## Acquisition details
 
@@ -200,6 +201,18 @@ Manifest version: 1 · updated 2026-11-24
 - **Publish:** False
 - **SHA-256:** `not pinned`
 - **Regenerate:** download from TI; keep the filename
+
+### REF-17 — Anser Rev C emitter winding plots from REF-06
+
+- **File:** `reference-cache/Anser-RevC.zip`
+- **Size:** 12676 bytes
+- **Needed for:** simulations/brd01_qualification.py
+- **How to obtain:** Follow the download link in the OSF file record
+- **URL:** https://api.osf.io/v2/files/5823194c594d90004d6dabfd/
+- **Local path:** `<local>/CAPSTONE/reference-cache/Anser-RevC.zip`
+- **Publish:** False
+- **SHA-256:** `3f31de32ceb03cd8888a0f66cf14c6844c175d9fc00e3a9d8ea786c779d3dc0d`
+- **Regenerate:** Copy Transmitter Coil PCB Gerber.zip from the REF-06 Emitter Coil CAD Gerbers directory.
 
 ## Regenerating the thesis extracts
 

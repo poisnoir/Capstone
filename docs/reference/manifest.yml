@@ -248,3 +248,17 @@ entries:
     publish: false
     sha256: "not pinned"
     regenerate: "download from TI; keep the filename"
+
+  - id: REF-17
+    file: "reference-cache/Anser-RevC.zip"
+    title: "Anser Rev C emitter winding plots from REF-06"
+    size: "12676 bytes"
+    needed_for:
+      - "simulations/brd01_qualification.py"
+    obtain:
+      method: "Follow the download link in the OSF file record"
+      url: "https://api.osf.io/v2/files/5823194c594d90004d6dabfd/"
+      local: "<local>/CAPSTONE/reference-cache/Anser-RevC.zip"
+    publish: false
+    sha256: "3f31de32ceb03cd8888a0f66cf14c6844c175d9fc00e3a9d8ea786c779d3dc0d"
+    regenerate: "Copy Transmitter Coil PCB Gerber.zip from the REF-06 Emitter Coil CAD Gerbers directory."
