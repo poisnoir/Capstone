@@ -6,6 +6,18 @@ net-centric (net → pins), `docs/phase2/brd01_component_reference.md` is compon
 answers **why this value and who says so**. It covers every resistor and
 capacitor in the netlist exactly once.
 
+> **Power-entry update, 2026-12-14:** Q760/D760/R770 (later Q201/D202/R202) were
+> removed from the power sheet. L201.4 connects directly to C201 and L203,
+> keeping F201, L201, C201, L203, C202, D201 and F202. There is **no
+> reverse-polarity protection**; prototype use is restricted to the designated
+> verified center-positive ME60A1503F01 adapter, with no substitutions and
+> polarity verified before energizing. Fuse and TVS remain independent; reverse
+> polarity is not validated and transient qualification is not unconditional.
+> The R770 gate-bias and C770 filter entries below are retained as historical evidence,
+> not live work orders; current design is
+> [brd01_150mA.md](brd01_150mA.md) and
+> [routing.md](../../hardware/brd-01/kicad/routing.md).
+
 **What `UNDOCUMENTED` means here.** It means **no recorded justification was
 found** in the repo or in a datasheet section the repo names. It does **not**
 mean the value is wrong. Several of these are certainly correct engineering
@@ -200,7 +212,7 @@ because they participate in a named setting function.
 | FG input series protection (100 Ω) | R101, R102, R540, R541, R560, R561 (6) | Series resistance with the Schottky clamps; SS:252-253 and BOM:520 require the protection capacitance to fit the 73 pF coil budget. Value stated, not derived. | SS:249-253; BOM:520 |
 | DAC command / sense AC coupling (1 µF, 100 nF) | C620/C621 … C690/C691 (16) | SS:161-168 requires the DAC command to be AC-coupled; the sense path is AC-coupled to the difference amp. Values are captured only. **UNDOCUMENTED** (§5). | SS:146-168; netlist |
 | Rearm switch pulls and debounce | R750 10 kΩ, R751 10 kΩ, R712 4.7 kΩ (3, cited); R752 1 kΩ + C755 100 nF (2, undocumented) | BOM:242-246: the 10 kΩ rearm pull-up gives ≈330 µA when pressed (`15 V / 10 kΩ ≈ 330 µA` at the switch node). R752/C755 debounce has no time-constant statement. | BOM:240-246; CR:289-295 |
-| Reverse-polarity gate bias | R770 10 kΩ (1) with C770 1 µF/50 V (1, undocumented) | BOM:424: `(15 V − 12 V)/10 kΩ ≈ 0.3 mA` into the 12 V zener, specified at 50 µA. C770 has no recorded rationale. | BOM:414-424 |
+| **HISTORICAL / SUPERSEDED 2026-12-14** — reverse-polarity gate bias | R770 10 kΩ (1, removed) with C770 1 µF/50 V (1, now C201, undocumented) | BOM:424: `(15 V − 12 V)/10 kΩ ≈ 0.3 mA` into the 12 V zener, specified at 50 µA. The Q760/D760/R770 stage is removed (no reverse-polarity protection). | BOM:414-424 |
 | Chassis bleed (1 MΩ ∥ 1 nF/50 V X7R) | R185, C191 (2) | Bond `/connectors/CHASSIS` to GND through a 1 MΩ ∥ 1 nF RC; the intent is recorded in commit `d56e973` ("bond CHASSIS to GND through 1M // 1nF RC bleed") and CR:208, but no value derivation or decision document exists. | commit `d56e973`; CR:208; `docs/phase2/brd01_wiring_manifest.md:1242` |
 
 ---
@@ -222,7 +234,7 @@ measurement or decision below would settle it.
 | R622, R632, R642, R652, R662, R672, R682, R692 (8) | 10 MΩ | Wide feedback around each error amp | Driver owner: state the loop topology (integrator/lead) and the intended pole/zero; the 330 kΩ/150 pF lead pair is documented, the 10 MΩ path is not. |
 | C620, C621, C630, C631, C640, C641, C650, C651, C660, C661, C670, C671, C680, C681, C690, C691 (16) | 1 µF (command), 100 nF (sense) | DAC command and current-sense AC coupling per channel | Driver owner: state the intended high-pass corner for the 20–34 kHz tones and the DC-block requirement; derive C from that corner or record the bench measurement. |
 | **HISTORICAL / SUPERSEDED by #37 — removed with the arm link; reasoning retained, no part to justify or measure.** R752, C755 (2, deleted) | 1 kΩ, 100 nF | SW750 rearm switch debounce / Schmitt input (former part) | Rearm owner: state the required debounce time (`τ = R·C` = 100 µs as captured) and switch bounce limit, or measure bounce on the assembled board. |
-| C770 (1) | 1 µF / 50 V | Reverse-polarity zener/MOSFET gate node bypass | Power owner: state the transient-immunity requirement or take a gate-waveform measurement during input reversal and inrush. |
+| **HISTORICAL / SUPERSEDED 2026-12-14** — C770 (now C201, 1) | 1 µF / 50 V | Input filter capacitor from the former MOSFET source to GND. C201 keeps this filter role | Old work order superseded; current C201/L203 filter role and transient qualification remain under the 150 mA design record. |
 
 **Counts by category:** AD7768 internal bypass 5; DAC REF bypass 1; LT
 current-limit/SET 4; driver loop/compensation 24; driver signal coupling 16;

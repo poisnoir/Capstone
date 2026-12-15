@@ -4,6 +4,8 @@
 
 > **150 mA RMS revision, 2026-12-14.** The [current electrical design](brd01_150mA.md) supersedes earlier midpoint, SET, bypass, filter and operating-point values below. Critical changes remain proposals.
 
+> **Power-entry update, 2026-12-14.** Q201, D202 and R202 are removed; see [Input protection and adapter restriction](brd01_150mA.md#power-entry-simplification-2026-12-14) and the [routing handoff](../../hardware/brd-01/kicad/routing.md).
+
 **Engineering draft. Hold fabrication and unrestricted power-up.** Use the [pin register](../../hardware/brd-01/kicad/pin-register.csv) for connectivity. The [annotation map](../../hardware/brd-01/kicad/reference-map.csv) translates the original numbers in the power and analog reviews, earlier reports and interface contract. The hundreds portion identifies the KiCad hierarchy page, including pages 7–14 for the eight instances of the same driver channel. PDF print order can differ.
 
 ## What changed
@@ -21,7 +23,7 @@
 
 **Grounds and battery.** Use one continuous GND net on the reference planes. Route high-current switching loops away from the receiver and keep CHASSIS distinct. U203 ties input return and output common together. It supplies bipolar rails without system isolation or any medical isolation claim. Check ripple at the amplifier and in the sampled spectrum. Keep the pen passive. A battery on the board would still need bipolar conversion and would share return paths through the ADC and USB. Compare alternatives on measured in-band noise, run time, startup and cost before changing the agreed architecture.
 
-**TVS and reverse polarity.** Keep Q201 and the present downstream D201 location for evaluation. Moving this unidirectional TVS across L201 pins 1 and 2 would conduct through the fuse on reversed input. Its 20 V minimum breakdown already exceeds U203's 16.5 V absolute maximum. Resolve input protection and transient limits before fitting U203. The power review includes a test sequence and the original Q760 and L1 references.
+**TVS and reverse polarity.** The prototype omits Q201, D202 and R202 and uses the designated center-positive adapter. D201 remains across the filtered 15 V rail. Its 39.3 V clamp rating for the specified short test pulse exceeds the LMH6321’s 36 V absolute supply limit. Verify the actual rail waveform and fuse coordination before release. The current TMR 6-2423WI has a 9–36 V operating input range. The older 16.5 V input limit in the power audit refers to the previous converter. [Current protection assessment](brd01_qualification.md#4-protection-and-converter--nominal-ratings-supported-fault-response-open) · [TRACO converter datasheet](https://www.tracopower.com/products/tmr6wi.pdf)
 
 **Capture and demodulation.** The eight fields share the receiver in frequency. Each 512-sample block at 256 kSPS spans 2 ms. FPGA Goertzel processing extracts the eight tone components directly from those time samples. Spatial position comes from fitting the measured components to the field model afterward. See [SC-03 and SC-08](../../contract/system_contract.md).
 

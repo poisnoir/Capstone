@@ -34,9 +34,14 @@ shells/pin 1; **it has no connection to `GND` on any sheet** — see §7.
 
 ## 2. Power inputs (context, not FPGA signals)
 
-The 15 V path is `J1` → `F1` (Schurter 0031.8201 holder with 3.15 A time-delay cartridge — a
-recorded 5 % deviation from the 3.00 A spec) → `L1` common-mode choke → `Q760` reverse-polarity
-PMOS → `L760` + `C770` filter → `+15V_FUSED`, with `D1` SMBJ18A TVS and `C30` reservoir to GND.
+The 15 V path is `J201` → `F201` (Schurter 0031.8201 holder with 3.15 A time-delay cartridge — a
+recorded 5 % deviation from the 3.00 A spec) → `L201` common-mode choke → direct `L201.4` connection
+to `C201` and `L203` input → `+15V_FUSED`, with `D201` SMBJ18A TVS and `C202` reservoir to GND.
+**Updated 2026-12-14:** Q201/D202/R202 (formerly Q760/D760/R770) are removed; there is no
+reverse-polarity protection. Prototype use is restricted to the designated verified center-positive
+ME60A1503F01 adapter with no substitutions, and polarity must be verified before energizing. F201 and
+D201 remain independent fuse and TVS elements; reverse polarity is not validated and transient
+qualification is not unconditional. Historical Q760/D760/R770 netlist evidence is retained in older snapshots.
 `+15V_FUSED` feeds the `+6V` pre-regulator `U147` TPSM63604, the isolated
 `U5` MGJ2D151515SC (±15 V) and the eight LMH6321 coil loops **directly** — the
 field rail is unswitched. The arm latch, `PICO_STOP_N` and the Pico connector were deleted with the arm link (#37). There is no K1/K2 relay, no `SW750` and no panel E-stop on BRD-01.
@@ -50,7 +55,7 @@ field rail is unswitched. The arm latch, `PICO_STOP_N` and the Pico connector we
 | `+5V_EXC` | `U149` TPS7A4701 from `+6V` | DAC80508 VDD, 8× LTC1563-2 |
 | `+5VA` | `U146` TPS7A4701 from `+6V` via FL2 | AD7768-4 AVDD, ADA4940-2, analog front ends |
 | `+15V`/`−15V` | `U5` MGJ2 from `+15V_FUSED` | `U6` LT3045-1 → `+12VA`, `U2` LT3093 → `−12VA` (op-amps, INA163, ADR434) |
-| `+15V_FUSED` | J1 → F1 → L1 → Q760 → L760 | unswitched: eight LMH6321 coil drivers, driver bias, `U147` → +6V (→ U146/U149), `U5` MGJ2 |
+| `+15V_FUSED` | J201 → F201 → L201 → C201/L203 | unswitched: eight LMH6321 coil drivers, driver bias, `U147` → +6V (→ U146/U149), `U5` MGJ2 |
 | `GND` | one net everywhere | all returns, including U4 VCCBATT |
 
 `U5`'s COM and −VIN are tied to `GND`, so the isolated module does **not** create a separate
@@ -251,7 +256,7 @@ flowchart LR
   PC -->|JTAG TCK/TMS/TDI/TDO| JTAG["J140 JTAG"]
   JTAG --> FPGA
   FPGA <-->|QSPI_CS / D0-D3 / CCLK| FLASH["U141 W25Q64"]
-  PWR["J1 15 V + F1 + L1 + Q760"] -->|+15V_FUSED| BUCK["U147 +6V"]
+  PWR["J201 15 V + F201 + L201 + C201/L203"] -->|+15V_FUSED| BUCK["U147 +6V"]
   FPGA -->|BUCK_SYNC| BUCK
   PWR -->|DRIVER_FAULT_N| FPGA
   PWR -->|+15V_FUSED| DRV

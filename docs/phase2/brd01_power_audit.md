@@ -4,6 +4,8 @@
 
 > **150 mA RMS revision, 2026-12-14.** The [current electrical design](brd01_150mA.md) supersedes earlier midpoint, SET, bypass, filter and operating-point values below. Critical changes remain proposals.
 
+> **Input-protection update, 2026-12-14.** The original Q760/D760/R770 (later Q201/D202/R202) were removed from the power sheet. L201.4 connects directly to C201 and the L203 input, keeping F201, L201, C201, L203, C202, D201 and F202. There is **no reverse-polarity protection**; prototype use is restricted to the designated verified center-positive ME60A1503F01 adapter, with no substitutions and polarity verified before energizing. Fuse and TVS remain independent; reverse polarity is not validated and transient qualification is not unconditional. The Q760/D760/R770 analysis below is retained as historical evidence only; current input-protection notes are in [brd01_150mA.md](brd01_150mA.md) and [routing.md](../../hardware/brd-01/kicad/routing.md).
+
 [Translate the original identifiers to the current schematic](../../hardware/brd-01/kicad/reference-map.csv).
 
 References below use the **original annotation** of the power sheet, before the drawing cleanup. Net names and pin numbers identify the same functions after renumbering. [Decision 31](../../contract/decisions_log.md) and the [power ICD](../../contract/icd/power.md) retain the adapter, regulator types, nominal rails and sequence. Calculations screen design margins. **Hold fabrication release pending the input surge, startup and analog load tests below.**

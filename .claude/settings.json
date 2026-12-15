@@ -1,0 +1,5 @@
+{
+  "enabledPlugins": {
+    "google-drive-markdown@anthropic-plugin-directory": true
+  }
+}

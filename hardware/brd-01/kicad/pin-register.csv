@@ -99,7 +99,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,C1409,100n,2,,passive,GND,,
 /driver/CH7/,C1410,100n,1,,passive,+3.3V,,
 /driver/CH7/,C1410,100n,2,,passive,GND,,
-/power/,C201,1u / 50V,1,,passive,Net-(D202-K),,
+/power/,C201,1u / 50V,1,,passive,Net-(C201-Pad1),,
 /power/,C201,1u / 50V,2,,passive,GND,,
 /power/,C202,EEUFR1V102,1,,passive,+15V_FUSED,,
 /power/,C202,EEUFR1V102,2,,passive,GND,,
@@ -513,8 +513,6 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,C910,100n,2,,passive,GND,,
 /power/,D201,SMBJ18A,1,K_1,passive,+15V_FUSED,https://www.st.com/resource/en/datasheet/smbj18a.pdf,Electrical characteristics p. 3
 /power/,D201,SMBJ18A,2,A_2,passive,GND,https://www.st.com/resource/en/datasheet/smbj18a.pdf,Electrical characteristics p. 3
-/power/,D202,BZX38450-C12X,1,K_1,passive,Net-(D202-K),https://assets.nexperia.com/documents/data-sheet/BZX38450_SER.pdf,Manufacturer drawing and ratings
-/power/,D202,BZX38450-C12X,2,A_2,passive,Net-(D202-A),https://assets.nexperia.com/documents/data-sheet/BZX38450_SER.pdf,Manufacturer drawing and ratings
 /receiver/,D401,"BAS70H,115",1,K_1,passive,+5VA,https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
 /receiver/,D401,"BAS70H,115",2,A_2,passive,/receiver/ADC_REF,https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
 /receiver/,D402,"BAS70H,115",1,K_1,passive,+12VA,https://assets.nexperia.com/documents/data-sheet/BAS70H.pdf,Manufacturer drawing and ratings
@@ -547,14 +545,14 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /connectors/,D602,TPD2EUSB30DRTR,1,D+_1,passive,/connectors/USB_CC1,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf,Manufacturer drawing and ratings
 /connectors/,D602,TPD2EUSB30DRTR,2,D-_2,passive,/connectors/USB_CC2,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf,Manufacturer drawing and ratings
 /connectors/,D602,TPD2EUSB30DRTR,3,GND_3,passive,GND,https://www.ti.com/lit/ds/symlink/tpd2eusb30.pdf,Manufacturer drawing and ratings
-/power/,F201,0031.8201,1,,passive,Net-(F201-Pad1),https://www.schurter.com/en/datasheet/typ_ogn.pdf,Manufacturer drawing and ratings
-/power/,F201,0031.8201,2,,passive,Net-(F201-Pad2),https://www.schurter.com/en/datasheet/typ_ogn.pdf,Manufacturer drawing and ratings
+/power/,F201,Fuse Holder 3.15A,1,,passive,Net-(F201-Pad1),https://www.schurter.com/en/datasheet/typ_ogn.pdf,Manufacturer drawing and ratings
+/power/,F201,Fuse Holder 3.15A,2,,passive,Net-(F201-Pad2),https://www.schurter.com/en/datasheet/typ_ogn.pdf,Manufacturer drawing and ratings
 /power/,F202,T1.6A,1,,passive,+15V_FUSED,https://www.bourns.com/docs/product-datasheets/sf-1206sa-w.pdf,TMR 6WI recommended input fuse
 /power/,F202,T1.6A,2,,passive,Net-(U203-+VIN),https://www.bourns.com/docs/product-datasheets/sf-1206sa-w.pdf,TMR 6WI recommended input fuse
-/power/,J201,PJ-079BH,1,,passive,Net-(F201-Pad1),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
-/power/,J201,PJ-079BH,2,,passive,Net-(J201-Pad2),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
-/power/,J201,PJ-079BH,3,,passive+no_connect,unconnected-(J201-Pad3),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
-/power/,J201,PJ-079BH,SH,Shield_SH,passive+no_connect,unconnected-(J201-Shield-PadSH),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
+/power/,J201,Barrel Connector,1,,passive,Net-(F201-Pad1),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
+/power/,J201,Barrel Connector,2,,passive,Net-(J201-Pad2),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
+/power/,J201,Barrel Connector,3,,passive+no_connect,unconnected-(J201-Pad3),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
+/power/,J201,Barrel Connector,SH,Shield_SH,passive+no_connect,unconnected-(J201-Shield-PadSH),https://www.sameskydevices.com/product/resource/pj-079bh.pdf,Manufacturer drawing and ratings
 /fpga/,J501,87831-1420,1,NC_1,no_connect,unconnected-(J501-NC-Pad1),https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/878/87831/878311420_sd.pdf,Manufacturer drawing and ratings
 /fpga/,J501,87831-1420,10,TDI_10,passive,/fpga/JTAG_TDI,https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/878/87831/878311420_sd.pdf,Manufacturer drawing and ratings
 /fpga/,J501,87831-1420,11,GND_11,passive,GND,https://www.molex.com/content/dam/molex/molex-dot-com/products/automated/en-us/salesdrawingpdf/878/87831/878311420_sd.pdf,Manufacturer drawing and ratings
@@ -620,13 +618,13 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /connectors/,J615,B2B-PH-K-S,2,Pin_2_2,passive,/PEN2_N,https://www.jst-mfg.com/product/pdf/eng/ePH.pdf,Manufacturer drawing and ratings
 /connectors/,J616,BM02B-GHS-TBT,1,Pin_1_1,passive,/REF_COIL_P,https://www.jst-mfg.com/product/pdf/eng/eGH.pdf,Manufacturer drawing and ratings
 /connectors/,J616,BM02B-GHS-TBT,2,Pin_2_2,passive,/REF_COIL_N,https://www.jst-mfg.com/product/pdf/eng/eGH.pdf,Manufacturer drawing and ratings
-/power/,L201,7448225007,1,1_1,passive,Net-(F201-Pad2),https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
-/power/,L201,7448225007,2,2_2,passive,Net-(J201-Pad2),https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
-/power/,L201,7448225007,3,3_3,passive,GND,https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
-/power/,L201,7448225007,4,4_4,passive,/power/CMC_POS,https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
+/power/,L201,common mode choke,1,1_1,passive,Net-(F201-Pad2),https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
+/power/,L201,common mode choke,2,2_2,passive,Net-(J201-Pad2),https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
+/power/,L201,common mode choke,3,3_3,passive,GND,https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
+/power/,L201,common mode choke,4,4_4,passive,Net-(C201-Pad1),https://www.we-online.com/components/products/datasheet/7448225007.pdf,Manufacturer drawing and ratings
 /power/,L202,XFL4020-102MEC 1u,1,1_1,passive,+6V23,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L202,XFL4020-102MEC 1u,2,2_2,passive,Net-(U201-EN),https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
-/power/,L203,7447714047,1,1_1,passive,Net-(D202-K),https://www.we-online.com/components/products/datasheet/7447714047.pdf,Manufacturer drawing and ratings
+/power/,L203,7447714047,1,1_1,passive,Net-(C201-Pad1),https://www.we-online.com/components/products/datasheet/7447714047.pdf,Manufacturer drawing and ratings
 /power/,L203,7447714047,2,2_2,passive,+15V_FUSED,https://www.we-online.com/components/products/datasheet/7447714047.pdf,Manufacturer drawing and ratings
 /power/,L204,XFL4020-102MEC 1u,1,1_1,passive,+6V23,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L204,XFL4020-102MEC 1u,2,2_2,passive,Net-(U204-EN),https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
@@ -636,9 +634,6 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,L206,XFL4020-222MEC,2,2_2,passive,+1V8_FPGA,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L207,XFL4020-222MEC,1,1_1,passive,Net-(L207-Pad1),https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
 /power/,L207,XFL4020-222MEC,2,2_2,passive,+3.3V,https://www.coilcraft.com/pdfs/xfl4020.pdf,Manufacturer drawing and ratings
-/power/,Q201,DMP6023LE-13,1,G_1,input,Net-(D202-A),https://www.diodes.com/datasheet/download/DMP6023LE.pdf,Manufacturer drawing and ratings
-/power/,Q201,DMP6023LE-13,2,D_2,passive,/power/CMC_POS,https://www.diodes.com/datasheet/download/DMP6023LE.pdf,Manufacturer drawing and ratings
-/power/,Q201,DMP6023LE-13,3,S_3,passive,Net-(D202-K),https://www.diodes.com/datasheet/download/DMP6023LE.pdf,Manufacturer drawing and ratings
 /driver/CH3/,R1001,11.8k 0.1%,1,,passive,+15V_FUSED,https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH3/,R1001,11.8k 0.1%,2,,passive,Net-(U1003-CL),https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L,
 /driver/CH3/,R1002,42.7k 0.1%,1,,passive,/driver/DAC3,,
@@ -811,8 +806,6 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,R1417,2 0.1% 0.25W,2,,passive,/driver/VMID_7V5,https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL,
 /power/,R201,0.22,1,,passive,Net-(U201-EN),,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
 /power/,R201,0.22,2,,passive,Net-(C204-Pad1),,"Table 4-1, IN bypass and section 7.2 https://www.ti.com/lit/ds/symlink/tps7a47.pdf"
-/power/,R202,10k,1,,passive,Net-(D202-A),,
-/power/,R202,10k,2,,passive,GND,,
 /power/,R203,120k 0.1%,1,,passive,Net-(U202-SET),,SET current and output voltage https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf
 /power/,R203,120k 0.1%,2,,passive,GND,,SET current and output voltage https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf
 /power/,R204,1.50k 0.1%,1,,passive,Net-(U202-ILIM),,"LT3045-1 programmable limit, 100 mA"
@@ -1226,7 +1219,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,TP701,TestPoint,1,1_1,passive,/driver/FAULT0,,
 /driver/CH1/,TP801,TestPoint,1,1_1,passive,/driver/FAULT1,,
 /driver/CH2/,TP901,TestPoint,1,1_1,passive,/driver/CH2/FAULT_OUT,,
-/driver/CH3/,U1001,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH3/,U1001,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH3/,U1001,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH3/,U1001,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U1001-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH3/,U1001,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -1247,11 +1240,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,U1002,OPA192IDBVR,3,IN+_3,input,Net-(U1002-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH3/,U1002,OPA192IDBVR,4,IN-_4,input,Net-(U1002-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH3/,U1002,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH3/,U1003,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1003-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH3/,U1003,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U1003-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,2,CL_2,input,Net-(U1003-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1003-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH3/,U1003,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH3/,U1003,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH3/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH3/,U1003,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U1003-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1261,7 +1254,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH3/,U1004,TLV3201AIDBVR,3,IN+_3,input,/driver/TRIP_REF,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH3/,U1004,TLV3201AIDBVR,4,IN-_4,input,Net-(U1004-IN-),https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH3/,U1004,TLV3201AIDBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
-/driver/CH4/,U1101,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH4/,U1101,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH4/,U1101,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH4/,U1101,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U1101-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH4/,U1101,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -1282,11 +1275,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,U1102,OPA192IDBVR,3,IN+_3,input,Net-(U1102-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH4/,U1102,OPA192IDBVR,4,IN-_4,input,Net-(U1102-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH4/,U1102,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH4/,U1103,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1103-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH4/,U1103,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U1103-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,2,CL_2,input,Net-(U1103-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1103-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH4/,U1103,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH4/,U1103,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH4/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH4/,U1103,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U1103-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1296,7 +1289,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH4/,U1104,TLV3201AIDBVR,3,IN+_3,input,/driver/TRIP_REF,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH4/,U1104,TLV3201AIDBVR,4,IN-_4,input,Net-(U1104-IN-),https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH4/,U1104,TLV3201AIDBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
-/driver/CH5/,U1201,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH5/,U1201,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH5/,U1201,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH5/,U1201,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U1201-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH5/,U1201,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -1317,11 +1310,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,U1202,OPA192IDBVR,3,IN+_3,input,Net-(U1202-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH5/,U1202,OPA192IDBVR,4,IN-_4,input,Net-(U1202-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH5/,U1202,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH5/,U1203,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1203-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH5/,U1203,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U1203-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,2,CL_2,input,Net-(U1203-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1203-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH5/,U1203,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH5/,U1203,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH5/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH5/,U1203,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U1203-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1331,7 +1324,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH5/,U1204,TLV3201AIDBVR,3,IN+_3,input,/driver/TRIP_REF,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH5/,U1204,TLV3201AIDBVR,4,IN-_4,input,Net-(U1204-IN-),https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH5/,U1204,TLV3201AIDBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
-/driver/CH6/,U1301,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH6/,U1301,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH6/,U1301,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH6/,U1301,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U1301-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH6/,U1301,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -1352,11 +1345,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,U1302,OPA192IDBVR,3,IN+_3,input,Net-(U1302-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH6/,U1302,OPA192IDBVR,4,IN-_4,input,Net-(U1302-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH6/,U1302,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH6/,U1303,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1303-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH6/,U1303,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U1303-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,2,CL_2,input,Net-(U1303-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1303-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH6/,U1303,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH6/,U1303,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH6/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH6/,U1303,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U1303-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1366,7 +1359,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH6/,U1304,TLV3201AIDBVR,3,IN+_3,input,/driver/TRIP_REF,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH6/,U1304,TLV3201AIDBVR,4,IN-_4,input,Net-(U1304-IN-),https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH6/,U1304,TLV3201AIDBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
-/driver/CH7/,U1401,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH7/,U1401,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH7/,U1401,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH7/,U1401,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U1401-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH7/,U1401,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -1387,11 +1380,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH7/,U1402,OPA192IDBVR,3,IN+_3,input,Net-(U1402-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH7/,U1402,OPA192IDBVR,4,IN-_4,input,Net-(U1402-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH7/,U1402,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH7/,U1403,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U1403-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH7/,U1403,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U1403-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,2,CL_2,input,Net-(U1403-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,3,VIN_3,input,Net-(U1403-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH7/,U1403,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH7/,U1403,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH7/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH7/,U1403,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U1403-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -1477,19 +1470,19 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,U205,LT3093EMSE#TRPBF,8,SET_8,passive,Net-(U205-SET),https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf,"Pin functions p. 15, ILIM p. 25"
 /power/,U205,LT3093EMSE#TRPBF,9,GND_9,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/lt3093.pdf,"Pin functions p. 15, ILIM p. 25"
 /power/,U206,TPS62130ARGTR,1,SW_1,output,Net-(L207-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,10,VIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,11,VIN_11,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,12,VIN_12,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,10,AVIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,11,PVIN_11,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,12,PVIN_12,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,13,EN_13,input,/power/PG_1V8,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,14,VOS_14,input,+3.3V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,15,GND_15,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,16,GND_16,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,17,GND_17,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,15,PGND_15,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,16,PGND_16,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,17,EP/GND_17,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,2,SW_2,passive,Net-(L207-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,3,SW_3,passive,Net-(L207-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,4,PG_4,open_collector+no_connect,unconnected-(U206-PG-Pad4),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,5,FB_5,input,Net-(U206-FB),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U206,TPS62130ARGTR,6,GND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U206,TPS62130ARGTR,6,AGND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,7,FSW_7,input,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,8,DEF_8,input,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U206,TPS62130ARGTR,9,SS/TR_9,input,Net-(U206-SS/TR),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
@@ -1504,55 +1497,55 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /power/,U207,TPSM63604RDLR,17,PGND_17,power_in,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,18,PGND_18,passive,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,19,PGND_19,passive,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
-/power/,U207,TPSM63604RDLR,2,SW_2,passive+no_connect,unconnected-(U207-SW-Pad2),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
+/power/,U207,TPSM63604RDLR,2,SW_2,output+no_connect,unconnected-(U207-SW-Pad2),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,20,PGND_20,passive,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,3,CBOOT_3,passive+no_connect,unconnected-(U207-CBOOT-Pad3),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,4,RBOOT_4,passive+no_connect,unconnected-(U207-RBOOT-Pad4),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,5,VLDOIN_5,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,6,AGND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
-/power/,U207,TPSM63604RDLR,7,VCC_7,passive+no_connect,unconnected-(U207-VCC-Pad7),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
+/power/,U207,TPSM63604RDLR,7,VCC_7,power_out+no_connect,unconnected-(U207-VCC-Pad7),https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,8,VOUT1_8,power_out,+6V23,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U207,TPSM63604RDLR,9,VOUT2_9,passive,+6V23,https://www.ti.com/lit/ds/symlink/tpsm63604.pdf,Section 8.3.7 and Fig. 8-1
 /power/,U208,TPS62130ARGTR,1,SW_1,output,Net-(L205-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,10,VIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,11,VIN_11,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,12,VIN_12,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,10,AVIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,11,PVIN_11,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,12,PVIN_12,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,13,EN_13,input,/power/PG_6V,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,14,VOS_14,input,+1V0_FPGA,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,15,GND_15,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,16,GND_16,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,17,GND_17,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,15,PGND_15,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,16,PGND_16,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,17,EP/GND_17,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,2,SW_2,passive,Net-(L205-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,3,SW_3,passive,Net-(L205-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,4,PG_4,open_collector,/power/PG_1V0,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,5,FB_5,input,Net-(U208-FB),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U208,TPS62130ARGTR,6,GND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U208,TPS62130ARGTR,6,AGND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,7,FSW_7,input,/power/PG_1V0,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,8,DEF_8,input,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U208,TPS62130ARGTR,9,SS/TR_9,input,Net-(U208-SS/TR),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,1,SW_1,output,Net-(L206-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,10,VIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,11,VIN_11,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,12,VIN_12,passive,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,10,AVIN_10,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,11,PVIN_11,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,12,PVIN_12,power_in,+6V23,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,13,EN_13,input,/power/PG_1V0,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,14,VOS_14,input,+1V8_FPGA,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,15,GND_15,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,16,GND_16,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,17,GND_17,passive,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,15,PGND_15,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,16,PGND_16,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,17,EP/GND_17,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,2,SW_2,passive,Net-(L206-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,3,SW_3,passive,Net-(L206-Pad1),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,4,PG_4,open_collector,/power/PG_1V8,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,5,FB_5,input,Net-(U209-FB),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/power/,U209,TPS62130ARGTR,6,GND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
+/power/,U209,TPS62130ARGTR,6,AGND_6,power_in,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,7,FSW_7,input,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,8,DEF_8,input,GND,https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
 /power/,U209,TPS62130ARGTR,9,SS/TR_9,input,Net-(U209-SS/TR),https://www.ti.com/lit/ds/symlink/tps62130a.pdf,"Sections 8.3 and 9.2, Table 9-2"
-/driver/,U301,SN74LVC2G07DBVR,1,,input,/driver/FAULT0,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U301,SN74LVC2G07DBVR,1,1A_1,input,/driver/FAULT0,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U301,SN74LVC2G07DBVR,2,GND_2,power_in,GND,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U301,SN74LVC2G07DBVR,3,,input,/driver/FAULT1,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U301,SN74LVC2G07DBVR,4,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U301,SN74LVC2G07DBVR,3,2A_3,input,/driver/FAULT1,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U301,SN74LVC2G07DBVR,4,2Y_4,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U301,SN74LVC2G07DBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U301,SN74LVC2G07DBVR,6,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U301,SN74LVC2G07DBVR,6,1Y_6,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U302,OPA2192IDR,1,OUTA_1,output,/driver/I_SENSE0,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U302,OPA2192IDR,2,INA-_2,input,/driver/SENSE_N0,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U302,OPA2192IDR,3,INA+_3,input,Net-(U302A-INA+),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
@@ -1578,12 +1571,12 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/,U303,DAC80508MRTET,7,VDD_7,power_in,+5V_EXC,https://www.ti.com/lit/ds/symlink/dac80508.pdf,Pin functions and application circuit
 /driver/,U303,DAC80508MRTET,8,OUT4_8,output,/driver/DAC4,https://www.ti.com/lit/ds/symlink/dac80508.pdf,Pin functions and application circuit
 /driver/,U303,DAC80508MRTET,9,OUT5_9,output,/driver/DAC5,https://www.ti.com/lit/ds/symlink/dac80508.pdf,Pin functions and application circuit
-/driver/,U304,SN74LVC2G07DBVR,1,,input,/driver/CH2/FAULT_OUT,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U304,SN74LVC2G07DBVR,1,1A_1,input,/driver/CH2/FAULT_OUT,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U304,SN74LVC2G07DBVR,2,GND_2,power_in,GND,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U304,SN74LVC2G07DBVR,3,,input,/driver/FAULT3,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U304,SN74LVC2G07DBVR,4,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U304,SN74LVC2G07DBVR,3,2A_3,input,/driver/FAULT3,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U304,SN74LVC2G07DBVR,4,2Y_4,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U304,SN74LVC2G07DBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U304,SN74LVC2G07DBVR,6,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U304,SN74LVC2G07DBVR,6,1Y_6,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U305,OPA192IDBVR,1,OUT_1,output,/CURRENT_SUM,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/,U305,OPA192IDBVR,2,V-_2,power_in,-12VA,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/,U305,OPA192IDBVR,3,IN+_3,input,GND,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
@@ -1602,12 +1595,12 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/,U307,OPA192IDBVR,3,IN+_3,input,Net-(U307-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/,U307,OPA192IDBVR,4,IN-_4,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/,U307,OPA192IDBVR,5,V+_5,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/,U308,SN74LVC2G07DBVR,1,,input,/driver/FAULT4,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U308,SN74LVC2G07DBVR,1,1A_1,input,/driver/FAULT4,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U308,SN74LVC2G07DBVR,2,GND_2,power_in,GND,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U308,SN74LVC2G07DBVR,3,,input,/driver/FAULT5,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U308,SN74LVC2G07DBVR,4,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U308,SN74LVC2G07DBVR,3,2A_3,input,/driver/FAULT5,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U308,SN74LVC2G07DBVR,4,2Y_4,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U308,SN74LVC2G07DBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U308,SN74LVC2G07DBVR,6,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U308,SN74LVC2G07DBVR,6,1Y_6,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U309,OPA2192IDR,1,OUTA_1,output,/driver/I_SENSE4,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U309,OPA2192IDR,2,INA-_2,input,Net-(U309A-INA-),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U309,OPA2192IDR,3,INA+_3,input,Net-(U309A-INA+),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
@@ -1616,12 +1609,12 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/,U309,OPA2192IDR,6,INB-_6,input,Net-(U309B-INB-),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U309,OPA2192IDR,7,OUTB_7,output,/driver/I_SENSE5,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U309,OPA2192IDR,8,V+_8,power_in,+12VA,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
-/driver/,U310,SN74LVC2G07DBVR,1,,input,/driver/FAULT6,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U310,SN74LVC2G07DBVR,1,1A_1,input,/driver/FAULT6,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U310,SN74LVC2G07DBVR,2,GND_2,power_in,GND,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U310,SN74LVC2G07DBVR,3,,input,/driver/FAULT7,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U310,SN74LVC2G07DBVR,4,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U310,SN74LVC2G07DBVR,3,2A_3,input,/driver/FAULT7,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U310,SN74LVC2G07DBVR,4,2Y_4,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U310,SN74LVC2G07DBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
-/driver/,U310,SN74LVC2G07DBVR,6,,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
+/driver/,U310,SN74LVC2G07DBVR,6,1Y_6,open_collector,/DRIVER_FAULT_N,https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf,Pin functions and application circuit
 /driver/,U311,OPA2192IDR,1,OUTA_1,output,/driver/I_SENSE6,https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U311,OPA2192IDR,2,INA-_2,input,Net-(U311A-INA-),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
 /driver/,U311,OPA2192IDR,3,INA+_3,input,Net-(U311A-INA+),https://www.ti.com/lit/ds/symlink/opa2192.pdf,Pin functions and application circuit
@@ -1672,9 +1665,9 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,U403,AD7768-4BSTZ-RL7,33,DGND_33,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,34,DREGCAP_34,power_out,/receiver/DREGCAP,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,35,IOVDD_35,power_in,+3.3V,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
-/receiver/,U403,AD7768-4BSTZ-RL7,36,SYNC_IN_36,input,/ADC_SYNC_IN,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
+/receiver/,U403,AD7768-4BSTZ-RL7,36,~{SYNC_IN}_36,input,/ADC_SYNC_IN,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,37,~{START}_37,input,/ADC_START_N,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
-/receiver/,U403,AD7768-4BSTZ-RL7,38,SYNC_OUT_38,output,/ADC_SYNC_OUT,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
+/receiver/,U403,AD7768-4BSTZ-RL7,38,~{SYNC_OUT}_38,output,/ADC_SYNC_OUT,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,39,AVSS_39,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,4,AVDD1A_4,power_in,+5VA,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,40,AVSS_40,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
@@ -1695,7 +1688,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /receiver/,U403,AD7768-4BSTZ-RL7,54,AVSS_54,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,55,DGND_55,power_in,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,56,FORMAT0_56,input,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
-/receiver/,U403,AD7768-4BSTZ-RL7,57,PIN/SPI_57,input,+3.3V,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
+/receiver/,U403,AD7768-4BSTZ-RL7,57,~{PIN}/SPI_57,input,+3.3V,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,58,CLK_SEL_58,input,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,59,VCM_59,output,/receiver/ADC_VCM,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
 /receiver/,U403,AD7768-4BSTZ-RL7,6,REF1+_6,input,/receiver/ADC_REF,https://www.analog.com/media/en/technical-documentation/data-sheets/ad7768-ad7768-4.pdf,Tables 3 and 10
@@ -2093,7 +2086,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /fpga/,U503,XC7A35T-1FTG256C,T7,IO_L21P_T3_DQS_14_T7,bidirectional+no_connect,unconnected-(U503A-IO_L21P_T3_DQS_14-PadT7),https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content,"DS181 Table 2 and UG483 Tables 2-2, 2-5"
 /fpga/,U503,XC7A35T-1FTG256C,T8,IO_L21N_T3_DQS_A06_D22_14_T8,bidirectional+no_connect,unconnected-(U503A-IO_L21N_T3_DQS_A06_D22_14-PadT8),https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content,"DS181 Table 2 and UG483 Tables 2-2, 2-5"
 /fpga/,U503,XC7A35T-1FTG256C,T9,IO_L22P_T3_A05_D21_14_T9,bidirectional+no_connect,unconnected-(U503A-IO_L22P_T3_A05_D21_14-PadT9),https://docs.amd.com/api/khub/documents/iAkxxTOk96ANLJqYf2hgrQ/content,"DS181 Table 2 and UG483 Tables 2-2, 2-5"
-/driver/CH0/,U701,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH0/,U701,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH0/,U701,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH0/,U701,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U701-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH0/,U701,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -2114,11 +2107,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,U702,OPA192IDBVR,3,IN+_3,input,Net-(U702-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH0/,U702,OPA192IDBVR,4,IN-_4,input,Net-(U702-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH0/,U702,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH0/,U703,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U703-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH0/,U703,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U703-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,2,CL_2,input,Net-(U703-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,3,VIN_3,input,Net-(U703-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH0/,U703,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH0/,U703,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,6,VOUT_6,output,/driver/BUF0,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH0/,U703,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U703-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -2128,7 +2121,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH0/,U704,TLV3201AIDBVR,3,IN+_3,input,/driver/TRIP_REF,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH0/,U704,TLV3201AIDBVR,4,IN-_4,input,Net-(U704-IN-),https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH0/,U704,TLV3201AIDBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
-/driver/CH1/,U801,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH1/,U801,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH1/,U801,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH1/,U801,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U801-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH1/,U801,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -2149,11 +2142,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,U802,OPA192IDBVR,3,IN+_3,input,Net-(U802-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH1/,U802,OPA192IDBVR,4,IN-_4,input,Net-(U802-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH1/,U802,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH1/,U803,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U803-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH1/,U803,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U803-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,2,CL_2,input,Net-(U803-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,3,VIN_3,input,Net-(U803-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH1/,U803,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH1/,U803,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH1/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH1/,U803,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U803-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
@@ -2163,7 +2156,7 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH1/,U804,TLV3201AIDBVR,3,IN+_3,input,/driver/TRIP_REF,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH1/,U804,TLV3201AIDBVR,4,IN-_4,input,Net-(U804-IN-),https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
 /driver/CH1/,U804,TLV3201AIDBVR,5,VCC_5,power_in,+3.3V,https://www.ti.com/lit/ds/symlink/tlv3201.pdf,Pin functions and application circuit
-/driver/CH2/,U901,LTC1563-2IGN#PBF,1,LP_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
+/driver/CH2/,U901,LTC1563-2IGN#PBF,1,~{LP}_1,input,+5V_EXC,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH2/,U901,LTC1563-2IGN#PBF,10,NC_10,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH2/,U901,LTC1563-2IGN#PBF,11,SB_11,passive,Net-(U901-SB),https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
 /driver/CH2/,U901,LTC1563-2IGN#PBF,12,NC_12,passive,GND,https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf,Pin functions and application circuit
@@ -2184,11 +2177,11 @@ Sheet,Reference,Value,Pin,Function,Type,Net,Datasheet,Design reference
 /driver/CH2/,U902,OPA192IDBVR,3,IN+_3,input,Net-(U902-IN+),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH2/,U902,OPA192IDBVR,4,IN-_4,input,Net-(U902-IN-),https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
 /driver/CH2/,U902,OPA192IDBVR,5,V+_5,power_in,+15V,https://www.ti.com/lit/ds/symlink/opa192.pdf,Pin functions and application circuit
-/driver/CH2/,U903,LMH6321MR/NOPB,1,EF_1,open_collector+no_connect,unconnected-(U903-EF-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH2/,U903,LMH6321MR/NOPB,1,~{EF}_1,open_collector+no_connect,unconnected-(U903-~{EF}-Pad1),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,2,CL_2,input,Net-(U903-CL),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,3,VIN_3,input,Net-(U903-VIN),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,4,V-_4,power_in,GND,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
-/driver/CH2/,U903,LMH6321MR/NOPB,5,BIAS_REF_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
+/driver/CH2/,U903,LMH6321MR/NOPB,5,GND_5,input,/driver/BUFFER_VMID,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,6,VOUT_6,output,/driver/CH2/BUF_OUT,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,7,V+_7,power_in,+15V_FUSED,https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit
 /driver/CH2/,U903,LMH6321MR/NOPB,8,NC_8,no_connect,unconnected-(U903-NC-Pad8),https://www.ti.com/lit/ds/symlink/lmh6321.pdf,Pin functions and application circuit

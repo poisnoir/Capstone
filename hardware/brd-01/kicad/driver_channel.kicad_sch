@@ -3524,6 +3524,12 @@
 		(uuid "03b07486-3db9-4795-b810-02d5dca61fba")
 	)
 	(junction
+		(at 45.72 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "070d5ff1-c97d-4222-811a-314dd6c0d617")
+	)
+	(junction
 		(at 143.51 111.76)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3576,6 +3582,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "6e626f16-01fc-4a65-aafa-54d94fb35cbc")
+	)
+	(junction
+		(at 60.96 107.95)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6ec05045-7879-4a52-bdf5-b3c4ef15e5bd")
 	)
 	(junction
 		(at 143.51 121.92)
@@ -3816,6 +3828,16 @@
 			(type default)
 		)
 		(uuid "143a8acc-70a8-4019-bcc9-e5811e84a0be")
+	)
+	(wire
+		(pts
+			(xy 60.96 107.95) (xy 60.96 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "171cd41d-ee7c-4482-82b6-fcc58c966d88")
 	)
 	(wire
 		(pts
@@ -4089,6 +4111,16 @@
 	)
 	(wire
 		(pts
+			(xy 60.96 100.33) (xy 57.15 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4f46e09f-d7a4-4c51-a9c0-0a1a00e58996")
+	)
+	(wire
+		(pts
 			(xy 153.67 114.3) (xy 153.67 116.84)
 		)
 		(stroke
@@ -4179,6 +4211,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 107.95) (xy 45.72 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "64b82149-1a9a-432d-b7c1-310e73564527")
+	)
+	(wire
+		(pts
 			(xy 311.15 85.09) (xy 311.15 90.17)
 		)
 		(stroke
@@ -4236,6 +4278,16 @@
 			(type default)
 		)
 		(uuid "7894025f-e1bb-4bcc-ac5c-c1d657dc10dc")
+	)
+	(wire
+		(pts
+			(xy 60.96 107.95) (xy 57.15 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78ef5d6d-c2ec-4e72-ac1d-ae02563f9c99")
 	)
 	(wire
 		(pts
@@ -4489,6 +4541,16 @@
 	)
 	(wire
 		(pts
+			(xy 45.72 100.33) (xy 49.53 100.33)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab3c142e-908f-4821-b4a7-49bd43c70831")
+	)
+	(wire
+		(pts
 			(xy 143.51 119.38) (xy 143.51 121.92)
 		)
 		(stroke
@@ -4496,6 +4558,16 @@
 			(type default)
 		)
 		(uuid "ab434ff3-ce63-4666-91a7-393bdf0d4aa4")
+	)
+	(wire
+		(pts
+			(xy 45.72 107.95) (xy 49.53 107.95)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ab67e625-9dea-4148-8332-78a7992b8552")
 	)
 	(wire
 		(pts
@@ -5211,9 +5283,10 @@
 		)
 		(property "Datasheet" ""
 			(at 256.51 13.86 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5221,9 +5294,10 @@
 		)
 		(property "Description" ""
 			(at 256.51 13.86 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5421,9 +5495,10 @@
 		)
 		(property "Datasheet" ""
 			(at 212.62 137.02 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5431,9 +5506,10 @@
 		)
 		(property "Description" ""
 			(at 212.62 137.02 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5526,9 +5602,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/lmh6321.pdf"
 			(at 343.18 83.59 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5536,17 +5613,48 @@
 		)
 		(property "Description" ""
 			(at 343.18 83.59 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 332.74 83.82 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 332.74 83.82 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "LMH6321MR/NOPB" (at 332.74 83.82 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 332.74 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 332.74 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "LMH6321MR/NOPB"
+			(at 332.74 83.82 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "1f56699a-df95-423a-a8c5-ad0490ab038e")
 		)
@@ -5630,7 +5738,6 @@
 				(font
 					(size 1.1 1.1)
 				)
-
 			)
 		)
 		(property "Value" "2 0.1% 0.25W"
@@ -5641,12 +5748,9 @@
 				(font
 					(size 1.1 1.1)
 				)
-
 			)
 		)
-		(property "MPN" "RT1206BRD072RL" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
 			(at 3.54 72.67 180)
 			(hide yes)
 			(show_name no)
@@ -5659,9 +5763,10 @@
 		)
 		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL"
 			(at 3.54 75.21 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5669,11 +5774,34 @@
 		)
 		(property "Description" ""
 			(at 3.54 75.21 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT1206BRD072RL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
 				)
 			)
 		)
@@ -5721,123 +5849,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 53.34 100.33 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "38ec6019-8bf2-4f82-bc9e-fe8db8915395")
-		(property "Reference" "R717"
-			(at 57.15 97.79 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-
-			)
-		)
-		(property "Value" "2 0.1% 0.25W"
-			(at 53.34 102.616 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-
-			)
-		)
-		(property "MPN" "RT1206BRD072RL" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 3.54 72.67 180)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.1 1.1)
-				)
-			)
-		)
-		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL"
-			(at 3.54 75.21 180)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes) (effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 3.54 75.21 180)
-			(show_name no)
-			(do_not_autoplace no)
-			(hide yes) (effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "3bd44c91-fbaf-4ec8-8e83-45de3647dd60")
-		)
-		(pin "2"
-			(uuid "f1c7cade-f5ea-4c70-b2be-7f481a04b575")
-		)
-		(instances
-			(project "brd-01"
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/2682e173-e728-40bf-b6a3-527d5e980723"
-					(reference "R917")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/46b38f22-7910-44af-9121-72c1ad2ff424"
-					(reference "R1017")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/47bbcc12-e489-4022-8075-61ca554fca9b"
-					(reference "R1417")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/6a21b803-b8f3-4d2b-b947-e1f44389c40e"
-					(reference "R1117")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/7679203b-10e2-4678-bd1e-658179881480"
-					(reference "R1317")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/81e82883-b637-4063-9e7c-13e876919e35"
-					(reference "R817")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/9a9adfdb-a51f-4bf8-b190-6ab2b28f2406"
-					(reference "R717")
-					(unit 1)
-				)
-				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/ec910547-f807-4116-bf37-57a4f0655038"
-					(reference "R1217")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(junction (at 45.72 107.95) (diameter 0) (color 0 0 0 0) (uuid "070d5ff1-c97d-4222-811a-314dd6c0d617"))
-	(wire (pts (xy 45.72 107.95) (xy 49.53 107.95)) (stroke (width 0)(type default))(uuid "ab67e625-9dea-4148-8332-78a7992b8552"))
-	(wire (pts (xy 45.72 107.95) (xy 45.72 100.33)) (stroke (width 0)(type default))(uuid "64b82149-1a9a-432d-b7c1-310e73564527"))
-	(wire (pts (xy 45.72 100.33) (xy 49.53 100.33)) (stroke (width 0)(type default))(uuid "ab3c142e-908f-4821-b4a7-49bd43c70831"))
-	(junction (at 60.96 107.95) (diameter 0) (color 0 0 0 0) (uuid "6ec05045-7879-4a52-bdf5-b3c4ef15e5bd"))
-	(wire (pts (xy 60.96 107.95) (xy 57.15 107.95)) (stroke (width 0)(type default))(uuid "78ef5d6d-c2ec-4e72-ac1d-ae02563f9c99"))
-	(wire (pts (xy 60.96 107.95) (xy 60.96 100.33)) (stroke (width 0)(type default))(uuid "171cd41d-ee7c-4482-82b6-fcc58c966d88"))
-	(wire (pts (xy 60.96 100.33) (xy 57.15 100.33)) (stroke (width 0)(type default))(uuid "4f46e09f-d7a4-4c51-a9c0-0a1a00e58996"))
-	(symbol
 		(lib_id "Device:C")
 		(at 276.86 90.17 0)
 		(unit 1)
@@ -5881,9 +5892,10 @@
 		)
 		(property "Datasheet" ""
 			(at 248.89 119.02 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5891,9 +5903,10 @@
 		)
 		(property "Description" ""
 			(at 248.89 119.02 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -5937,6 +5950,135 @@
 				)
 				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/ec910547-f807-4116-bf37-57a4f0655038"
 					(reference "C1203")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 53.34 100.33 270)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "38ec6019-8bf2-4f82-bc9e-fe8db8915395")
+		(property "Reference" "R717"
+			(at 57.15 97.79 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Value" "2 0.1% 0.25W"
+			(at 53.34 102.616 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 3.54 72.67 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.1 1.1)
+				)
+			)
+		)
+		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT1206BRD072RL"
+			(at 3.54 75.21 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 3.54 75.21 180)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT1206BRD072RL"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3bd44c91-fbaf-4ec8-8e83-45de3647dd60")
+		)
+		(pin "2"
+			(uuid "f1c7cade-f5ea-4c70-b2be-7f481a04b575")
+		)
+		(instances
+			(project "brd-01"
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/2682e173-e728-40bf-b6a3-527d5e980723"
+					(reference "R917")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/46b38f22-7910-44af-9121-72c1ad2ff424"
+					(reference "R1017")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/47bbcc12-e489-4022-8075-61ca554fca9b"
+					(reference "R1417")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/6a21b803-b8f3-4d2b-b947-e1f44389c40e"
+					(reference "R1117")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/7679203b-10e2-4678-bd1e-658179881480"
+					(reference "R1317")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/81e82883-b637-4063-9e7c-13e876919e35"
+					(reference "R817")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/9a9adfdb-a51f-4bf8-b190-6ab2b28f2406"
+					(reference "R717")
+					(unit 1)
+				)
+				(path "/bcf11a9e-584a-4da7-9f85-9c74b718d606/963d0b44-04aa-4871-9468-a88682a422be/ec910547-f807-4116-bf37-57a4f0655038"
+					(reference "R1217")
 					(unit 1)
 				)
 			)
@@ -6091,9 +6233,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 260.32 115.34 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6101,17 +6244,48 @@
 		)
 		(property "Description" ""
 			(at 260.32 115.34 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 256.54 115.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 256.54 115.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA192IDBVR" (at 256.54 115.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 256.54 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 256.54 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA192IDBVR"
+			(at 256.54 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "f49a1233-433e-44d7-9692-1fc9f54a4873")
 		)
@@ -6293,9 +6467,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD076K8L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Value" "6.8k"
+		(property "Value" "6.8k"
 			(at 219.71 116.84 270)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6318,9 +6490,10 @@
 		)
 		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD076K8L"
 			(at 213.5 186.7 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6328,11 +6501,34 @@
 		)
 		(property "Description" ""
 			(at 213.5 186.7 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD076K8L"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
 				)
 			)
 		)
@@ -6528,9 +6724,10 @@
 		)
 		(property "Datasheet" ""
 			(at 171.59 250.96 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6538,9 +6735,10 @@
 		)
 		(property "Description" ""
 			(at 171.59 250.96 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6633,9 +6831,10 @@
 		)
 		(property "Datasheet" ""
 			(at 202.07 224.31 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6643,9 +6842,10 @@
 		)
 		(property "Description" ""
 			(at 202.07 224.31 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6738,9 +6938,10 @@
 		)
 		(property "Datasheet" ""
 			(at 274.29 44.85 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6748,9 +6949,10 @@
 		)
 		(property "Description" ""
 			(at 274.29 44.85 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6845,9 +7047,10 @@
 		)
 		(property "Datasheet" ""
 			(at 313.09 60.82 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -6855,9 +7058,10 @@
 		)
 		(property "Description" ""
 			(at 313.09 60.82 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7055,9 +7259,10 @@
 		)
 		(property "Datasheet" ""
 			(at 61.35 207.16 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7065,9 +7270,10 @@
 		)
 		(property "Description" ""
 			(at 61.35 207.16 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7171,9 +7377,10 @@
 		)
 		(property "Datasheet" ""
 			(at 191.77 92.85 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7181,17 +7388,48 @@
 		)
 		(property "Description" ""
 			(at 191.77 92.85 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "150 mA RMS command attenuation with 10k input" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "RT0603BRE071K58L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "150 mA RMS command attenuation with 10k input"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRE071K58L"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "b6124e5b-8b81-4019-9db5-0c0c1ea76b36")
 		)
@@ -7279,9 +7517,10 @@
 		)
 		(property "Datasheet" ""
 			(at 76.59 183.75 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7289,9 +7528,10 @@
 		)
 		(property "Description" ""
 			(at 76.59 183.75 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7712,9 +7952,10 @@
 		)
 		(property "Datasheet" ""
 			(at 63.89 118.48 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7722,9 +7963,10 @@
 		)
 		(property "Description" ""
 			(at 63.89 118.48 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7817,9 +8059,10 @@
 		)
 		(property "Datasheet" ""
 			(at 251.48 184.01 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7827,9 +8070,10 @@
 		)
 		(property "Description" ""
 			(at 251.48 184.01 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7922,9 +8166,10 @@
 		)
 		(property "Datasheet" ""
 			(at -559.4 151.21 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7932,9 +8177,10 @@
 		)
 		(property "Description" ""
 			(at -559.4 151.21 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8129,9 +8375,10 @@
 		)
 		(property "Datasheet" ""
 			(at 202.07 209.31 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8139,9 +8386,10 @@
 		)
 		(property "Description" ""
 			(at 202.07 209.31 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8234,9 +8482,10 @@
 		)
 		(property "Datasheet" "https://www.analog.com/media/en/technical-documentation/data-sheets/156323fa.pdf"
 			(at 72.78 103.91 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8244,17 +8493,48 @@
 		)
 		(property "Description" ""
 			(at 72.78 103.91 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "Analog Devices" (at 129.54 118.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 129.54 118.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "LTC1563-2IGN#PBF" (at 129.54 118.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "Analog Devices"
+			(at 129.54 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 129.54 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "LTC1563-2IGN#PBF"
+			(at 129.54 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "87f10f29-1096-4a75-91ad-fd0418238f29")
 		)
@@ -8489,9 +8769,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/tlv3201.pdf"
 			(at -526.38 51.84 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8499,17 +8780,48 @@
 		)
 		(property "Description" ""
 			(at -526.38 51.84 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 334.01 208.28 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 334.01 208.28 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "TLV3201AIDBVR" (at 334.01 208.28 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 334.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 334.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "TLV3201AIDBVR"
+			(at 334.01 208.28 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "d0c559bd-3bda-4046-b563-77e75edf361b")
 		)
@@ -8606,9 +8918,10 @@
 		)
 		(property "Datasheet" ""
 			(at 89.29 119.24 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8616,9 +8929,10 @@
 		)
 		(property "Description" ""
 			(at 89.29 119.24 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8698,9 +9012,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C226M3RACTU" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Manufacturer" "KEMET" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
+		(property "Footprint" "Capacitor_SMD:C_1210_3225Metric"
 			(at 364.77 97.11 180)
 			(hide yes)
 			(show_name no)
@@ -8713,9 +9025,10 @@
 		)
 		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/C1210C226M3RACTU"
 			(at 367.31 97.11 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8723,11 +9036,34 @@
 		)
 		(property "Description" ""
 			(at 367.31 97.11 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C1210C226M3RACTU"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Manufacturer" "KEMET"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
 				)
 			)
 		)
@@ -8818,9 +9154,10 @@
 		)
 		(property "Datasheet" ""
 			(at 20.71 139.78 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8828,9 +9165,10 @@
 		)
 		(property "Description" ""
 			(at 20.71 139.78 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8935,9 +9273,10 @@
 		)
 		(property "Datasheet" ""
 			(at 61.84 129.15 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8945,9 +9284,10 @@
 		)
 		(property "Description" ""
 			(at 61.84 129.15 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9054,9 +9394,10 @@
 		)
 		(property "Datasheet" ""
 			(at 270.72 213.24 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9064,9 +9405,10 @@
 		)
 		(property "Description" ""
 			(at 270.72 213.24 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9148,9 +9490,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "RT0603BRD0711K8L" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Manufacturer" "YAGEO" (at 0 0 0) (hide yes) (effects (font (size 1 1))))
-        (property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
 			(at 310.16 77.84 180)
 			(hide yes)
 			(show_name no)
@@ -9163,9 +9503,10 @@
 		)
 		(property "Datasheet" "https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711K8L"
 			(at 312.7 77.84 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9173,11 +9514,34 @@
 		)
 		(property "Description" ""
 			(at 312.7 77.84 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RT0603BRD0711K8L"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Manufacturer" "YAGEO"
+			(at 0 0 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
 				)
 			)
 		)
@@ -9373,9 +9737,10 @@
 		)
 		(property "Datasheet" ""
 			(at 301.66 70.22 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9383,9 +9748,10 @@
 		)
 		(property "Description" ""
 			(at 301.66 70.22 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9478,9 +9844,10 @@
 		)
 		(property "Datasheet" ""
 			(at 195.72 156.45 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9488,9 +9855,10 @@
 		)
 		(property "Description" ""
 			(at 195.72 156.45 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9583,9 +9951,10 @@
 		)
 		(property "Datasheet" ""
 			(at 177.94 117.88 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9593,9 +9962,10 @@
 		)
 		(property "Description" ""
 			(at 177.94 117.88 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9689,9 +10059,10 @@
 		)
 		(property "Datasheet" ""
 			(at 177.41 172.08 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9699,9 +10070,10 @@
 		)
 		(property "Description" ""
 			(at 177.41 172.08 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9910,9 +10282,10 @@
 		)
 		(property "Datasheet" ""
 			(at 225.9 113.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9920,9 +10293,10 @@
 		)
 		(property "Description" ""
 			(at 225.9 113.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)

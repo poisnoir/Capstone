@@ -23,6 +23,17 @@
 > generated passive-description lists is stale snapshot history, not a
 > live wiring claim.
 
+> **Power-entry update, 2026-12-14:** Q760/D760/R770 (later Q201/D202/R202) were
+> removed from the power sheet. L201.4 connects directly to C201 and the L203
+> input; F201, L201, C201, L203, C202, D201 and F202 remain. There is **no
+> reverse-polarity protection**; prototype use is restricted to the designated
+> verified center-positive ME60A1503F01 adapter, with no substitutions and
+> polarity verified before energizing. Fuse and TVS remain independent; reverse
+> polarity is not validated and transient qualification is not unconditional.
+> The Q760/D760/R770 rows below are stale snapshot history, not live wiring;
+> see [brd01_150mA.md](brd01_150mA.md) and
+> [routing.md](../../hardware/brd-01/kicad/routing.md).
+
 This is the **component-centric** reference for BRD-01. Its companion,
 `brd01_wiring_manifest.md` (and `brd01_wiring_manifest.csv`), is **net-centric**:
 net → pins. This document starts at a component and follows each pin to the other

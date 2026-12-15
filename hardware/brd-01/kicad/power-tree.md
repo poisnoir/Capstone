@@ -11,6 +11,16 @@
 > The rail table and diagrams below are kept only as a point-in-time record.
 > The v2 tree is now LOCKED as decision #31 (2026-11-25); nothing in this
 > historical page is a current power proposal.
+>
+> **Input-protection update, 2026-12-14:** Q760/D760/R770 (later Q201/D202/R202)
+> were removed from the power sheet. L201.4 connects directly to C201 and L203,
+> keeping F201, L201, C201, L203, C202, D201 and F202. There is **no
+> reverse-polarity protection**; prototype use is restricted to the designated
+> verified center-positive ME60A1503F01 adapter, with no substitutions and
+> polarity checked before energizing. Fuse and TVS remain independent; reverse
+> polarity is not validated and transient qualification is not unconditional.
+> See the [150 mA design record](../../../docs/phase2/brd01_150mA.md) and
+> [routing handoff](routing.md) for the current design.
 
 This is the **as-captured** state of the KiCad schematic. It was generated from the
 netlist of `brd-01.kicad_sch` (KiCad 10.0.8) on 2026-11-24, at commit `4da4e95`.

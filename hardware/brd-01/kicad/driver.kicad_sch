@@ -3641,8 +3641,16 @@
 		)
 	)
 	(text "8 channels    150 mA RMS per coil    212 mA peak\nVMID_7V5    R328 1.10k above / R327 9.09k below    All sense stages populated"
-        (exclude_from_sim no) (at 40 58 0) (effects (font (size 1.4 1.4)) (justify left))
-        (uuid "9da16cfd-2371-4538-80bb-47b136a2d943"))
+		(exclude_from_sim no)
+		(at 40 58 0)
+		(effects
+			(font
+				(size 1.4 1.4)
+			)
+			(justify left)
+		)
+		(uuid "9da16cfd-2371-4538-80bb-47b136a2d943")
+	)
 	(text "Driver\n"
 		(exclude_from_sim no)
 		(at 53.34 46.482 0)
@@ -5177,6 +5185,16 @@
 	)
 	(wire
 		(pts
+			(xy 762 127) (xy 762 129.54)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7afec37a-a3d3-4e4d-a55a-34b17f4fee2d")
+	)
+	(wire
+		(pts
 			(xy 562.61 154.94) (xy 562.61 153.67)
 		)
 		(stroke
@@ -6565,6 +6583,16 @@
 		)
 		(uuid "07f8fa39-f725-4a72-a3a9-c8070c4497e1")
 	)
+	(label "FG0_OUT"
+		(at 744.22 167.64 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "08a5d4df-23a2-4332-b87d-b39549c5973a")
+	)
 	(label "VMID_7V5"
 		(at 218.44 266.7 180)
 		(effects
@@ -6584,6 +6612,36 @@
 			(justify left bottom)
 		)
 		(uuid "0d9bcee6-b9f5-4770-8c27-5751e8eff7ce")
+	)
+	(label "DAC_SCLK"
+		(at 107.95 217.17 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "0f3686b8-9456-4be9-b31b-b7dcb539c3a4")
+	)
+	(label "FG0_RETURN"
+		(at 518.16 73.66 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "114f75dd-fa08-4fd1-9982-fb52c9fbc503")
+	)
+	(label "CURRENT_SUM"
+		(at 654.05 210.82 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "14e5ce27-e99e-4782-bbc6-c2b421470665")
 	)
 	(label "TRIP_REF"
 		(at 218.44 481.33 180)
@@ -6625,6 +6683,16 @@
 		)
 		(uuid "1926303f-5687-493e-a302-ad89d1ad8889")
 	)
+	(label "FG0_RETURN"
+		(at 744.22 182.88 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "192c5853-e8f2-4d8b-a5e7-e8fd32c0a886")
+	)
 	(label "BUFFER_VMID"
 		(at 218.44 386.08 180)
 		(effects
@@ -6655,6 +6723,26 @@
 		)
 		(uuid "1ffde535-e5ae-4c21-acec-3cba09294123")
 	)
+	(label "DAC_SDI"
+		(at 106.68 219.71 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "20ff0e08-95d3-4e4e-bea2-5c7bb4b04ba8")
+	)
+	(label "FG3_RETURN"
+		(at 520.7 269.24 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "21703967-ff74-4795-8b4c-172f7ad8d906")
+	)
 	(label "SUM_NODE"
 		(at 735.33 210.82 180)
 		(effects
@@ -6674,6 +6762,16 @@
 			(justify right bottom)
 		)
 		(uuid "255e8e5e-0250-4bb0-955a-afc8e6fefe26")
+	)
+	(label "FG7_RETURN"
+		(at 514.35 523.24 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "2b8fdbca-2658-4126-a70c-aa3652727546")
 	)
 	(label "DAC5"
 		(at 133.35 224.79 0)
@@ -6695,6 +6793,26 @@
 		)
 		(uuid "2c75b18f-9670-44a5-bd96-5a86d70da819")
 	)
+	(label "DAC_CS"
+		(at 106.68 214.63 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "2cea6a37-d51a-4b80-8c7a-541685ab9e4c")
+	)
+	(label "FG6_RETURN"
+		(at 308.61 455.93 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "31b2033f-5356-48a0-889b-869952cd99b1")
+	)
 	(label "VMID_7V5"
 		(at 571.5 259.08 0)
 		(effects
@@ -6704,6 +6822,16 @@
 			(justify left bottom)
 		)
 		(uuid "330baa1a-071b-4c96-a5cc-8bc50f6083db")
+	)
+	(label "DAC_SDO"
+		(at 110.49 148.59 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "33854366-5dc1-493f-9afa-8bedf817b509")
 	)
 	(label "I_SENSE4"
 		(at 572.77 346.71 0)
@@ -6765,6 +6893,16 @@
 		)
 		(uuid "3de03f01-17f5-48d5-b9d0-ef64d553a1ba")
 	)
+	(label "DRIVER_FAULT_N"
+		(at 383.54 340.36 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "3ec460f3-09a1-42eb-9c53-9746e460d4be")
+	)
 	(label "I_SENSE1"
 		(at 218.44 154.94 180)
 		(effects
@@ -6794,6 +6932,16 @@
 			(justify right bottom)
 		)
 		(uuid "46e2c82e-07ad-4faa-bbea-d00aa7e1f524")
+	)
+	(label "DRIVER_FAULT_N"
+		(at 384.81 149.86 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "46e781ad-1839-416e-a834-f566666cd327")
 	)
 	(label "FAULT0"
 		(at 356.87 86.36 180)
@@ -6854,6 +7002,16 @@
 			(justify right bottom)
 		)
 		(uuid "562f17e8-96e4-439a-9177-c83156587741")
+	)
+	(label "DRIVER_FAULT_N"
+		(at 384.81 403.86 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "5a9e57f3-9405-48ea-945d-6c87585e9dfa")
 	)
 	(label "DAC_REF"
 		(at 40.64 212.09 180)
@@ -7005,6 +7163,16 @@
 		)
 		(uuid "81e66851-9d0c-41ad-8f27-8a2c0f09790a")
 	)
+	(label "FG4_RETURN"
+		(at 308.61 328.93 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "82f5283b-1d0b-4d54-b464-ac3087abe6c5")
+	)
 	(label "TRIP_REF"
 		(at 218.44 227.33 180)
 		(effects
@@ -7075,6 +7243,16 @@
 		)
 		(uuid "93fcd68c-dca3-41c1-a165-9827dbdea288")
 	)
+	(label "FG5_RETURN"
+		(at 519.43 394.97 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "9840d69a-0d7f-4570-a4fb-5e7c8b0ff824")
+	)
 	(label "SENSE_N0"
 		(at 534.67 95.25 180)
 		(effects
@@ -7094,6 +7272,16 @@
 			(justify right bottom)
 		)
 		(uuid "9e50c846-411f-4d33-8b49-c851687e92fb")
+	)
+	(label "FG2_RETURN"
+		(at 308.61 201.93 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "a069056a-e9cb-442c-b455-93d800d7e42a")
 	)
 	(label "BUFFER_VMID"
 		(at 218.44 68.58 180)
@@ -7145,6 +7333,16 @@
 		)
 		(uuid "ab24a170-ee58-47e9-9b7b-57a2d1ac6887")
 	)
+	(label "DRIVER_FAULT_N"
+		(at 383.54 276.86 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "b2a63d7d-f30d-4df7-bfac-fe3ce65cc2ef")
+	)
 	(label "TRIP_REF"
 		(at 218.44 417.83 180)
 		(effects
@@ -7175,6 +7373,16 @@
 		)
 		(uuid "b92fe4c8-fd26-40c7-ac58-edc81f36143c")
 	)
+	(label "DRIVER_FAULT_N"
+		(at 383.54 530.86 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd52e790-3ed9-442c-b402-eea31efccd54")
+	)
 	(label "I_SENSE7"
 		(at 574.04 534.67 0)
 		(effects
@@ -7184,6 +7392,16 @@
 			(justify left bottom)
 		)
 		(uuid "bd91c64c-10ad-42a6-9fb1-3df4fbecbf38")
+	)
+	(label "FG1_RETURN"
+		(at 308.61 138.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "bf6cad84-b2cd-48b7-99c9-058d6277bc4e")
 	)
 	(label "DAC0"
 		(at 218.44 59.69 180)
@@ -7264,6 +7482,16 @@
 			(justify right bottom)
 		)
 		(uuid "d44dde5e-f35c-412e-8647-68694db14d88")
+	)
+	(label "DRIVER_FAULT_N"
+		(at 383.54 467.36 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "d47675a2-b60c-4363-9092-62d7f6bb16e3")
 	)
 	(label "VMID_7V5"
 		(at 566.42 327.66 0)
@@ -7375,6 +7603,16 @@
 		)
 		(uuid "ee999bc7-3dd3-46fa-b2b7-75b4f83c1e2f")
 	)
+	(label "DRIVER_FAULT_N"
+		(at 384.81 86.36 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "f1139e07-cccb-4f80-83e0-f454cd3df8b9")
+	)
 	(label "DAC5"
 		(at 218.44 377.19 180)
 		(effects
@@ -7405,288 +7643,15 @@
 		)
 		(uuid "fe63d440-7766-463b-bf27-55f5b4bac4c1")
 	)
-	(label "FG7_RETURN"
-		(at 514.35 523.24 0)
+	(label "DRIVER_FAULT_N"
+		(at 762 129.54 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left)
+			(justify left bottom)
 		)
-		(uuid "2b8fdbca-2658-4126-a70c-aa3652727546")
-	)
-	(hierarchical_label "FG4_OUT"
-		(shape passive)
-		(at 308.61 317.5 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "3f4678bc-ed4d-4035-b5cc-ab37eb0baf03")
-	)
-	(label "FG0_RETURN"
-		(at 744.22 182.88 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "192c5853-e8f2-4d8b-a5e7-e8fd32c0a886")
-	)
-	(label "FG5_RETURN"
-		(at 519.43 394.97 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "9840d69a-0d7f-4570-a4fb-5e7c8b0ff824")
-	)
-	(label "FG6_RETURN"
-		(at 308.61 455.93 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "31b2033f-5356-48a0-889b-869952cd99b1")
-	)
-	(label "DAC_SCLK"
-		(at 107.95 217.17 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "0f3686b8-9456-4be9-b31b-b7dcb539c3a4")
-	)
-	(label "FG0_RETURN"
-		(at 518.16 73.66 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "114f75dd-fa08-4fd1-9982-fb52c9fbc503")
-	)
-	(hierarchical_label "FG1_OUT"
-		(shape passive)
-		(at 308.61 127 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "bf0a83e6-e87c-44d1-ba9c-e8b62e43c546")
-	)
-	(label "FG4_RETURN"
-		(at 308.61 328.93 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "82f5283b-1d0b-4d54-b464-ac3087abe6c5")
-	)
-	(hierarchical_label "FG5_OUT"
-		(shape passive)
-		(at 308.61 381 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "1af15012-21e9-459b-a211-96e4655e2b3a")
-	)
-	(hierarchical_label "FG2_OUT"
-		(shape passive)
-		(at 308.61 190.5 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "23a729fc-fa4d-40b8-8c36-15edb6eee610")
-	)
-	(label "DAC_CS"
-		(at 106.68 214.63 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "2cea6a37-d51a-4b80-8c7a-541685ab9e4c")
-	)
-	(hierarchical_label "FG3_OUT"
-		(shape passive)
-		(at 308.61 254 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "6b35d309-1e65-465c-b188-d55d803f80e6")
-	)
-	(hierarchical_label "FG6_RETURN"
-		(shape passive)
-		(at 516.89 463.55 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "b97915f1-fe5d-4a75-bbaa-52292dfa4e2c")
-	)
-	(label "FG2_RETURN"
-		(at 308.61 201.93 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "a069056a-e9cb-442c-b455-93d800d7e42a")
-	)
-	(hierarchical_label "FG0_RETURN"
-		(shape passive)
-		(at 308.61 74.93 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "1b37f528-b4bc-4136-94dc-19678cd2c008")
-	)
-	(label "CURRENT_SUM"
-		(at 654.05 210.82 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "14e5ce27-e99e-4782-bbc6-c2b421470665")
-	)
-	(hierarchical_label "DAC_CS"
-		(shape passive)
-		(at 66.04 148.59 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "1e2230ae-e1b9-4749-a07f-33f8631c5b1c")
-	)
-	(label "DAC_SDO"
-		(at 110.49 148.59 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "33854366-5dc1-493f-9afa-8bedf817b509")
-	)
-	(hierarchical_label "FG7_RETURN"
-		(shape passive)
-		(at 308.61 519.43 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "b1a92013-3b4e-4a13-aff9-593f8edc33d9")
-	)
-	(label "FG1_RETURN"
-		(at 308.61 138.43 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "bf6cad84-b2cd-48b7-99c9-058d6277bc4e")
-	)
-	(label "DAC_SDI"
-		(at 106.68 219.71 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "20ff0e08-95d3-4e4e-bea2-5c7bb4b04ba8")
-	)
-	(hierarchical_label "FG6_OUT"
-		(shape passive)
-		(at 308.61 444.5 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "5b749f21-c1cf-43cc-a09b-ee39bb6f62e4")
-	)
-	(hierarchical_label "FG5_RETURN"
-		(shape passive)
-		(at 308.61 392.43 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "43416b5c-1b1c-4d60-af02-80e3405bc61a")
-	)
-	(hierarchical_label "CURRENT_SUM"
-		(shape passive)
-		(at 768.35 208.28 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "e09da4a4-66da-4800-8b64-c2ef5deaf7d1")
-	)
-	(label "FG3_RETURN"
-		(at 520.7 269.24 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "21703967-ff74-4795-8b4c-172f7ad8d906")
-	)
-	(hierarchical_label "FG2_RETURN"
-		(shape passive)
-		(at 516.89 201.93 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "7c24be78-2512-46f7-9a3b-1ebd2ddabdcd")
+		(uuid "ff3e640c-f3be-40b9-b67a-0cdfce17946e")
 	)
 	(hierarchical_label "FG3_RETURN"
 		(shape passive)
@@ -7699,49 +7664,6 @@
 		)
 		(uuid "053ec334-5a76-4fff-b994-5aa766a5f0c7")
 	)
-	(hierarchical_label "FG7_OUT"
-		(shape passive)
-		(at 308.61 508 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "9fafc5b3-db25-4307-a408-65e89d7c353f")
-	)
-	(hierarchical_label "FG4_RETURN"
-		(shape passive)
-		(at 519.43 332.74 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "e5660c8d-6ff4-41f2-a7e3-9deba6697d87")
-	)
-	(label "FG0_OUT"
-		(at 744.22 167.64 0)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "08a5d4df-23a2-4332-b87d-b39549c5973a")
-	)
-	(hierarchical_label "FG1_RETURN"
-		(shape passive)
-		(at 519.43 129.54 180)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "d2847e8a-53f9-45c2-b3c5-12516561b6de")
-	)
 	(hierarchical_label "DAC_SCLK"
 		(shape passive)
 		(at 81.28 148.59 0)
@@ -7753,27 +7675,82 @@
 		)
 		(uuid "0da0eb69-72ae-4e76-a50f-eb025d12dffc")
 	)
-	(hierarchical_label "FG0_OUT"
+	(hierarchical_label "FG5_OUT"
 		(shape passive)
-		(at 308.61 63.5 0)
+		(at 308.61 381 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left)
 		)
-		(uuid "a2a3b6ea-e23b-469b-ac19-9219c7259bfd")
+		(uuid "1af15012-21e9-459b-a211-96e4655e2b3a")
 	)
-	(hierarchical_label "DAC_SDI"
+	(hierarchical_label "FG0_RETURN"
 		(shape passive)
-		(at 96.52 148.59 0)
+		(at 308.61 74.93 0)
 		(effects
 			(font
 				(size 1 1)
 			)
 			(justify left)
 		)
-		(uuid "9f14a9b7-2896-400b-9dbb-69f41b91a1c0")
+		(uuid "1b37f528-b4bc-4136-94dc-19678cd2c008")
+	)
+	(hierarchical_label "DAC_CS"
+		(shape passive)
+		(at 66.04 148.59 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "1e2230ae-e1b9-4749-a07f-33f8631c5b1c")
+	)
+	(hierarchical_label "FG2_OUT"
+		(shape passive)
+		(at 308.61 190.5 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "23a729fc-fa4d-40b8-8c36-15edb6eee610")
+	)
+	(hierarchical_label "FG4_OUT"
+		(shape passive)
+		(at 308.61 317.5 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "3f4678bc-ed4d-4035-b5cc-ab37eb0baf03")
+	)
+	(hierarchical_label "FG5_RETURN"
+		(shape passive)
+		(at 308.61 392.43 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "43416b5c-1b1c-4d60-af02-80e3405bc61a")
+	)
+	(hierarchical_label "FG6_OUT"
+		(shape passive)
+		(at 308.61 444.5 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "5b749f21-c1cf-43cc-a09b-ee39bb6f62e4")
 	)
 	(hierarchical_label "DAC_SDO"
 		(shape passive)
@@ -7786,85 +7763,126 @@
 		)
 		(uuid "607f2aaf-0f2b-4558-9fc7-81d24de14e9e")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 383.54 340.36 0)
+	(hierarchical_label "FG3_OUT"
+		(shape passive)
+		(at 308.61 254 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "3ec460f3-09a1-42eb-9c53-9746e460d4be")
+		(uuid "6b35d309-1e65-465c-b188-d55d803f80e6")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 384.81 149.86 0)
+	(hierarchical_label "FG2_RETURN"
+		(shape passive)
+		(at 516.89 201.93 180)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify right)
 		)
-		(uuid "46e781ad-1839-416e-a834-f566666cd327")
+		(uuid "7c24be78-2512-46f7-9a3b-1ebd2ddabdcd")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 384.81 403.86 0)
+	(hierarchical_label "DAC_SDI"
+		(shape passive)
+		(at 96.52 148.59 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "5a9e57f3-9405-48ea-945d-6c87585e9dfa")
+		(uuid "9f14a9b7-2896-400b-9dbb-69f41b91a1c0")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 383.54 276.86 0)
+	(hierarchical_label "FG7_OUT"
+		(shape passive)
+		(at 308.61 508 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "b2a63d7d-f30d-4df7-bfac-fe3ce65cc2ef")
+		(uuid "9fafc5b3-db25-4307-a408-65e89d7c353f")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 383.54 530.86 0)
+	(hierarchical_label "FG0_OUT"
+		(shape passive)
+		(at 308.61 63.5 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "bd52e790-3ed9-442c-b402-eea31efccd54")
+		(uuid "a2a3b6ea-e23b-469b-ac19-9219c7259bfd")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 383.54 467.36 0)
+	(hierarchical_label "FG7_RETURN"
+		(shape passive)
+		(at 308.61 519.43 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "d47675a2-b60c-4363-9092-62d7f6bb16e3")
+		(uuid "b1a92013-3b4e-4a13-aff9-593f8edc33d9")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 384.81 86.36 0)
+	(hierarchical_label "FG6_RETURN"
+		(shape passive)
+		(at 516.89 463.55 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "f1139e07-cccb-4f80-83e0-f454cd3df8b9")
+		(uuid "b97915f1-fe5d-4a75-bbaa-52292dfa4e2c")
 	)
-	(label "DRIVER_FAULT_N"
-		(at 762 129.54 0)
+	(hierarchical_label "FG1_OUT"
+		(shape passive)
+		(at 308.61 127 0)
 		(effects
 			(font
 				(size 1 1)
 			)
-			(justify left bottom)
+			(justify left)
 		)
-		(uuid "ff3e640c-f3be-40b9-b67a-0cdfce17946e")
+		(uuid "bf0a83e6-e87c-44d1-ba9c-e8b62e43c546")
+	)
+	(hierarchical_label "FG1_RETURN"
+		(shape passive)
+		(at 519.43 129.54 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "d2847e8a-53f9-45c2-b3c5-12516561b6de")
+	)
+	(hierarchical_label "CURRENT_SUM"
+		(shape passive)
+		(at 768.35 208.28 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "e09da4a4-66da-4800-8b64-c2ef5deaf7d1")
+	)
+	(hierarchical_label "FG4_RETURN"
+		(shape passive)
+		(at 519.43 332.74 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "e5660c8d-6ff4-41f2-a7e3-9deba6697d87")
 	)
 	(hierarchical_label "DRIVER_FAULT_N"
 		(shape passive)
@@ -7926,9 +7944,10 @@
 		)
 		(property "Datasheet" ""
 			(at 1052.66 556.07 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -7936,9 +7955,10 @@
 		)
 		(property "Description" ""
 			(at 1052.66 556.07 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8002,9 +8022,10 @@
 		)
 		(property "Datasheet" ""
 			(at 562.81 149.72 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8012,9 +8033,10 @@
 		)
 		(property "Description" ""
 			(at 562.81 149.72 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8159,9 +8181,10 @@
 		)
 		(property "Datasheet" ""
 			(at 517.96 104.45 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8169,9 +8192,10 @@
 		)
 		(property "Description" ""
 			(at 517.96 104.45 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8238,9 +8262,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 555.75 288.35 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8248,17 +8273,48 @@
 		)
 		(property "Description" ""
 			(at 555.75 288.35 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 556.26 288.29 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 556.26 288.29 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 556.26 288.29 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 556.26 288.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 556.26 288.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 556.26 288.29 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "c2506fad-1a7e-4803-8517-83dc971da0d6")
 		)
@@ -8418,9 +8474,10 @@
 		)
 		(property "Datasheet" ""
 			(at 349.18 367.17 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8428,9 +8485,10 @@
 		)
 		(property "Description" ""
 			(at 349.18 367.17 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8576,9 +8634,10 @@
 		)
 		(property "Datasheet" ""
 			(at 103.97 85.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8586,15 +8645,26 @@
 		)
 		(property "Description" ""
 			(at 103.97 85.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Design reference" "Eight loaded channels, docs/phase2/brd01_150mA.md" (at 104.14 336.55 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Eight loaded channels, docs/phase2/brd01_150mA.md"
+			(at 104.14 336.55 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "f3277b40-9011-4327-a19f-6bb6904f6c89")
 		)
@@ -8734,9 +8804,10 @@
 		)
 		(property "Datasheet" ""
 			(at 716.75 414.24 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8744,9 +8815,10 @@
 		)
 		(property "Description" ""
 			(at 716.75 414.24 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8813,9 +8885,10 @@
 		)
 		(property "Datasheet" ""
 			(at 565.35 212.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8823,9 +8896,10 @@
 		)
 		(property "Description" ""
 			(at 565.35 212.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8971,9 +9045,10 @@
 		)
 		(property "Datasheet" ""
 			(at 576.07 407.53 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -8981,9 +9056,10 @@
 		)
 		(property "Description" ""
 			(at 576.07 407.53 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9050,9 +9126,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 123.58 92.21 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9060,17 +9137,48 @@
 		)
 		(property "Description" ""
 			(at 123.58 92.21 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 123.19 283.21 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 123.19 283.21 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA192IDBVR" (at 123.19 283.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 123.19 283.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 123.19 283.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA192IDBVR"
+			(at 123.19 283.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "fe44401b-31c5-42ae-b094-8d5e3b8d7c41")
 		)
@@ -9141,9 +9249,10 @@
 		)
 		(property "Datasheet" ""
 			(at 501.2 509.1 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9151,9 +9260,10 @@
 		)
 		(property "Description" ""
 			(at 501.2 509.1 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9220,9 +9330,10 @@
 		)
 		(property "Datasheet" ""
 			(at 368.92 244.05 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9230,9 +9341,10 @@
 		)
 		(property "Description" ""
 			(at 368.92 244.05 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9377,9 +9489,10 @@
 		)
 		(property "Datasheet" ""
 			(at 403.79 122.23 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9387,9 +9500,10 @@
 		)
 		(property "Description" ""
 			(at 403.79 122.23 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9613,9 +9727,10 @@
 		)
 		(property "Datasheet" ""
 			(at 744.47 182.53 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9623,9 +9738,10 @@
 		)
 		(property "Description" ""
 			(at 744.47 182.53 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9689,9 +9805,10 @@
 		)
 		(property "Datasheet" ""
 			(at 516.69 215.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9699,9 +9816,10 @@
 		)
 		(property "Description" ""
 			(at 516.69 215.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9768,9 +9886,10 @@
 		)
 		(property "Datasheet" ""
 			(at 387.25 291.04 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9778,9 +9897,10 @@
 		)
 		(property "Description" ""
 			(at 387.25 291.04 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9847,9 +9967,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 553.21 414.17 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -9857,17 +9978,48 @@
 		)
 		(property "Description" ""
 			(at 553.21 414.17 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 553.72 414.02 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 553.72 414.02 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 553.72 414.02 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 553.72 414.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 553.72 414.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 553.72 414.02 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "8a030c46-0a50-4f90-ba04-2930c18a629c")
 		)
@@ -10105,9 +10257,10 @@
 		)
 		(property "Datasheet" ""
 			(at 573.53 531.37 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10115,9 +10268,10 @@
 		)
 		(property "Description" ""
 			(at 573.53 531.37 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10263,9 +10417,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 550.67 480.54 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10273,17 +10428,48 @@
 		)
 		(property "Description" ""
 			(at 550.67 480.54 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 551.18 480.06 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 551.18 480.06 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 551.18 480.06 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 551.18 480.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 551.18 480.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 551.18 480.06 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "c44db38e-cb8f-436e-951f-5f4c96d83c00")
 		)
@@ -10597,9 +10783,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 550.67 348.37 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10607,17 +10794,48 @@
 		)
 		(property "Description" ""
 			(at 550.67 348.37 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 551.18 347.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 551.18 347.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 551.18 347.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 551.18 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 551.18 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 551.18 347.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "7162eca4-f7fb-4dbc-ab6e-93eab4c17629")
 		)
@@ -10697,9 +10915,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 372.21 86.67 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10707,17 +10926,48 @@
 		)
 		(property "Description" ""
 			(at 372.21 86.67 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 372.11 86.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 372.11 86.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 372.11 86.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 372.11 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 372.11 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 372.11 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a53cf833-a137-49ea-8108-17a3b8921fec")
 		)
@@ -10791,9 +11041,10 @@
 		)
 		(property "Datasheet" ""
 			(at 519.23 136.75 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10801,9 +11052,10 @@
 		)
 		(property "Description" ""
 			(at 519.23 136.75 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10872,9 +11124,10 @@
 		)
 		(property "Datasheet" ""
 			(at 406.33 240.89 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10882,9 +11135,10 @@
 		)
 		(property "Description" ""
 			(at 406.33 240.89 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10951,9 +11205,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 548.13 94.19 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -10961,17 +11216,48 @@
 		)
 		(property "Description" ""
 			(at 548.13 94.19 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 548.64 93.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 548.64 93.98 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 548.64 93.98 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 548.64 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 548.64 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 548.64 93.98 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "89a4dff7-2e76-4de7-acbd-aff1096b5b97")
 		)
@@ -11051,9 +11337,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 375.54 369.71 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11061,17 +11348,48 @@
 		)
 		(property "Description" ""
 			(at 375.54 369.71 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 375.92 369.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 375.92 369.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 375.92 369.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 375.92 369.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 375.92 369.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 375.92 369.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "17c3c330-df21-498f-8e18-84e6a47e90da")
 		)
@@ -11147,9 +11465,10 @@
 		)
 		(property "Datasheet" ""
 			(at 110.32 90.94 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11157,15 +11476,26 @@
 		)
 		(property "Description" ""
 			(at 110.32 90.94 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Design reference" "Eight loaded channels, docs/phase2/brd01_150mA.md" (at 110.49 326.39 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Eight loaded channels, docs/phase2/brd01_150mA.md"
+			(at 110.49 326.39 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "6f407ef2-6d82-452b-9e2f-deee75d45b40")
 		)
@@ -11306,9 +11636,10 @@
 		)
 		(property "Datasheet" ""
 			(at 482.15 506.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11316,9 +11647,10 @@
 		)
 		(property "Description" ""
 			(at 482.15 506.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11385,9 +11717,10 @@
 		)
 		(property "Datasheet" ""
 			(at 70.32 71.49 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11395,9 +11728,10 @@
 		)
 		(property "Description" ""
 			(at 70.32 71.49 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11621,9 +11955,10 @@
 		)
 		(property "Datasheet" ""
 			(at 483.42 255.41 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11631,9 +11966,10 @@
 		)
 		(property "Description" ""
 			(at 483.42 255.41 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11934,9 +12270,10 @@
 		)
 		(property "Datasheet" ""
 			(at 493.58 374.96 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -11944,9 +12281,10 @@
 		)
 		(property "Description" ""
 			(at 493.58 374.96 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12013,9 +12351,10 @@
 		)
 		(property "Datasheet" ""
 			(at 520.5 293.34 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12023,9 +12362,10 @@
 		)
 		(property "Description" ""
 			(at 520.5 293.34 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12092,9 +12432,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 552.23 504.67 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12102,17 +12443,48 @@
 		)
 		(property "Description" ""
 			(at 552.23 504.67 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 552.45 504.19 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 552.45 504.19 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 552.45 504.19 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 552.45 504.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 552.45 504.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 552.45 504.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "4e409902-28b5-4f3c-b522-aae776125c22")
 		)
@@ -12349,9 +12721,10 @@
 		)
 		(property "Datasheet" ""
 			(at 406.54 275.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12359,9 +12732,10 @@
 		)
 		(property "Description" ""
 			(at 406.54 275.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12428,9 +12802,10 @@
 		)
 		(property "Datasheet" ""
 			(at 406.23 211.03 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12438,9 +12813,10 @@
 		)
 		(property "Description" ""
 			(at 406.23 211.03 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12664,9 +13040,10 @@
 		)
 		(property "Datasheet" ""
 			(at 514.86 542.26 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12674,9 +13051,10 @@
 		)
 		(property "Description" ""
 			(at 514.86 542.26 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12743,9 +13121,10 @@
 		)
 		(property "Datasheet" ""
 			(at 70.32 63.63 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12753,9 +13132,10 @@
 		)
 		(property "Description" ""
 			(at 70.32 63.63 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12822,9 +13202,10 @@
 		)
 		(property "Datasheet" ""
 			(at 519.94 420.99 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -12832,9 +13213,10 @@
 		)
 		(property "Description" ""
 			(at 519.94 420.99 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13059,9 +13441,10 @@
 		)
 		(property "Datasheet" ""
 			(at 517.96 83.1 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13069,9 +13452,10 @@
 		)
 		(property "Description" ""
 			(at 517.96 83.1 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13294,9 +13678,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 540.8 250.49 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13304,17 +13689,48 @@
 		)
 		(property "Description" ""
 			(at 540.8 250.49 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 541.02 250.19 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 541.02 250.19 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 541.02 250.19 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 541.02 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 541.02 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 541.02 250.19 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "5b959a43-ab57-4597-bbb3-09120bd9df78")
 		)
@@ -13394,9 +13810,10 @@
 		)
 		(property "Datasheet" ""
 			(at 562.41 135 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13404,9 +13821,10 @@
 		)
 		(property "Description" ""
 			(at 562.41 135 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13473,9 +13891,10 @@
 		)
 		(property "Datasheet" ""
 			(at 1622.04 377.32 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13483,9 +13902,10 @@
 		)
 		(property "Description" ""
 			(at 1622.04 377.32 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13627,9 +14047,10 @@
 		)
 		(property "Datasheet" ""
 			(at 516.69 230.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13637,9 +14058,10 @@
 		)
 		(property "Description" ""
 			(at 516.69 230.8 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13942,9 +14364,10 @@
 		)
 		(property "Datasheet" ""
 			(at 557.33 72.46 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -13952,9 +14375,10 @@
 		)
 		(property "Description" ""
 			(at 557.33 72.46 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14021,9 +14445,10 @@
 		)
 		(property "Datasheet" ""
 			(at 742.15 -63.52 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14031,9 +14456,10 @@
 		)
 		(property "Description" ""
 			(at 742.15 -63.52 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14100,9 +14526,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 531.31 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14110,17 +14537,48 @@
 		)
 		(property "Description" ""
 			(at 370.94 531.31 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 370.84 530.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 370.84 530.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 530.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 370.84 530.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 370.84 530.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 370.84 530.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "e8cee8cc-4c5d-4c96-8a24-e5a244bcea1d")
 		)
@@ -14194,9 +14652,10 @@
 		)
 		(property "Datasheet" ""
 			(at 520.5 280.88 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14204,9 +14663,10 @@
 		)
 		(property "Description" ""
 			(at 520.5 280.88 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14273,9 +14733,10 @@
 		)
 		(property "Datasheet" ""
 			(at 349.63 260.56 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14283,9 +14744,10 @@
 		)
 		(property "Description" ""
 			(at 349.63 260.56 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14430,9 +14892,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 545.59 156.18 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14440,17 +14903,48 @@
 		)
 		(property "Description" ""
 			(at 545.59 156.18 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 546.1 156.21 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 546.1 156.21 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 546.1 156.21 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 546.1 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 546.1 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 546.1 156.21 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "0072f571-ac13-469d-bd39-1b8f1af21452")
 		)
@@ -14609,9 +15103,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa192.pdf"
 			(at 747.82 16.82 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14619,17 +15114,48 @@
 		)
 		(property "Description" ""
 			(at 747.82 16.82 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 748.03 212.09 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 748.03 212.09 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA192IDBVR" (at 748.03 212.09 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 748.03 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 748.03 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA192IDBVR"
+			(at 748.03 212.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "62d2fc6e-8def-4b6b-89fd-c2fafa339ab5")
 		)
@@ -14702,9 +15228,10 @@
 		)
 		(property "Datasheet" ""
 			(at 116.67 134.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14712,9 +15239,10 @@
 		)
 		(property "Description" ""
 			(at 116.67 134.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14781,9 +15309,10 @@
 		)
 		(property "Datasheet" ""
 			(at 483.42 240.41 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14791,9 +15320,10 @@
 		)
 		(property "Description" ""
 			(at 483.42 240.41 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14860,9 +15390,10 @@
 		)
 		(property "Datasheet" ""
 			(at 48.73 -42.72 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14870,15 +15401,26 @@
 		)
 		(property "Description" ""
 			(at 48.73 -42.72 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Design reference" "Section 8.3.2, effective minimum 150 nF https://www.ti.com/lit/ds/symlink/dac80508.pdf" (at 40.64 215.9 0) (hide yes) (effects (font (size 1 1))))
+		(property "Design reference" "Section 8.3.2, effective minimum 150 nF https://www.ti.com/lit/ds/symlink/dac80508.pdf"
+			(at 40.64 215.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "0dceb81d-dc82-4e12-91db-c8f8b4ef66f3")
 		)
@@ -14940,9 +15482,10 @@
 		)
 		(property "Datasheet" ""
 			(at 98.26 31.64 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -14950,9 +15493,10 @@
 		)
 		(property "Description" ""
 			(at 98.26 31.64 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15019,9 +15563,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 372.21 403.76 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15029,17 +15574,48 @@
 		)
 		(property "Description" ""
 			(at 372.21 403.76 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 372.11 403.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 372.11 403.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 372.11 403.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 372.11 403.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 372.11 403.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 372.11 403.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "4ea9e5f7-a6b1-4aef-aa44-c9f5ad027ef6")
 		)
@@ -15113,9 +15689,10 @@
 		)
 		(property "Datasheet" ""
 			(at 519.94 340.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15123,9 +15700,10 @@
 		)
 		(property "Description" ""
 			(at 519.94 340.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15192,9 +15770,10 @@
 		)
 		(property "Datasheet" ""
 			(at 81.29 225.12 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15202,9 +15781,10 @@
 		)
 		(property "Description" ""
 			(at 81.29 225.12 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15268,9 +15848,10 @@
 		)
 		(property "Datasheet" ""
 			(at 574.8 468.18 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15278,9 +15859,10 @@
 		)
 		(property "Description" ""
 			(at 574.8 468.18 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15347,9 +15929,10 @@
 		)
 		(property "Datasheet" ""
 			(at 474.53 375.2 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15357,9 +15940,10 @@
 		)
 		(property "Description" ""
 			(at 474.53 375.2 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15426,9 +16010,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 543.34 115.78 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15436,17 +16021,48 @@
 		)
 		(property "Description" ""
 			(at 543.34 115.78 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 543.56 115.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 543.56 115.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 543.56 115.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 543.56 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 543.56 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 543.56 115.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "4340830d-fb70-4267-a029-fcd3287ca6dd")
 		)
@@ -15526,9 +16142,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 375.54 498.53 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15536,17 +16153,48 @@
 		)
 		(property "Description" ""
 			(at 375.54 498.53 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 375.92 499.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 375.92 499.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 375.92 499.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 375.92 499.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 375.92 499.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 375.92 499.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "5a61bc90-3a41-4525-8bfb-6b6ad0699bc6")
 		)
@@ -15620,9 +16268,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/dac80508.pdf"
 			(at 122.31 222.56 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15630,17 +16279,48 @@
 		)
 		(property "Description" ""
 			(at 122.31 222.56 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 121.92 222.25 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 121.92 222.25 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "DAC80508MRTET" (at 121.92 222.25 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 121.92 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 121.92 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "DAC80508MRTET"
+			(at 121.92 222.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "a7ad1a29-500e-4cdf-8bc3-5eeb373ceb1b")
 		)
@@ -15747,9 +16427,10 @@
 		)
 		(property "Datasheet" ""
 			(at 517.4 467.26 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -15757,9 +16438,10 @@
 		)
 		(property "Description" ""
 			(at 517.4 467.26 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16060,9 +16742,10 @@
 		)
 		(property "Datasheet" ""
 			(at 517.4 491.15 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16070,9 +16753,10 @@
 		)
 		(property "Description" ""
 			(at 517.4 491.15 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16139,9 +16823,10 @@
 		)
 		(property "Datasheet" ""
 			(at 566.93 341.46 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16149,9 +16834,10 @@
 		)
 		(property "Description" ""
 			(at 566.93 341.46 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16218,9 +16904,10 @@
 		)
 		(property "Datasheet" ""
 			(at 478.34 112.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16228,9 +16915,10 @@
 		)
 		(property "Description" ""
 			(at 478.34 112.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16376,9 +17064,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 549.4 536.18 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16386,17 +17075,48 @@
 		)
 		(property "Description" ""
 			(at 549.4 536.18 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 549.91 535.94 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 549.91 535.94 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 549.91 535.94 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 549.91 535.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 549.91 535.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 549.91 535.94 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "5"
 			(uuid "3ef97642-ccad-4410-b49b-74590919cf2c")
 		)
@@ -16476,9 +17196,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 466.78 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16486,17 +17207,48 @@
 		)
 		(property "Description" ""
 			(at 370.94 466.78 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 370.84 467.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 370.84 467.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 467.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 370.84 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 370.84 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 370.84 467.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "7973caab-5fd5-4516-af47-ad959f7b5741")
 		)
@@ -16647,9 +17399,10 @@
 		)
 		(property "Datasheet" ""
 			(at 478.34 127.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16657,9 +17410,10 @@
 		)
 		(property "Description" ""
 			(at 478.34 127.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16726,9 +17480,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 552.23 375.04 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16736,17 +17491,48 @@
 		)
 		(property "Description" ""
 			(at 552.23 375.04 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 552.45 374.65 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 552.45 374.65 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 552.45 374.65 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 552.45 374.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 552.45 374.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 552.45 374.65 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "8"
 			(uuid "ed5e2a2a-2cf4-4119-8fc3-f795b8eff740")
 		)
@@ -16826,9 +17612,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 277.48 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16836,17 +17623,48 @@
 		)
 		(property "Description" ""
 			(at 370.94 277.48 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 370.84 276.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 370.84 276.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 276.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 370.84 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 370.84 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 370.84 276.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "52677035-f848-429b-a9b3-581cf19779f0")
 		)
@@ -16920,9 +17738,10 @@
 		)
 		(property "Datasheet" ""
 			(at 110.5 286.56 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -16930,9 +17749,10 @@
 		)
 		(property "Description" ""
 			(at 110.5 286.56 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17151,9 +17971,10 @@
 		)
 		(property "Datasheet" ""
 			(at 519.94 352.1 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17161,9 +17982,10 @@
 		)
 		(property "Description" ""
 			(at 519.94 352.1 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17230,9 +18052,10 @@
 		)
 		(property "Datasheet" ""
 			(at 566.93 331.54 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17240,9 +18063,10 @@
 		)
 		(property "Description" ""
 			(at 566.93 331.54 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17388,9 +18212,10 @@
 		)
 		(property "Datasheet" ""
 			(at 66.05 194.4 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17398,9 +18223,10 @@
 		)
 		(property "Description" ""
 			(at 66.05 194.4 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17621,9 +18447,10 @@
 		)
 		(property "Datasheet" ""
 			(at 77.94 149.53 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17631,9 +18458,10 @@
 		)
 		(property "Description" ""
 			(at 77.94 149.53 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17855,9 +18683,10 @@
 		)
 		(property "Datasheet" ""
 			(at 564.95 198.81 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17865,9 +18694,10 @@
 		)
 		(property "Description" ""
 			(at 564.95 198.81 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17934,9 +18764,10 @@
 		)
 		(property "Datasheet" ""
 			(at 69.05 178.98 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -17944,9 +18775,10 @@
 		)
 		(property "Description" ""
 			(at 69.05 178.98 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18013,9 +18845,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 372.21 149.93 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18023,17 +18856,48 @@
 		)
 		(property "Description" ""
 			(at 372.21 149.93 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 372.11 149.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 372.11 149.86 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 372.11 149.86 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 372.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 372.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 372.11 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "a8058181-ed98-40c7-86d1-dd5a6b21aafb")
 		)
@@ -18185,9 +19049,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 375.54 242.16 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18195,17 +19060,48 @@
 		)
 		(property "Description" ""
 			(at 375.54 242.16 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 375.92 242.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 375.92 242.57 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 375.92 242.57 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 375.92 242.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 375.92 242.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 375.92 242.57 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "b7997ad8-c35d-4cb3-82d5-dd2aea8341f6")
 		)
@@ -18671,9 +19567,10 @@
 		)
 		(property "Datasheet" ""
 			(at 134.45 401.36 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18681,9 +19578,10 @@
 		)
 		(property "Description" ""
 			(at 134.45 401.36 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18750,9 +19648,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 340.5 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18760,17 +19659,48 @@
 		)
 		(property "Description" ""
 			(at 370.94 340.5 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 370.84 340.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 370.84 340.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 340.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 370.84 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 370.84 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 370.84 340.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "e58b2a04-84e6-4d0c-92f5-9bdf0d01e3c9")
 		)
@@ -18922,9 +19852,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 370.94 212.95 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -18932,17 +19863,48 @@
 		)
 		(property "Description" ""
 			(at 370.94 212.95 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 370.84 213.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 370.84 213.36 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 370.84 213.36 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 370.84 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 370.84 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 370.84 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "1"
 			(uuid "1bde6f16-8fab-412e-b7f4-e586eb262d3c")
 		)
@@ -19016,9 +19978,10 @@
 		)
 		(property "Datasheet" ""
 			(at 94.45 122.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19026,9 +19989,10 @@
 		)
 		(property "Description" ""
 			(at 94.45 122.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19095,9 +20059,10 @@
 		)
 		(property "Datasheet" ""
 			(at 577.09 392.81 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19105,9 +20070,10 @@
 		)
 		(property "Description" ""
 			(at 577.09 392.81 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19331,9 +20297,10 @@
 		)
 		(property "Datasheet" ""
 			(at 519.94 405.99 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19341,9 +20308,10 @@
 		)
 		(property "Description" ""
 			(at 519.94 405.99 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19488,9 +20456,10 @@
 		)
 		(property "Datasheet" ""
 			(at 406.85 332.95 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19498,9 +20467,10 @@
 		)
 		(property "Description" ""
 			(at 406.85 332.95 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19567,9 +20537,10 @@
 		)
 		(property "Datasheet" ""
 			(at 574.55 515.35 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19577,9 +20548,10 @@
 		)
 		(property "Description" ""
 			(at 574.55 515.35 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19723,9 +20695,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/opa2192.pdf"
 			(at 551.94 225.09 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19733,17 +20706,48 @@
 		)
 		(property "Description" ""
 			(at 551.94 225.09 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 552.45 224.79 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 552.45 224.79 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "OPA2192IDR" (at 552.45 224.79 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 552.45 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 552.45 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "OPA2192IDR"
+			(at 552.45 224.79 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "3"
 			(uuid "35b66933-fda1-409f-b64f-c2ccca771c7c")
 		)
@@ -19823,9 +20827,10 @@
 		)
 		(property "Datasheet" ""
 			(at 575.82 454.08 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19833,9 +20838,10 @@
 		)
 		(property "Description" ""
 			(at 575.82 454.08 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19904,9 +20910,10 @@
 		)
 		(property "Datasheet" ""
 			(at 341.56 498.53 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -19914,9 +20921,10 @@
 		)
 		(property "Description" ""
 			(at 341.56 498.53 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20061,9 +21069,10 @@
 		)
 		(property "Datasheet" ""
 			(at 557.33 84.92 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20071,9 +21080,10 @@
 		)
 		(property "Description" ""
 			(at 557.33 84.92 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20219,9 +21229,10 @@
 		)
 		(property "Datasheet" ""
 			(at 125.56 394.22 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20229,9 +21240,10 @@
 		)
 		(property "Description" ""
 			(at 125.56 394.22 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20298,9 +21310,10 @@
 		)
 		(property "Datasheet" ""
 			(at 98.26 -35.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20308,9 +21321,10 @@
 		)
 		(property "Description" ""
 			(at 98.26 -35.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20377,9 +21391,10 @@
 		)
 		(property "Datasheet" ""
 			(at 386.94 227.54 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20387,9 +21402,10 @@
 		)
 		(property "Description" ""
 			(at 386.94 227.54 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20534,9 +21550,10 @@
 		)
 		(property "Datasheet" ""
 			(at 115.4 401.6 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20544,9 +21561,10 @@
 		)
 		(property "Description" ""
 			(at 115.4 401.6 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20847,9 +21865,10 @@
 		)
 		(property "Datasheet" ""
 			(at 514.86 527.26 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -20857,9 +21876,10 @@
 		)
 		(property "Description" ""
 			(at 514.86 527.26 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21004,9 +22024,10 @@
 		)
 		(property "Datasheet" ""
 			(at 571.7 278.64 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21014,9 +22035,10 @@
 		)
 		(property "Description" ""
 			(at 571.7 278.64 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21083,9 +22105,10 @@
 		)
 		(property "Datasheet" ""
 			(at 744.47 167.53 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21093,9 +22116,10 @@
 		)
 		(property "Description" ""
 			(at 744.47 167.53 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21315,9 +22339,10 @@
 		)
 		(property "Datasheet" ""
 			(at 762.1 123.16 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21325,9 +22350,10 @@
 		)
 		(property "Description" ""
 			(at 762.1 123.16 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21396,9 +22422,10 @@
 		)
 		(property "Datasheet" ""
 			(at 126.83 124.51 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21406,9 +22433,10 @@
 		)
 		(property "Description" ""
 			(at 126.83 124.51 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21475,9 +22503,10 @@
 		)
 		(property "Datasheet" ""
 			(at 96.53 255.84 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21485,9 +22514,10 @@
 		)
 		(property "Description" ""
 			(at 96.53 255.84 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21785,9 +22815,10 @@
 		)
 		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/sn74lvc2g07.pdf"
 			(at 367.92 118.42 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21795,17 +22826,48 @@
 		)
 		(property "Description" ""
 			(at 367.92 118.42 270)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Manufacturer" "TI" (at 368.3 118.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "Design reference" "Pin functions and application circuit" (at 368.3 118.11 0) (hide yes) (effects (font (size 1 1))))
-		(property "MPN" "SN74LVC2G07DBVR" (at 368.3 118.11 0) (hide yes) (effects (font (size 1 1))))
+		(property "Manufacturer" "TI"
+			(at 368.3 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "Design reference" "Pin functions and application circuit"
+			(at 368.3 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
+		(property "MPN" "SN74LVC2G07DBVR"
+			(at 368.3 118.11 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1 1)
+				)
+			)
+		)
 		(pin "2"
 			(uuid "0b56c05e-9eb8-4b54-84ec-c4268c5436d3")
 		)
@@ -21879,9 +22941,10 @@
 		)
 		(property "Datasheet" ""
 			(at 519.23 161.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21889,9 +22952,10 @@
 		)
 		(property "Description" ""
 			(at 519.23 161.91 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21958,9 +23022,10 @@
 		)
 		(property "Datasheet" ""
 			(at 348.67 331.68 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -21968,9 +23033,10 @@
 		)
 		(property "Description" ""
 			(at 348.67 331.68 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22194,9 +23260,10 @@
 		)
 		(property "Datasheet" ""
 			(at 367.96 307.55 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22204,9 +23271,10 @@
 		)
 		(property "Description" ""
 			(at 367.96 307.55 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22273,9 +23341,10 @@
 		)
 		(property "Datasheet" ""
 			(at 571.3 262.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -22283,9 +23352,10 @@
 		)
 		(property "Description" ""
 			(at 571.3 262.62 180)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
-			(hide yes) (effects
+			(effects
 				(font
 					(size 1.27 1.27)
 				)
@@ -23473,15 +24543,5 @@
 				)
 			)
 		)
-	)
-	(wire
-		(pts
-			(xy 762 127) (xy 762 129.54)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7afec37a-a3d3-4e4d-a55a-34b17f4fee2d")
 	)
 )

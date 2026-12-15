@@ -1,6 +1,8 @@
 # Phase 2 — System schematic (Rev A, board level)
 
-**Status:** Rev A draft, 2026-10-27; updated 2026-11-29 for the independent
+**Status:** Rev A draft, 2026-10-27; updated 2026-12-14 for the prototype
+power-entry restriction (Q201/D202/R202 removed, designated adapter only, no
+reverse-polarity protection); updated 2026-11-29 for the independent
 manipulator (#37: no J123 / arm-stop latch on BRD-01); earlier updates for
 arm-only STOP (#30), power tree v2 (#31) and option-D FPGA (#26). This is the
 board-level schematic and interface document for the Phase 2 design review. It
@@ -143,8 +145,8 @@ the field path (#30).
 > `docs/phase2/brd01_component_reference.md:357` lists U5 as MGJ2D151515SC;
 > `docs/phase2/brd01_wiring_manifest.md` §5 item 3 confirms the captured rails.
 
-**Protection at the adapter input:** F1 3 A slow-blow, D1 TVS (SMBJ18A),
-L1 common-mode choke, C1 1000 µF/25 V, reverse-polarity MOSFET or ideal diode.
+**Prototype adapter input.** J201 feeds the 3.15 A time-delay fuse F201, common-mode choke L201 and differential filter C201, L203 and C202. D201 (SMBJ18A) shunts the filtered 15 V rail. F202 protects the bipolar converter branch. The prototype uses the designated center-positive ME60A1503F01 and omits the Q201 reverse-polarity stage. [Power-entry design record](brd01_150mA.md#power-entry-simplification-2026-12-14)
+
 No E-stop contact remains in the power path: +15 V_FUSED feeds the driver
 continuously. An overcurrent trip is reported on `/DRIVER_FAULT_N` to the FPGA
 and the comparators; the arm latch and the arm STOP line left BRD-01 with the

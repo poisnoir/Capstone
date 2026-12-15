@@ -130,8 +130,14 @@ transformer, or isolation. The adapter is the mains safety/EMC boundary. The
 board's power stage is only the low-voltage DC-DC/LDO tree: 15 V DC input →
 +6 V buck pre-rail and ±12VA, with the +15 V pass-through for the LMH6321. This
 is the thesis ME60 approach and avoids a from-scratch 110 V design (creepage,
-isolation, EMC, safety testing, board size). The board input still needs a fuse,
-common-mode choke, reverse-polarity/transient protection, and a hardware disable.
+isolation, EMC, safety testing, board size). The board input keeps a fuse,
+common-mode choke, CLC filter and TVS. **Prototype exception (2026-12-14):**
+reverse-polarity protection (Q201/D202/R202) is removed; the prototype is
+restricted to the designated, verified center-positive ME60A1503F01 adapter,
+with no substitutions and polarity checked before energizing. Fuse and TVS are
+independent, reverse polarity is not validated, and transient qualification is
+not unconditional. A hardware disable remains required for genuine driver
+faults.
 
 **What is actually switched on-board:**
 
@@ -174,11 +180,14 @@ change from C1; trade size/cost/availability.
   case. Verify IEC 60601-class isolation.
 - **FPGA rail scope (v2, #31):** the PSU provides +3.3 V, +1V0_FPGA and
   +1V8_FPGA from +6 V; no added rail is needed.
-- Add input common-mode choke, CLC filtering, fusing, reverse-polarity
-  protection, and a hardware disable reserved for genuine driver faults; STOP
-  is arm-motion only (#30/#37) — it must not remove coil current or interrupt
-  `+15V_FUSED`; the arm halt is ≤100 ms and is enforced by the Pico, not by a
-  BRD-01 net.
+- Keep input common-mode choke, CLC filtering, fusing and TVS. The prototype
+  omits reverse-polarity protection (Q201/D202/R202 removed 2026-12-14) and is
+  restricted to the designated, verified center-positive ME60A1503F01 adapter:
+  verify polarity before energizing, do not substitute adapters, and treat
+  reverse-polarity/fuse/TVS/transient qualification as open. Add a hardware
+  disable reserved for genuine driver faults; STOP is arm-motion only
+  (#30/#37) — it must not remove coil current or interrupt `+15V_FUSED`; the
+  arm halt is ≤100 ms and is enforced by the Pico, not by a BRD-01 net.
 - The 60 W adapter covers eight channels at 250 mA plus analog/digital
   housekeeping; verify inrush and thermal.
 

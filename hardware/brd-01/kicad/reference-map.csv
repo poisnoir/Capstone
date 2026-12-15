@@ -46,19 +46,16 @@ C752,C244,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,32fe1f59-651c-4b59-b0
 C753,C245,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,8e93e868-6f4a-426b-8a0e-19c47695bda9,100n,Capacitor_SMD:C_0603_1608Metric
 C754,C246,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,2216329a-b123-4cfc-8430-581b40f59e66,100n,Capacitor_SMD:C_0603_1608Metric
 D1,D201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,50e22b1c-11c4-4027-9824-92a4ce6b346c,SMBJ18A,accubot:ST_SMBJ_DO-214AA_DS1283
-D760,D202,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,2cd666bd-72b3-4497-acbe-3122ad5f1d22,BZX38450-C12X,Diode_SMD:D_SOD-323
-F1,F201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,af720cc6-703f-41c1-92f7-9a4a04d7ed93,0031.8201,Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open
-J1,J201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,9a773e2f-d3f4-4f0d-9ae7-9de99b854b49,PJ-079BH,Connector_BarrelJack:BarrelJack_CUI_PJ-079BH_Horizontal
-L1,L201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,00e040ba-21ba-4f2d-bead-44cf31e706cf,7448225007,accubot:Wuerth_WE-CMB-HC_S_7448225007
+F1,F201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,af720cc6-703f-41c1-92f7-9a4a04d7ed93,Fuse Holder 3.15A,Fuse:Fuseholder_Cylinder-5x20mm_Schurter_0031_8201_Horizontal_Open
+J1,J201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,9a773e2f-d3f4-4f0d-9ae7-9de99b854b49,Barrel Connector,Connector_BarrelJack:BarrelJack_CUI_PJ-079BH_Horizontal
+L1,L201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,00e040ba-21ba-4f2d-bead-44cf31e706cf,common mode choke,accubot:Wuerth_WE-CMB-HC_S_7448225007
 L802,L202,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,992d67f1-187d-4c7e-8ef1-565a4dee82e7,XFL4020-102MEC 1u,Inductor_SMD:L_Coilcraft_XxL4020
 L760,L203,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,09b7bcb8-c7f4-43da-85e8-1f220e14b765,7447714047,accubot:Wuerth_WE-PD_1050_7447714047
 L801,L204,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,2e9f52d8-3d32-4301-a8c7-860e44eb8896,XFL4020-102MEC 1u,Inductor_SMD:L_Coilcraft_XxL4020
 L140,L205,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,60b1cdaa-eab1-4a7b-bad9-931d83855aad,XFL4020-222MEC,Inductor_SMD:L_Coilcraft_XxL4020
 L141,L206,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,c754b7c7-6256-4be4-b20f-b6120c0d2af9,XFL4020-222MEC,Inductor_SMD:L_Coilcraft_XxL4020
 L800,L207,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,64275caf-70db-46a8-8c59-b741ae327105,XFL4020-222MEC,Inductor_SMD:L_Coilcraft_XxL4020
-Q760,Q201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,9934033c-f0d3-4a08-a348-dcc9252513af,DMP6023LE-13,Package_TO_SOT_SMD:SOT-223-3_TabPin2
 R809,R201,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,bd054e7b-4782-48c2-8f5a-3a114932f187,0.22,Resistor_SMD:R_0603_1608Metric
-R770,R202,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,605938c6-e5fe-4b68-8ece-9df3fc591134,10k,Resistor_SMD:R_0603_1608Metric
 R3,R203,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,cb276da4-c72c-4fe1-9340-a698db887894,120k 0.1%,Resistor_SMD:R_0603_1608Metric
 R4,R204,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,2abc967a-be5d-4cd0-b287-1a44858f1cad,1.50k 0.1%,Resistor_SMD:R_0603_1608Metric
 R808,R205,2,/power/,/37c7b2d0-10ea-4407-950d-ab058ee3e191/,c32ca4e2-0cb3-4307-83cf-12cb8a9f02a2,0.22,Resistor_SMD:R_0603_1608Metric

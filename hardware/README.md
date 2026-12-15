@@ -27,7 +27,10 @@ items, not suggestions.
 - Power: one medical-grade 15 V/60 W adapter; BRD-01 rails `+15V_FUSED`, `+6V`,
   `+3.3V`, `+5V_EXC`, `+5VA`, ±12VA (`docs/phase2/power_tree_v2.md`, decision
   #31, superseding the #20 part list); the arm STOP latch gates the follower,
-  the driver rail is unswitched (#7/#10/#31, #25).
+  the driver rail is unswitched (#7/#10/#31, #25). The prototype power entry is
+  restricted to the designated verified center-positive ME60A1503F01 adapter;
+  it has no reverse-polarity protection (Q201/D202/R202 removed 2026-12-14),
+  so do not substitute adapters and verify polarity before energizing.
 - No metal within 150 mm of the tracking volume; the ICNIRP guard is a non-metal
   access barrier, not a shield (`SC-04b`, D2).
 

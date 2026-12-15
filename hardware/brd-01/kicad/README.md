@@ -16,7 +16,7 @@ following release holds.
 
 | Page | Sheet | Captured | Open |
 |---|---|---|---|
-| 2 | Power | Fused entry and corrected TVS polarity, unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6V23 via FL2 and the TMR 6-2423WI / LT3045-1 / LT3093 chain | Verify 200 mA raw outputs, nominal 100 mA LDO limits, clamp/release time, restart behavior and input protection; fault-bus capture at U503.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
+| 2 | Power | Fused entry with downstream D201 TVS; no reverse-polarity protection (Q201/D202/R202 removed 2026-12-14); prototype restricted to the designated verified center-positive ME60A1503F01 adapter; unswitched +15 V_FUSED driver rail, board-local overcurrent fault bus (no arm-stop latch, #37), FPGA rail sequencing, +5VA regulator fed from +6V23 via FL2 and the TMR 6-2423WI / LT3045-1 / LT3093 chain | Verify 200 mA raw outputs, nominal 100 mA LDO limits, clamp/release time, restart behavior, input transient/fuse/TVS coordination and adapter-polarity procedure; fault-bus capture at U503.R1 (no arm STOP on BRD-01, #37). The 3.15 A fuse cartridge is a recorded deviation from the 3.00 A spec. |
 | 3 | Driver | DAC80508, eight 60 kHz reconstruction filters, coil outputs and sense returns, sense summer, individual comparator test nets, nominal 253 mA prototype trip, nominal 254 mA peak LMH6321 clamps and a shared active-low fault output to the FPGA | Measure prototype command scaling and loop compensation with the coil and cable, verify coil-return midpoint impedance, LMH6321 clamp tolerance and thermal validation, trip threshold tolerance, and fault-bus capture at U503.R1 (the arm-latch/STOP path was removed by #37). Confirm the summer scale and phase on the bench. The loaded comparator network predicts 252.7 mA peak. Verify its tolerance and the separate buffer clamp on the bench. |
 | 4 | Receiver | AD7768-4 in four-lane SPI-control configuration, ADR4540BRZ reference with supervised discharge, Ch0 current sense, Ch1 pen 1, Ch2 pen 2 and Ch3 fixed-reference paths; three INA163UA (U404/U406/U408) and two dual ADA4940-2ACPZ (U405/U407), matching the BOM-to-CAD ±12VA load check | Ch2 gain equals Ch1's (closed); the Ch3 reference-coil front end stays in the board design but its parts are **DNP lines in the BOM** — not ordered or assembled. Verify ADC settling, reference buffer stability and phase matching. |
 | 5 | FPGA | FTG256 ball assignments, QSPI and JTAG, shared clock, USB-UART (no Pico link, #37) | Verify timing, rail transients and [bypass placement](#artix-7-power-and-placement) on the target device. Program FT231X CBUS2 for VBUS sensing and verify USB ESD and power-off behavior. |
@@ -71,7 +71,7 @@ release verification left on each lot. The [pin register](pin-register.csv) and 
 
 | Page | Sheet | Contents |
 |---|---|---|
-| 2 | Power | Adapter entry, protection and EMI filter, unswitched `+15V_FUSED` driver rail, board-local fault bus (no arm latch, #37), FPGA rail sequencing, +5VA from `+6V23` and the TMR 6-2423WI / ±12VA chain |
+| 2 | Power | Adapter entry with fuse/TVS/EMI filter, no reverse-polarity stage, unswitched `+15V_FUSED` driver rail, board-local fault bus (no arm latch, #37), FPGA rail sequencing, +5VA from `+6V23` and the TMR 6-2423WI / ±12VA chain |
 | 3 | Driver | DAC80508, eight 60 kHz filters, eight current loops, sense summer, comparators and open-drain fault bus |
 | 4 | Receiver | AD7768-4, ADR4540BRZ reference with supervised discharge, Ch0 current sense and Ch1–Ch3 sensor front ends |
 | 5 | FPGA | FTG256 ball map, QSPI, JTAG, clock, USB-UART (no Pico link, #37) |
@@ -104,7 +104,11 @@ kicad-cli sym export svg --output /tmp/opencode/brd01-symbol-svg hardware/kicad/
 
 KiCad ERC reports zero violations on rev 0.1. F201 carries the Schurter `0001.2509`
 3.15 A time-delay cartridge as its MPN field; the 3.15 A rating is a recorded
-deviation from the 3.00 A spec that the power owner accepted. The active-low
+deviation from the 3.00 A spec that the power owner accepted. Q201, D202 and R202
+are removed; L201.4 feeds C201 and L203 directly. The prototype has no
+reverse-polarity protection and is restricted to the designated verified
+center-positive ME60A1503F01 adapter: do not substitute adapters and verify
+polarity before energizing. F201 and D201 serve as the entry fuse and TVS. The active-low
 overcurrent bus `/DRIVER_FAULT_N` reaches the FPGA (`U503.R1`) and the U301, U304, U308 and U310
 comparators. The former power-sheet latch consumer (`U752`) and the whole arm
 STOP chain were deleted with the arm link (#37); `U503.P4` is a no-connect. The

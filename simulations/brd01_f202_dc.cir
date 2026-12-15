@@ -1,0 +1,21 @@
+BRD-01 U203 input partial-fault screen with F202 bypassed
+* Assume the adapter holds 15 V at the shared bus and other loads draw 0.5 A.
+* F201 and the F202 bypass are ideal current probes. Wiring and filter losses
+* are omitted. This DC model does not represent fuse opening or adapter retry.
+Vadapter adapter 0 15
+VsenseF201 adapter bus 0
+Iother bus 0 0.5
+VsenseBranch bus branch 0
+* Sweep the current of a resistive fault at the modeled 15 V bus.
+VfaultSetting fault_setting 0 2.5
+Bfault branch 0 I = V(branch)*V(fault_setting)/15
+
+.control
+set numdgt = 6
+dc VfaultSetting 2.5 3.5 0.5
+let fault_resistance = v(branch)/i(VsenseBranch)
+let fault_power = v(branch)*i(VsenseBranch)
+print i(VsenseF201) i(VsenseBranch) fault_resistance fault_power
+quit
+.endc
+.end
